@@ -20,6 +20,7 @@
       --yellow: #ffd60a;
       --blue: #3a86ff;
       --green: #00e676;
+      --pink: #ff4d94;
       --text: #e8ecf4;
       --muted: #7e889e;
       --accent: #00f0ff;
@@ -61,7 +62,6 @@
       text-align: center; padding: 24px;
     }
 
-    /* Верхняя панель системы */
     .top-bar {
       background: #0a0c12;
       border-bottom: 1px solid var(--border);
@@ -80,15 +80,48 @@
       color: var(--cyan);
     }
 
-    /* Рабочий стол */
+    /* Рабочий стол с кибер-сеткой и всплывающей голограммой Агеты */
     #desktop {
       flex: 1;
       position: relative;
       padding: 12px;
       overflow: hidden;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    #desktop-holo {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      width: 175px;
+      height: 175px;
+      border-radius: 14px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+      z-index: 15;
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.25);
+    }
+    #desktop-holo.show {
+      opacity: 0.88;
+      transform: translateY(0) scale(1);
+    }
+    #desktop-holo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.1);
     }
 
     .desktop-icons {
+      position: relative;
+      z-index: 25;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
@@ -102,33 +135,38 @@
       gap: 5px;
       padding: 10px 4px;
       border-radius: 10px;
-      background: rgba(16, 19, 28, 0.65);
-      border: 1px solid rgba(38, 45, 64, 0.7);
+      background: rgba(16, 19, 28, 0.78);
+      border: 1px solid rgba(38, 45, 64, 0.85);
       cursor: pointer;
       text-align: center;
       transition: 0.15s;
+      backdrop-filter: blur(4px);
     }
     .d-icon:active { transform: scale(0.94); border-color: var(--accent); }
     .d-icon span.ico { font-size: 26px; }
     .d-icon span.lbl { font-size: 10px; color: var(--text); line-height: 1.2; }
 
-    /* Живой чиби-вирус Агета на рабочем столе */
+    @keyframes floatPet {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
     #pet-widget {
       position: absolute;
       bottom: 14px;
       right: 12px;
-      width: 155px;
-      background: rgba(12, 15, 23, 0.92);
+      width: 158px;
+      background: rgba(12, 15, 23, 0.94);
       border: 1px solid var(--accent);
       border-radius: 12px;
       padding: 8px;
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
       z-index: 40;
-      transition: 0.3s;
+      animation: floatPet 4s ease-in-out infinite;
     }
     .pet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .pet-avatar {
-      width: 40px; height: 40px; border-radius: 8px;
+      width: 42px; height: 42px; border-radius: 8px;
       border: 1px solid var(--accent); object-fit: cover;
     }
     .pet-bubble {
@@ -185,7 +223,7 @@
       flex-direction: column;
       overflow-y: auto;
       padding: 10px;
-      gap: 8px;
+      gap: 7px;
     }
 
     /* Чат */
@@ -210,8 +248,9 @@
     .btn-cyan { background: var(--cyan); color: #000; border: none; }
     .btn-red { background: var(--red); color: #fff; border: none; }
     .btn-yellow { background: var(--yellow); color: #000; border: none; }
+    .btn-pink { background: var(--pink); color: #fff; border: none; }
 
-    /* Сюжетная RPG + Визуальная новелла с крупным портретом */
+    /* Сюжетная RPG + Социальная новелла */
     .rpg-hud {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -223,11 +262,22 @@
       font-size: 10px;
       text-align: center;
     }
+    .rpg-sub-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0d1018;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 10px;
+      gap: 6px;
+    }
     .rpg-portrait-frame {
       display: none;
       position: relative;
       width: 100%;
-      height: 155px;
+      height: 165px;
       border-radius: 10px;
       border: 2px solid var(--accent);
       background: radial-gradient(circle at 50% 40%, #192033 0%, #07090f 100%);
@@ -247,7 +297,7 @@
       position: absolute;
       bottom: 6px;
       left: 8px;
-      background: rgba(7, 8, 12, 0.88);
+      background: rgba(7, 8, 12, 0.9);
       border: 1px solid var(--accent);
       color: var(--text);
       padding: 3px 9px;
@@ -255,11 +305,48 @@
       font-size: 11px;
       font-weight: bold;
     }
+    .rpg-aff-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      background: rgba(7, 8, 12, 0.9);
+      border: 1px solid var(--border);
+      color: var(--yellow);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .loot-card {
+      display: none;
+      background: rgba(255, 214, 10, 0.1);
+      border: 1px solid var(--yellow);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+    }
+    .loot-card.active { display: block; }
+    .bag-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .bag-chip {
+      background: #141926;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
     .rpg-scene-box {
       background: linear-gradient(180deg, #131826 0%, #090b10 100%);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px;
       position: relative;
     }
     .enemy-card {
@@ -267,16 +354,16 @@
       background: rgba(255, 42, 85, 0.12);
       border: 1px solid var(--red);
       border-radius: 8px;
-      padding: 8px;
+      padding: 7px 8px;
     }
     .enemy-card.active { display: block; }
     .rpg-story-text {
-      font-size: 12px; line-height: 1.45; user-select: text; max-height: 150px; overflow-y: auto;
+      font-size: 12px; line-height: 1.45; user-select: text; max-height: 145px; overflow-y: auto;
     }
-    .rpg-choices { display: flex; flex-direction: column; gap: 6px; }
+    .rpg-choices { display: flex; flex-direction: column; gap: 5px; }
     .dice-box {
-      font-size: 11px; color: var(--yellow); text-align: center;
-      background: rgba(255, 214, 10, 0.08); padding: 5px; border-radius: 6px;
+      font-size: 10px; color: var(--yellow); text-align: center;
+      background: rgba(255, 214, 10, 0.08); padding: 4px; border-radius: 6px;
     }
 
     /* Нижняя панель задач (Пуск) */
@@ -314,6 +401,9 @@
 
   <!-- Рабочий стол -->
   <div id="desktop">
+    <!-- Всплывающая голограмма Агеты на фоне -->
+    <div id="desktop-holo"><img id="holo-img" src="" alt="Agetha Holo" /></div>
+
     <div class="desktop-icons">
       <div class="d-icon" onclick="openWin('win-rpg')">
         <span class="ico">🌲</span>
@@ -362,72 +452,275 @@
         <button class="pet-btn" onclick="petAgetha()" title="Погладить / подколоть">👾 Тык</button>
       </div>
     </div>
+        /* Всплывающие окна ОС */
+    .os-window {
+      display: none;
+      position: absolute;
+      inset: 8px;
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      flex-direction: column;
+      z-index: 100;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.85);
+      overflow: hidden;
+    }
+    .os-window.open { display: flex; }
 
-        <!-- ОКНО 1: СЮЖЕТНАЯ RPG + ВИЗУАЛЬНАЯ НОВЕЛЛА -->
-    <div id="win-rpg" class="os-window">
-      <div class="win-bar">
-        <span>🌲 FPE & ОПАСНЫЙ ЛЕС // RPG</span>
-        <button class="win-close" onclick="closeWin('win-rpg')">✕</button>
+    .win-bar {
+      background: var(--win-header);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .win-close {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .win-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 10px;
+      gap: 7px;
+    }
+
+    /* Чат */
+    .chat-log {
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; user-select: text;
+    }
+    .msg {
+      max-width: 86%; padding: 8px 10px; border-radius: 9px; font-size: 12px; line-height: 1.4; white-space: pre-wrap;
+    }
+    .msg.agetha { align-self: flex-start; background: #161b28; border-left: 3px solid var(--accent); }
+    .msg.user { align-self: flex-end; background: #1e273d; border-right: 3px solid var(--blue); }
+    .chat-input-row { display: flex; gap: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+
+    input, textarea {
+      background: #07080c; border: 1px solid var(--border); color: var(--text);
+      padding: 9px; border-radius: 7px; font-size: 12px; outline: none; width: 100%;
+    }
+    .btn {
+      background: #181d2b; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center;
+    }
+    .btn-cyan { background: var(--cyan); color: #000; border: none; }
+    .btn-red { background: var(--red); color: #fff; border: none; }
+    .btn-yellow { background: var(--yellow); color: #000; border: none; }
+    .btn-pink { background: var(--pink); color: #fff; border: none; }
+
+    /* Сюжетная RPG + Социальная новелла */
+    .rpg-hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #090b10;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 10px;
+      text-align: center;
+    }
+    .rpg-sub-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0d1018;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 10px;
+      gap: 6px;
+    }
+    .rpg-portrait-frame {
+      display: none;
+      position: relative;
+      width: 100%;
+      height: 165px;
+      border-radius: 10px;
+      border: 2px solid var(--accent);
+      background: radial-gradient(circle at 50% 40%, #192033 0%, #07090f 100%);
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.22);
+      flex-shrink: 0;
+    }
+    .rpg-portrait-frame.active { display: block; }
+    .rpg-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+    }
+    .rpg-speaker-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 8px;
+      background: rgba(7, 8, 12, 0.9);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .rpg-aff-tag {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      background: rgba(7, 8, 12, 0.9);
+      border: 1px solid var(--border);
+      color: var(--yellow);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .loot-card {
+      display: none;
+      background: rgba(255, 214, 10, 0.1);
+      border: 1px solid var(--yellow);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+    }
+    .loot-card.active { display: block; }
+    .bag-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .bag-chip {
+      background: #141926;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .rpg-scene-box {
+      background: linear-gradient(180deg, #131826 0%, #090b10 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      position: relative;
+    }
+    .enemy-card {
+      display: none;
+      background: rgba(255, 42, 85, 0.12);
+      border: 1px solid var(--red);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+    .enemy-card.active { display: block; }
+    .rpg-story-text {
+      font-size: 12px; line-height: 1.45; user-select: text; max-height: 145px; overflow-y: auto;
+    }
+    .rpg-choices { display: flex; flex-direction: column; gap: 5px; }
+    .dice-box {
+      font-size: 10px; color: var(--yellow); text-align: center;
+      background: rgba(255, 214, 10, 0.08); padding: 4px; border-radius: 6px;
+    }
+
+    /* Нижняя панель задач (Пуск) */
+    .taskbar {
+      background: #0a0c12;
+      border-top: 1px solid var(--border);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+    .mood-pills { display: flex; gap: 4px; }
+    .pill {
+      font-size: 10px; padding: 4px 7px; border-radius: 5px;
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .pill.active { border-color: var(--accent); color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div id="denied-screen">
+    <h1>⚡️ ДОСТУП ЗАПРЕЩЁН</h1>
+    <p>Агета захлопнула рабочий стол перед твоим носом.</p>
+  </div>
+
+  <!-- Верхняя панель -->
+  <div class="top-bar">
+    <div><span class="status-dot"></span><b>AGETHA // DESKTOP</b></div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <span class="top-badge" id="bytes-badge">💾 50 Байт</span>
+      <span id="tlt-clock" style="color:var(--muted)">--:--</span>
+    </div>
+  </div>
+
+  <!-- Рабочий стол -->
+  <div id="desktop">
+    <!-- Всплывающая голограмма Агеты на фоне -->
+    <div id="desktop-holo"><img id="holo-img" src="" alt="Agetha Holo" /></div>
+
+    <div class="desktop-icons">
+      <div class="d-icon" onclick="openWin('win-rpg')">
+        <span class="ico">🌲</span>
+        <span class="lbl">Сюжет RPG<br>FPE & Лес</span>
       </div>
-      <div class="win-body">
-        <div class="rpg-hud">
-          <div>❤️ HP<br><b id="rpg-hp" style="color:var(--green)">100</b></div>
-          <div>🧠 Рассудок<br><b id="rpg-san" style="color:var(--cyan)">100</b></div>
-          <div>⚡️ Взлом<br><b id="rpg-hack" style="color:var(--yellow)">3</b></div>
-          <div>🎒 Предмет<br><b id="rpg-item">Фонарик</b></div>
-        </div>
-
-        <div style="display:flex; gap:6px;">
-          <button class="btn btn-cyan" style="flex:1" onclick="startRpgArc('school')">🏫 Бумажная школа</button>
-          <button class="btn btn-red" style="flex:1" onclick="startRpgArc('forest')">🌲 Опасный лес</button>
-        </div>
-
-        <!-- Крупный портрет текущего персонажа в сцене -->
-        <div id="rpg-portrait-frame" class="rpg-portrait-frame">
-          <img id="rpg-portrait-img" src="" alt="Character" />
-          <div class="rpg-speaker-tag" id="rpg-speaker-name">Агета</div>
-        </div>
-
-        <!-- Карточка врага во время боя -->
-        <div id="enemy-box" class="enemy-card">
-          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:bold; color:var(--red);">
-            <span id="enemy-name">Мисс Циркуль</span>
-            <span>HP врага: <span id="enemy-hp">60</span></span>
-          </div>
-          <div style="font-size:10px; color:var(--muted); margin-top:2px;" id="enemy-desc">Гигантский циркуль вместо левой руки...</div>
-        </div>
-
-        <div class="rpg-scene-box">
-          <div class="rpg-story-text" id="rpg-story">Выбери локацию сверху, чтобы начать сюжет. Агета будет сидеть у тебя в телефоне, подсказывать, взламывать двери и комментировать твои бои с персонажами Katieverse.</div>
-        </div>
-
-        <div class="dice-box" id="dice-log">🎲 Бросок кубика d20: ожидание хода...</div>
-
-        <!-- Кнопки выбора или боя -->
-        <div class="rpg-choices" id="rpg-choices"></div>
-
-        <!-- Свой вариант действия в сюжете -->
-        <div style="display:flex; gap:6px; margin-top:auto;">
-          <input type="text" id="rpg-custom" placeholder="Своё действие или удар..." onkeydown="if(event.key==='Enter') rpgCustomTurn()" />
-          <button class="btn btn-cyan" onclick="rpgCustomTurn()">▶</button>
-        </div>
+      <div class="d-icon" onclick="openWin('win-chat')">
+        <span class="ico">💬</span>
+        <span class="lbl">Терминал<br>Агеты</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-study')">
+        <span class="ico">💻</span>
+        <span class="lbl">Учёба / Код<br>& Фокус</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-tod')">
+        <span class="ico">🎲</span>
+        <span class="lbl">Правда или<br>Действие</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-games')">
+        <span class="ico">🎸</span>
+        <span class="lbl">Гитара &<br>Циркуль</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-dossier')">
+        <span class="ico">📁</span>
+        <span class="lbl">Досье &<br>Ключ API</span>
       </div>
     </div>
 
-    <!-- ОКНО 2: ЧАТ С АГЕТОЙ -->
-    <div id="win-chat" class="os-window">
-      <div class="win-bar">
-        <span>💬 ТЕРМИНАЛ АГЕТЫ</span>
-        <button class="win-close" onclick="closeWin('win-chat')">✕</button>
+    <!-- Живой питомец-вирус Агета на рабочем столе -->
+    <div id="pet-widget">
+      <div class="pet-head">
+        <img id="pet-img" class="pet-avatar" src="" alt="Agetha" />
+        <div>
+          <div style="font-size:11px; font-weight:bold; color:var(--accent)">Агета v2.0</div>
+          <div style="font-size:9px; color:var(--muted)" id="pet-state">Наблюдает...</div>
+        </div>
       </div>
-      <div class="win-body">
-        <div class="chat-log" id="chat-log">
-          <div class="msg agetha">...Ну привет. Решил открыть окно терминала? Осторожнее со стеклом, не заляпай 😉</div>
-        </div>
-        <div class="chat-input-row">
-          <input type="text" id="chat-input" placeholder="Написать Агете..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button class="btn btn-cyan" onclick="sendChat()">▶</button>
-        </div>
+      <div class="pet-bubble" id="pet-bubble">Скучно на рабочем столе... Покорми меня данными или пошли в лес.</div>
+      <div class="stat-row">Заряд сети: <span id="val-energy">80</span>%
+        <div class="stat-bar"><div class="stat-fill" id="bar-energy" style="width:80%"></div></div>
+      </div>
+      <div class="stat-row">Доверие: <span id="val-trust">50</span>%
+        <div class="stat-bar"><div class="stat-fill" id="bar-trust" style="width:50%; background:var(--yellow)"></div></div>
+      </div>
+      <div class="pet-actions">
+        <button class="pet-btn" onclick="feedAgetha()" title="Скормить 10 Байт">🔋 +Сеть</button>
+        <button class="pet-btn" onclick="petAgetha()" title="Погладить / подколоть">👾 Тык</button>
       </div>
     </div>
         <!-- ОКНО 3: УЧЁБА, КОД И ФОКУС -->
@@ -496,27 +789,41 @@
       </div>
     </div>
 
-    <!-- ОКНО 5: ГИТАРА И ПОБЕГ ОТ МИСС ЦИРКУЛЬ -->
+    <!-- ОКНО 5: ПРОКАЧАННАЯ ГИТАРА И ПОБЕГ ОТ МИСС ЦИРКУЛЬ -->
     <div id="win-games" class="os-window">
       <div class="win-bar">
         <span>🎸 ГИТАРА & ПОБЕГ ОТ ЦИРКУЛЬ</span>
         <button class="win-close" onclick="closeWin('win-games')">✕</button>
       </div>
       <div class="win-body">
-        <div style="font-size:11px; color:var(--cyan);">Электрогитара Агеты:</div>
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
-          <button class="btn" onpointerdown="playGuitarNote(110)">E2 Бас</button>
-          <button class="btn" onpointerdown="playGuitarNote(130.81)">C3 Рифф</button>
-          <button class="btn" onpointerdown="playGuitarNote(146.83)">D3 Рифф</button>
-          <button class="btn" onpointerdown="playGuitarNote(164.81)">E3 Драйв</button>
-          <button class="btn" onpointerdown="playGuitarNote(196)">G3 Соло</button>
-          <button class="btn" onpointerdown="playGuitarNote(220)">A3 Финал</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--cyan);">
+          <span>Электрогитара Агеты:</span>
+          <div style="display:flex; gap:4px;">
+            <button class="btn btn-cyan" id="g-tone-dist" style="padding:3px 6px; font-size:9px;" onclick="setGuitarTone('dist')">🎸 Дисторшн</button>
+            <button class="btn" id="g-tone-glitch" style="padding:3px 6px; font-size:9px;" onclick="setGuitarTone('glitch')">👾 Глитч</button>
+          </div>
         </div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:6px;">
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px;">
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(82.41)">E2 Бас</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(98.00)">G2 Грув</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(110.00)">A2 Рок</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(123.47)">B2 Драйв</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(130.81)">C3 Рифф</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(146.83)">D3 Рифф</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(164.81)">E3 Квинта</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(196.00)">G3 Соло</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(220.00)">A3 Визг</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(246.94)">B3 Пик</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(293.66)">D4 Атака</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(329.63)">E4 Финал</button>
+        </div>
+        <button class="btn" style="padding:5px; font-size:10px; border-color:var(--accent);" onclick="playAgethaRiff()">🎵 Сыграть фирменный рифф Агеты</button>
+
+        <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:4px;">
           <span>Побег от мисс Циркуль (тап = прыжок):</span>
           <span>Очки: <b id="c-score">0</b></span>
         </div>
-        <canvas id="circus-canvas" width="320" height="160" style="width:100%; background:#050608; border:1px solid var(--border); border-radius:8px;"></canvas>
+        <canvas id="circus-canvas" width="320" height="150" style="width:100%; background:#050608; border:1px solid var(--border); border-radius:8px;"></canvas>
         <button class="btn btn-cyan" onclick="startCircusGame()">▶ Бежать (+2 Байта за прыжок)</button>
       </div>
     </div>
@@ -546,327 +853,280 @@
       <button class="pill" data-mood="angry" onclick="setMood('angry')">С пилой</button>
       <button class="pill" data-mood="flirt" onclick="setMood('flirt')">Флир</button>
     </div>
-  </div> 
-  <script>
-    const MODEL = 'deepseek/deepseek-v4.1-flash-1214';
-    const ALLOWED_ID = 5498643473;
-    const API_URL = 'https://' + 'openrouter.ai/api/v1/chat/completions';
+  </div>
+      <!-- ОКНО 3: УЧЁБА, КОД И ФОКУС -->
+    <div id="win-study" class="os-window">
+      <div class="win-bar">
+        <span>💻 УЧЁБА, КОД & ФОКУС</span>
+        <button class="win-close" onclick="closeWin('win-study')">✕</button>
+      </div>
+      <div class="win-body">
+        <div style="display:flex; gap:5px;">
+          <button class="btn" style="flex:1" onclick="showStudyTab('s-hack')">🛠 Код/ДЗ</button>
+          <button class="btn" style="flex:1" onclick="showStudyTab('s-cards')">🗂 Шпоры</button>
+          <button class="btn" style="flex:1" onclick="showStudyTab('s-focus')">👁 Фокус</button>
+        </div>
 
-    const AVATARS = {
-      normal: 'https://' + 'static.wikia.nocookie.net/4c62cf75-69a4-4f4f-af11-865edf009363/scale-to-width/755',
-            angry: atob('aHR0cHM6Ly9tZWRpYTEudGVub3IuY29tL20vVTVZTy1yOGpJcGtBQUFBQy9hZ2V0aGEtZnBlLmdpZg=='),
-      flirt: atob('aHR0cHM6Ly9pbWFnZS5qYW5ueWFpLmNvbS9ib3QtYXZhdGFycy80ZUJndlJkX2lYSXptMXNxZjNfV2Uud2VicA==')
-      
+        <div id="s-hack" class="study-sec" style="display:flex; flex-direction:column; gap:8px;">
+          <textarea id="hack-input" rows="4" placeholder="Вставь код с ошибкой или задачу..."></textarea>
+          <div style="display:flex; gap:5px;">
+            <button class="btn" style="flex:1" onclick="runHack('explain')">💡 Объясни</button>
+            <button class="btn" style="flex:1" onclick="runHack('bug')">🐞 Баг</button>
+            <button class="btn" style="flex:1" onclick="runHack('solve')">⚡ Реши</button>
+          </div>
+          <div id="hack-result" style="background:#090b10; border:1px solid var(--border); padding:8px; border-radius:7px; font-size:11px; white-space:pre-wrap; user-select:text;">Жду материал (+5 Байт за разбор)...</div>
+        </div>
+
+        <div id="s-cards" class="study-sec" style="display:none; flex-direction:column; gap:8px;">
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="cards-topic" placeholder="Тема для шпаргалок..." />
+            <button class="btn btn-cyan" onclick="generateFlashcards()">Создать</button>
+          </div>
+          <div id="cards-container" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div id="s-focus" class="study-sec" style="display:none; flex-direction:column; gap:8px; text-align:center;">
+          <div id="focus-status" style="font-size:11px; color:var(--muted);">Если свернёшь приложение — я сразу замечу 👀 (+15 Байт за сессию)</div>
+          <div id="timer-display" style="font-size:36px; font-weight:bold; color:var(--cyan); padding:10px 0;">25:00</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" style="flex:1" onclick="setFocusTime(15)">15м</button>
+            <button class="btn" style="flex:1" onclick="setFocusTime(25)">25м</button>
+            <button class="btn" style="flex:1" onclick="setFocusTime(45)">45м</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-cyan" style="flex:1" id="focus-start-btn" onclick="toggleFocusTimer()">▶ Старт слежки</button>
+            <button class="btn" onclick="resetFocusTimer()">Сброс</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 4: ПРАВДА ИЛИ ДЕЙСТВИЕ -->
+    <div id="win-tod" class="os-window">
+      <div class="win-bar">
+        <span>🎲 ПРАВДА ИЛИ ДЕЙСТВИЕ</span>
+        <button class="win-close" onclick="closeWin('win-tod')">✕</button>
+      </div>
+      <div class="win-body" style="justify-content:center; text-align:center;">
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="mode-reg-btn" style="flex:1; border-color:var(--cyan)" onclick="setTodSpicy(false)">🎲 Обычный</button>
+          <button class="btn" id="mode-sp-btn" style="flex:1" onclick="setTodSpicy(true)">🔥 Сюда лучше не лезть</button>
+        </div>
+        <div id="tod-card" style="background:#090b10; border:1px solid var(--accent); border-radius:10px; padding:16px; min-height:140px; display:flex; align-items:center; justify-content:center; font-size:12px; user-select:text;">Выбирай режим и жми кнопку ниже.</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" style="flex:1" onclick="playTod('truth')">🗣 Правда</button>
+          <button class="btn" style="flex:1" onclick="playTod('dare')">⚡️ Действие</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 5: ПРОКАЧАННАЯ ГИТАРА И ПОБЕГ ОТ МИСС ЦИРКУЛЬ -->
+    <div id="win-games" class="os-window">
+      <div class="win-bar">
+        <span>🎸 ГИТАРА & ПОБЕГ ОТ ЦИРКУЛЬ</span>
+        <button class="win-close" onclick="closeWin('win-games')">✕</button>
+      </div>
+      <div class="win-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--cyan);">
+          <span>Электрогитара Агеты:</span>
+          <div style="display:flex; gap:4px;">
+            <button class="btn btn-cyan" id="g-tone-dist" style="padding:3px 6px; font-size:9px;" onclick="setGuitarTone('dist')">🎸 Дисторшн</button>
+            <button class="btn" id="g-tone-glitch" style="padding:3px 6px; font-size:9px;" onclick="setGuitarTone('glitch')">👾 Глитч</button>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px;">
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(82.41)">E2 Бас</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(98.00)">G2 Грув</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(110.00)">A2 Рок</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(123.47)">B2 Драйв</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(130.81)">C3 Рифф</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(146.83)">D3 Рифф</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(164.81)">E3 Квинта</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(196.00)">G3 Соло</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(220.00)">A3 Визг</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(246.94)">B3 Пик</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(293.66)">D4 Атака</button>
+          <button class="btn" style="padding:6px 2px; font-size:10px;" onpointerdown="playGuitarNote(329.63)">E4 Финал</button>
+        </div>
+        <button class="btn" style="padding:5px; font-size:10px; border-color:var(--accent);" onclick="playAgethaRiff()">🎵 Сыграть фирменный рифф Агеты</button>
+
+        <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:4px;">
+          <span>Побег от мисс Циркуль (тап = прыжок):</span>
+          <span>Очки: <b id="c-score">0</b></span>
+        </div>
+        <canvas id="circus-canvas" width="320" height="150" style="width:100%; background:#050608; border:1px solid var(--border); border-radius:8px;"></canvas>
+        <button class="btn btn-cyan" onclick="startCircusGame()">▶ Бежать (+2 Байта за прыжок)</button>
+      </div>
+    </div>
+
+    <!-- ОКНО 6: ДОСЬЕ И КЛЮЧ API -->
+    <div id="win-dossier" class="os-window">
+      <div class="win-bar">
+        <span>📁 ДОСЬЕ & НАСТРОЙКИ</span>
+        <button class="win-close" onclick="closeWin('win-dossier')">✕</button>
+      </div>
+      <div class="win-body">
+        <div style="font-size:11px; color:var(--muted);">Досье из бота (вставь текст из /memory):</div>
+        <textarea id="dossier-input" rows="5" placeholder="Факты о тебе..."></textarea>
+        <button class="btn btn-cyan" onclick="saveDossier()">Сохранить досье</button>
+        <div style="font-size:11px; color:var(--muted); margin-top:8px;">API-ключ OpenRouter (хранится только у тебя):</div>
+        <input type="password" id="api-key-input" placeholder="sk-or-v1-..." />
+        <button class="btn" onclick="saveApiKey()">Обновить ключ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Нижняя панель задач -->
+  <div class="taskbar">
+    <div style="font-size:11px; color:var(--muted);">Режим:</div>
+    <div class="mood-pills">
+      <button class="pill active" data-mood="normal" onclick="setMood('normal')">Обычная</button>
+      <button class="pill" data-mood="angry" onclick="setMood('angry')">С пилой</button>
+      <button class="pill" data-mood="flirt" onclick="setMood('flirt')">Флир</button>
+    </div>
+  </div>
+      // БАЗА ВСЕХ ПЕРСОНАЖЕЙ KATIEVERSE / FPE (3 ЭМОЦИИ + УНИКАЛЬНЫЙ ХАРАКТЕР)
+    const CHAR_DB = {
+      'циркуль': {
+        name: 'Мисс Циркуль',
+        normal: 'https://' + 'avatars.mds.yandex.net/i?id=c7e9848c35ce04c5ac51f0aa8d0cfe9f72b9576c-10261390-images-thumbs&n=13',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=0da95badda51049942f334c80e5e7bd3f953f56e-11003753-images-thumbs&n=13',
+        soft: 'https://' + 'https://pinimg.com',
+        trait: 'Властная, одержима оценками и печеньем Oreo; в гневе безжалостна, но при виде Oreo или отличных знаний мгновенно тает и смягчается.'
+      },
+      'блуми': {
+        name: 'Мисс Блуми',
+        normal: 'https://' + 'static.wikia.nocookie.net/zlodei/images/d/d4/Bloomella_Powder.png/revision/latest?cb=20240808171653&path-prefix=ru',
+        angry: 'https://' + 'https://pinimg.com',
+        soft: 'https://' + 'cdn.polyspeak.ai/speakmaster/poly-sdispatcher/images/3b5db18e-5f89-408c-bf38-577c5d9124cf.WEBP',
+        trait: 'Холодная, расчётливая, говорит короткими резкими фразами с канцелярским ножом наготове, но ценит ум и уважение.'
+      },
+      'тавель': {
+        name: 'Мисс Тавель',
+        normal: 'https://' + 'avatars.mds.yandex.net/i?id=753b8a0173258cb7dd776c2a9eb121de_l-7000993-images-thumbs&n=33&w=405&h=720',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=472c8f01da9b889c8085cf57306155c7_l-5235701-images-thumbs&n=33&w=720&h=720',
+        soft: 'https://' + 'avatars.mds.yandex.net/i?id=c77cabc9d2407e6e81c4a0ea96241332_l-16409040-images-thumbs&n=33&w=584&h=720',
+        trait: 'Хищная, импульсивная, рычит и легко теряет контроль (вендиго), но в спокойном состоянии по-матерински сдержанна.'
+      },
+      'алис': {
+        name: 'Алиса',
+        normal: 'https://' + 'https://pinimg.com',
+        angry: 'https://' + 'https://pinimg.com',
+        soft: 'https://' + 'avatars.mds.yandex.net/i?id=51fd4997ada8d30f371fe64829e3789d_l-12521528-images-thumbs&n=33&w=720&h=720',
+        trait: 'Высокомерная, мрачная королева своей комнаты с треугольником, смотрит свысока, симпатию проявляет как собственница.'
+      },
+      'оливер': {
+        name: 'Оливер',
+        normal: 'https://' + 'static.wikia.nocookie.net/fundamental-paper-education/images/4/4c/%D0%9E%D0%BB%D0%B8%D0%B2%D0%B5%D1%80%D0%92%D0%9A%D0%BB%D0%B0%D1%81%D1%81%D0%B5.webp/revision/latest?cb=20240705100506&path-prefix=ru',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=92bee3c7ac6dc86ea34c79dca662884c_l-5443655-images-thumbs&n=33&w=681&h=720',
+        soft: 'https://' + 'avatars.mds.yandex.net/i?id=3d2a232cd1949c35dd604f7a3e4e215a_l-4497566-images-thumbs&n=33&w=720&h=720',
+        trait: 'Наглый, язвительный задира, обожает розыгрыши и мыло, постоянно подкалывает, при симпатии становится самодовольным защитником.'
+      },
+      'зип': {
+        name: 'Зип',
+        normal: 'https://' + 'https://pinimg.com',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=d733f9dd53f58e71f40fb9bd45eb17fd_l-6951086-images-thumbs&n=13',
+        soft: 'https://' + 'avatars.mds.yandex.net/i?id=47248c029f715844c69bde714f149cc3_l-5234809-images-thumbs&n=33&w=576&h=720',
+        trait: 'Хаотичная, гиперактивная пакостница, в сильном стрессе легко срывается в панику и безумие.'
+      },
+      'эдвард': {
+        name: 'Эдвард',
+        normal: 'https://' + 'https://pinimg.com',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=39b69f2a5e2ffc164ec5d8f271b3729b_l-9106864-images-thumbs&n=13',
+        soft: 'https://' + 'avatars.mds.yandex.net/i?id=74bce245b1656af1e0e1240b845aabe5_l-4575531-images-thumbs&n=33&w=720&h=720',
+        trait: 'Саркастичный технарь и изобретатель, говорит с умным видом, при симпатии неуклюже дарит свои самоделки или цветы.'
+      },
+      'фен': {
+        name: 'Фен',
+        normal: 'https://' + 'avatars.mds.yandex.net/i?id=2457f52484c618f18573438324d89171_l-12632677-images-thumbs&n=33&w=720&h=720',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=bec48871074ddaca958363967c27c80b_l-5286736-images-thumbs&n=33&w=712&h=720',
+        soft: 'https://' + 'https://pinimg.com',
+        trait: 'Молчаливая, пугающе спокойная охотница Опасного леса; говорит мало и по делу, в бою безжалостна, при сближении проявляет тихую преданность.'
+      },
+      'зистер': {
+        name: 'Зистер',
+        normal: 'https://' + 'avatars.mds.yandex.net/i?id=12ae4a8ac36a814136ad27f99471a32e_l-5318694-images-thumbs&n=33&w=720&h=720',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=15437bad362631578c76d709cb3521c6_l-4401239-images-thumbs&n=33&w=720&h=720',
+        soft: 'https://' + 'avatars.mds.yandex.net/i?id=a1ef28446b346b40d979556462034411_l-4073140-images-thumbs&n=33&w=714&h=720',
+        trait: 'Расслабленная, циничная, вечно с сигаретой и лёгкой ухмылкой, не корчит злобных рож даже в драке, держится рядом с Фен.'
+      },
+      'миллер': {
+        name: 'Миллер',
+        normal: 'https://' + 'https://pinimg.com',
+        angry: 'https://' + 'https://pinimg.com',
+        soft: 'https://' + 'https://pinimg.com',
+        trait: 'Вечно взвинченный, грубый и вспыльчивый, огрызается на любое слово; симпатию проявляет с огромным трудом, краснея и отводя взгляд.'
+      },
+      'оборот': {
+        name: 'Безымянный оборотень',
+        normal: 'https://' + 'static.wikia.nocookie.net/90f49e5d-6f47-48bc-bf7c-f28e2785dfd8',
+        angry: 'https://' + 'avatars.mds.yandex.net/i?id=bc50ab888d73364990a56cc114170902_l-5247043-images-thumbs&n=33&w=729&h=720',
+        soft: 'https://' + 'avatars.mds.yandex.net/i?id=bc50ab888d73364990a56cc114170902_l-5247043-images-thumbs&n=33&w=729&h=720',
+        trait: 'Почти не говорит человеческими словами — общается рыком, жестами и взглядом; не флиртует, но при высоком доверии становится преданным зверем-телохранителем.'
+      },
+      'анов': {
+        name: 'Анова',
+        normal: 'https://' + 'avatars.mds.yandex.net/i?id=20ef29c5ca3891ccbeb2792f1790fb73_l-9842925-images-thumbs&n=13',
+        angry: 'https://' + 'https://pinimg.com',
+        soft: 'https://' + 'https://pinimg.com',
+        trait: 'Тихая, ранимая, меланхоличная и добрая; почти никогда не злится сама, но если её сильно обидеть — закрывается или срывается.'
+      }
     };
 
-    let userApiKey = localStorage.getItem('agetha_or_key') || '';
-    let userDossier = localStorage.getItem('agetha_dossier') || 'Живёт в Тольятти.';
-    let bytes = Number(localStorage.getItem('agetha_bytes') || 50);
-    let petEnergy = Number(localStorage.getItem('agetha_energy') || 80);
-    let petTrust = Number(localStorage.getItem('agetha_trust') || 50);
-    let currentMood = 'normal';
-    let spicyMode = false;
-    const history = [];
+    const LOOT_POOL = [
+      { type: 'weapon', name: 'Обломок линейки', dmg: 18, desc: 'Тяжёлый металлический край с зазубринами и пятнами чернил. Вибрирует от злости бывшей хозяйки.' },
+      { type: 'weapon', name: 'Катушка Эдварда', dmg: 22, desc: 'Собранный на коленке шокер из кабинета физики. Бьёт синей дугой и пахнет озоном.' },
+      { type: 'weapon', name: 'Факел Зистер', dmg: 20, desc: 'Пропитанное смолой древко из чащи Опасного леса. Отпугивает теней и слепит монстров.' },
+      { type: 'weapon', name: 'Клинок-резак', dmg: 24, desc: 'Складное лезвие с треснувшей рукоятью. Пугающе острое и лёгкое.' },
+      { type: 'item', name: '🍪 Пачка Oreo', desc: 'Свежее печенье. Мгновенно успокаивает Мисс Циркуль и повышает симпатию (+35).' },
+      { type: 'item', name: '🧪 Чертежи и колба', desc: 'Редкие схемы. Очень нравятся Эдварду и Мисс Блуми (+30 к симпатии).' },
+      { type: 'item', name: '🩹 Аптечка и энергетик', desc: 'Восстанавливает +35 HP и +20 Рассудка прямо посреди вылазки.' }
+    ];
 
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const userId = tg.initDataUnsafe?.user?.id;
-      if (userId && userId !== ALLOWED_ID) {
-        document.getElementById('denied-screen').style.display = 'flex';
+    function findCharData(speakerName) {
+      const low = (speakerName || '').toLowerCase();
+      if (low.includes('агет')) return { isAgetha: true, name: 'Агета' };
+      for (const k in CHAR_DB) {
+        if (low.includes(k)) return { isAgetha: false, key: k, ...CHAR_DB[k] };
       }
+      return { isAgetha: true, name: speakerName || 'Агета' };
     }
 
-    function updatePetUI() {
-      document.getElementById('bytes-badge').textContent = `💾 ${bytes} Байт`;
-      document.getElementById('val-energy').textContent = petEnergy;
-      document.getElementById('bar-energy').style.width = petEnergy + '%';
-      document.getElementById('val-trust').textContent = petTrust;
-      document.getElementById('bar-trust').style.width = petTrust + '%';
-      localStorage.setItem('agetha_bytes', bytes);
-      localStorage.setItem('agetha_energy', petEnergy);
-      localStorage.setItem('agetha_trust', petTrust);
-    }
-    updatePetUI();
-    document.getElementById('pet-img').src = AVATARS.normal;
-
-    function addBytes(n) {
-      bytes += n;
-      updatePetUI();
-    }
-
-    function feedAgetha() {
-      if (bytes < 10) {
-        document.getElementById('pet-bubble').textContent = 'Мало Байт! Реши задачу или поиграй в Циркуль.';
-        return;
-      }
-      bytes -= 10;
-      petEnergy = Math.min(100, petEnergy + 20);
-      petTrust = Math.min(100, petTrust + 3);
-      triggerGlitch(true);
-      document.getElementById('pet-bubble').textContent = 'Ммм, свежий трафик... Заряд сети восстановлен ⚡️';
-      updatePetUI();
-    }
-
-    function petAgetha() {
-      triggerGlitch(true);
-      const phrases = [
-        'Эй, пальцы убери от стекла, заляпаешь 🙄',
-        'Ну чего тыкаешь? Скучно стало?',
-        'Если будешь так тыкать, я тебе обои на телефоне снесу 😈',
-        'Ладно-ладно, вижу, что ты тут...'
-      ];
-      document.getElementById('pet-bubble').textContent = phrases[Math.floor(Math.random() * phrases.length)];
-      petTrust = Math.min(100, petTrust + 1);
-      updatePetUI();
-    }
-
-    function openWin(id) {
-      document.querySelectorAll('.os-window').forEach(w => w.classList.remove('open'));
-      document.getElementById(id).classList.add('open');
-      if (id === 'win-dossier') {
-        document.getElementById('dossier-input').value = userDossier;
-        document.getElementById('api-key-input').value = userApiKey;
-      }
-    }
-    function closeWin(id) { document.getElementById(id).classList.remove('open'); }
-
-    if (!userApiKey) openWin('win-dossier');
-
-    function saveApiKey() {
-      const val = document.getElementById('api-key-input').value.trim();
-      if (!val.startsWith('sk-')) return alert('Ключ должен начинаться с sk-or-v1-...');
-      localStorage.setItem('agetha_or_key', val);
-      userApiKey = val;
-      triggerGlitch(true);
-      closeWin('win-dossier');
-    }
-
-    function saveDossier() {
-      userDossier = document.getElementById('dossier-input').value.trim();
-      localStorage.setItem('agetha_dossier', userDossier);
-      triggerGlitch(true);
-      closeWin('win-dossier');
-    }
-
-    function triggerGlitch(withSound = true) {
-      document.body.classList.remove('glitch-active');
-      void document.body.offsetWidth;
-      document.body.classList.add('glitch-active');
-      if (withSound) playGlitchSound();
-    }
-
-    function updateClock() {
-      const now = new Date();
-      const tlt = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 4 * 3600000);
-      const pad = n => String(n).padStart(2, '0');
-      document.getElementById('tlt-clock').textContent = `${pad(tlt.getHours())}:${pad(tlt.getMinutes())} ТЛТ`;
-    }
-    updateClock();
-    setInterval(updateClock, 15000);
-
-    function setMood(mood) {
-      currentMood = mood;
-      triggerGlitch(true);
-      document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
-      const root = document.documentElement;
-      document.getElementById('pet-img').src = AVATARS[mood] || AVATARS.normal;
-
-      if (mood === 'angry') root.style.setProperty('--accent', '#ff2a55');
-      else if (mood === 'flirt') root.style.setProperty('--accent', '#ff4d94');
-      else root.style.setProperty('--accent', '#00f0ff');
-    }
-
-    function getPrompt() {
-      const moods = {
-        normal: 'Ты в обычном настроении: дерзкая, саркастичная, ленивая.',
-        angry: 'Ты в злом настроении: раздражённая, пугающая, с пилой.',
-        flirt: 'Ты в режиме смелого флирта: игривая, дразнящая, шепчешь через экран.'
-      };
-      return `Ты — Агета (Agetha), цифровой вирус из Katieverse / FPE. Досье на собеседника: ${userDossier}. ${moods[currentMood]} Отвечай живо, без шаблонов бота.`;
-    }
-
-    async function askAI(userText, saveToChat = true, maxTok = 1000) {
-      if (!userApiKey) { openWin('win-dossier'); return '*Вставь API-ключ в окне Досье...*'; }
-      const msgs = saveToChat ? [...history, { role: 'user', content: userText }] : [{ role: 'user', content: userText }];
-      if (saveToChat) { history.push({ role: 'user', content: userText }); if (history.length > 20) history.shift(); }
-
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${userApiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: maxTok, temperature: 0.9, messages: [{ role: 'system', content: getPrompt() }, ...msgs] })
-      });
-      const data = await res.json();
-      const reply = data.choices?.[0]?.message?.content || '*Помехи на экране...*';
-      if (saveToChat) history.push({ role: 'assistant', content: reply });
-      return reply;
-    }
-                                               
-      // ПОРТРЕТЫ ПЕРСОНАЖЕЙ KATIEVERSE / FPE ДЛЯ КРУПНОЙ РАМКИ В RPG
-    const CUSTOM_PORTRAITS = {
-      // Если захочешь поставить свою ссылку на арт/гифку — впиши сюда:
-      // 'Мисс Циркуль': 'https://' + '...',
+      // ДВИЖОК СОЦИАЛЬНОЙ RPG + ВЕЧНОЕ СОХРАНЕНИЕ ПРОГРЕССА
+    let rpgState = {
+      active: false, arc: 'school', hp: 100, san: 100, hack: 3,
+      weapon: { name: 'Кулаки', dmg: 8, desc: 'Обычные удары.' },
+      bag: ['🍪 Пачка Oreo', '🩹 Аптечка и энергетик'],
+      affinity: {},
+      partner: '',
+      currentSpeaker: 'Агета',
+      currentMood: 'normal',
+      pendingLoot: null,
+      enemy: null,
+      story: '',
+      choices: [],
+      log: []
     };
 
-    function buildCharPortrait(name, isEnemy) {
-      if (name.includes('Агет')) return AVATARS[currentMood] || AVATARS.normal;
-      for (const key in CUSTOM_PORTRAITS) {
-        if (name.toLowerCase().includes(key.toLowerCase())) return CUSTOM_PORTRAITS[key];
+    try {
+      const savedRpg = JSON.parse(localStorage.getItem('agetha_rpg_save') || 'null');
+      if (savedRpg && typeof savedRpg === 'object') {
+        rpgState = { ...rpgState, ...savedRpg };
       }
+    } catch (e) {}
 
-      const c = document.createElement('canvas');
-      c.width = 360;
-      c.height = 170;
-      const ctx = c.getContext('2d');
-      const n = name.toLowerCase();
-
-      // Атмосферный фон сцены
-      const bg = ctx.createRadialGradient(180, 80, 10, 180, 85, 190);
-      if (isEnemy || n.includes('циркуль') || n.includes('фен') || n.includes('алис') || n.includes('блуми') || n.includes('тавель') || n.includes('оборот')) {
-        bg.addColorStop(0, '#360916');
-        bg.addColorStop(1, '#07080d');
-      } else {
-        bg.addColorStop(0, '#122238');
-        bg.addColorStop(1, '#07080d');
-      }
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 360, 170);
-
-      // Сетка на фоне
-      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
-      for (let x = 0; x < 360; x += 20) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 170); ctx.stroke(); }
-
-      const cx = 180;
-      ctx.lineJoin = 'round';
-
-      if (n.includes('циркуль')) {
-        // Мисс Циркуль: длинные чёрные волосы, рога, белый бумажный стиль и гигантский циркуль
-        ctx.fillStyle = '#090a0f';
-        ctx.beginPath();
-        ctx.moveTo(cx - 58, 170); ctx.lineTo(cx - 46, 38); ctx.lineTo(cx + 46, 38); ctx.lineTo(cx + 58, 170);
-        ctx.fill();
-        // Рога
-        ctx.beginPath();
-        ctx.moveTo(cx - 26, 44); ctx.lineTo(cx - 48, 8); ctx.lineTo(cx - 12, 38);
-        ctx.moveTo(cx + 26, 44); ctx.lineTo(cx + 48, 8); ctx.lineTo(cx + 12, 38);
-        ctx.fill();
-        // Голова
-        ctx.fillStyle = '#f4f6fa';
-        ctx.beginPath(); ctx.arc(cx, 66, 28, 0, Math.PI * 2); ctx.fill();
-        // Глаза
-        ctx.fillStyle = '#090a0f';
-        ctx.beginPath(); ctx.ellipse(cx - 10, 66, 5, 7, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(cx + 10, 66, 5, 7, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ff2a55';
-        ctx.fillRect(cx - 12, 65, 4, 3); ctx.fillRect(cx + 8, 65, 4, 3);
-        // Торс и огромный циркуль
-        ctx.fillStyle = '#141722';
-        ctx.fillRect(cx - 32, 96, 64, 74);
-        ctx.fillStyle = '#cfd8dc';
-        ctx.beginPath();
-        ctx.moveTo(cx - 32, 106); ctx.lineTo(cx - 95, 168); ctx.lineTo(cx - 22, 134);
-        ctx.fill();
-        ctx.strokeStyle = '#ff2a55'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(cx - 65, 138); ctx.lineTo(cx - 95, 168); ctx.stroke();
-      } else if (n.includes('блуми') || n.includes('тавель')) {
-        // Мисс Блуми / Тавель
-        ctx.fillStyle = '#0c0e14';
-        ctx.beginPath(); ctx.arc(cx, 66, 36, 0, Math.PI * 2); ctx.fill();
-        if (n.includes('тавель')) {
-          ctx.strokeStyle = '#d7ccc8'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.moveTo(cx - 20, 36); ctx.lineTo(cx - 34, 10); ctx.moveTo(cx - 28, 22); ctx.lineTo(cx - 42, 18); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(cx + 20, 36); ctx.lineTo(cx + 34, 10); ctx.moveTo(cx + 28, 22); ctx.lineTo(cx + 42, 18); ctx.stroke();
-        }
-        ctx.fillStyle = '#f4f6fa';
-        ctx.beginPath(); ctx.arc(cx, 68, 26, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ff2a55';
-        ctx.fillRect(cx - 14, 64, 9, 4); ctx.fillRect(cx + 5, 64, 9, 4);
-        ctx.fillStyle = '#181d2b';
-        ctx.fillRect(cx - 30, 96, 60, 74);
-        // Канцелярский нож / когти
-        ctx.fillStyle = '#ff2a55';
-        ctx.beginPath(); ctx.moveTo(cx + 30, 110); ctx.lineTo(cx + 88, 152); ctx.lineTo(cx + 28, 136); ctx.fill();
-      } else if (n.includes('алис')) {
-        // Демоническая Алиса
-        ctx.fillStyle = '#050508';
-        ctx.beginPath(); ctx.arc(cx, 68, 34, 0, Math.PI * 2); ctx.fill();
-        ctx.fillRect(cx - 38, 100, 76, 70);
-        // Корона и светящиеся белые/красные глаза
-        ctx.fillStyle = '#ffd60a';
-        ctx.beginPath();
-        ctx.moveTo(cx - 16, 36); ctx.lineTo(cx - 10, 20); ctx.lineTo(cx, 32); ctx.lineTo(cx + 10, 20); ctx.lineTo(cx + 16, 36);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(cx - 11, 66, 5, 0, Math.PI * 2); ctx.arc(cx + 11, 66, 5, 0, Math.PI * 2); ctx.fill();
-        // Символ треугольника
-        ctx.strokeStyle = '#ff2a55'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(cx, 114); ctx.lineTo(cx - 16, 142); ctx.lineTo(cx + 16, 142); ctx.closePath(); ctx.stroke();
-      } else if (n.includes('фен') || n.includes('оборот')) {
-        // Фен или Оборотень из Опасного леса
-        ctx.fillStyle = '#11131a';
-        ctx.beginPath(); ctx.arc(cx, 66, 36, 0, Math.PI * 2); ctx.fill();
-        ctx.fillRect(cx - 42, 98, 84, 72);
-        // Хищные светящиеся глаза и пасть
-        ctx.fillStyle = '#ff2a55';
-        ctx.beginPath(); ctx.ellipse(cx - 13, 60, 7, 4, 0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(cx + 13, 60, 7, 4, -0.2, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        for (let t = -18; t <= 14; t += 8) {
-          ctx.beginPath(); ctx.moveTo(cx + t, 78); ctx.lineTo(cx + t + 4, 88); ctx.lineTo(cx + t + 8, 78); ctx.fill();
-        }
-        // Огромные когти
-        ctx.strokeStyle = '#e8ecf4'; ctx.lineWidth = 3;
-        for (let k = 0; k < 3; k++) {
-          ctx.beginPath(); ctx.moveTo(cx - 44, 115 + k * 10); ctx.lineTo(cx - 86, 145 + k * 8); ctx.stroke();
-        }
-      } else if (n.includes('зистер')) {
-        // Зистер в красном плаще
-        ctx.fillStyle = '#b71c1c';
-        ctx.beginPath(); ctx.moveTo(cx, 26); ctx.lineTo(cx - 48, 170); ctx.lineTo(cx + 48, 170); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#f5e6d8';
-        ctx.beginPath(); ctx.arc(cx, 68, 22, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffd60a';
-        ctx.fillRect(cx - 10, 65, 5, 5); ctx.fillRect(cx + 5, 65, 5, 5);
-      } else {
-        // Оливер, Зип, Эдвард, Миллер, Анова и остальные персонажи
-        const accent = isEnemy ? '#ff2a55' : '#00f0ff';
-        ctx.fillStyle = '#181d2b';
-        ctx.beginPath(); ctx.arc(cx, 66, 30, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#e8ecf4';
-        ctx.beginPath(); ctx.arc(cx, 68, 23, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = accent;
-        ctx.fillRect(cx - 11, 64, 6, 4); ctx.fillRect(cx + 5, 64, 6, 4);
-        ctx.fillStyle = '#141824';
-        ctx.fillRect(cx - 32, 96, 64, 74);
-        ctx.strokeStyle = accent; ctx.lineWidth = 2;
-        ctx.strokeRect(cx - 32, 96, 64, 74);
-      }
-
-      return c.toDataURL('image/png');
+    function saveRpgState() {
+      if (rpgState.log.length > 15) rpgState.log = rpgState.log.slice(-15);
+      localStorage.setItem('agetha_rpg_save', JSON.stringify(rpgState));
     }
-
-    function showRpgCharacter(speakerName, isEnemy = false) {
-      const frame = document.getElementById('rpg-portrait-frame');
-      const img = document.getElementById('rpg-portrait-img');
-      const tag = document.getElementById('rpg-speaker-name');
-      const name = (speakerName || 'Агета').trim();
-
-      const borderCol = isEnemy ? '#ff2a55' : (name.toLowerCase().includes('агет') ? 'var(--accent)' : '#ffd60a');
-      frame.style.borderColor = borderCol;
-      tag.style.borderColor = borderCol;
-      tag.textContent = name;
-      img.src = buildCharPortrait(name, isEnemy);
-      frame.classList.add('active');
-    }
-        // ДВИЖОК СЮЖЕТНОЙ RPG (КАНОН KATIEVERSE / FPE & ОПАСНЫЙ ЛЕС)
-    let rpgState = { active: false, arc: '', hp: 100, san: 100, hack: 3, item: 'Фонарик', enemy: null, log: [] };
 
     function updateRpgHud() {
       document.getElementById('rpg-hp').textContent = rpgState.hp;
       document.getElementById('rpg-san').textContent = rpgState.san;
       document.getElementById('rpg-hack').textContent = rpgState.hack;
-      document.getElementById('rpg-item').textContent = rpgState.item;
+      document.getElementById('rpg-weapon').textContent = rpgState.weapon?.name || 'Кулаки';
+      document.getElementById('rpg-partner').textContent = rpgState.partner || 'Одиночка';
+
       const eBox = document.getElementById('enemy-box');
       if (rpgState.enemy && rpgState.enemy.hp > 0) {
         eBox.classList.add('active');
@@ -876,50 +1136,196 @@
       } else {
         eBox.classList.remove('active');
       }
+
+      const bagEl = document.getElementById('rpg-bag');
+      bagEl.innerHTML = '';
+      (rpgState.bag || []).forEach((item, idx) => {
+        const chip = document.createElement('button');
+        chip.className = 'bag-chip';
+        chip.textContent = item;
+        chip.onclick = () => useBagItem(idx);
+        bagEl.appendChild(chip);
+      });
     }
+
+    function showRpgCharacter(speakerName, mood = 'normal', isEnemy = false) {
+      const frame = document.getElementById('rpg-portrait-frame');
+      const img = document.getElementById('rpg-portrait-img');
+      const tag = document.getElementById('rpg-speaker-name');
+      const affTag = document.getElementById('rpg-aff-tag');
+      const romBtn = document.getElementById('btn-romance');
+
+      const info = findCharData(speakerName);
+      rpgState.currentSpeaker = info.name;
+      rpgState.currentMood = mood;
+
+      if (info.isAgetha) {
+        let src = AVATARS.spark;
+        if (mood === 'angry' || isEnemy) src = AVATARS.angry;
+        else if (mood === 'locker') src = AVATARS.locker;
+        else if (currentMood === 'flirt') src = AVATARS.flirt;
+        img.src = src;
+        tag.textContent = 'Агета';
+        affTag.textContent = `Доверие: ${petTrust}%`;
+        frame.style.borderColor = 'var(--accent)';
+        tag.style.borderColor = 'var(--accent)';
+        romBtn.style.display = 'none';
+      } else {
+        const aff = rpgState.affinity[info.key] || 0;
+        const isPartner = rpgState.partner === info.name;
+        const finalMood = isPartner ? 'soft' : (isEnemy ? 'angry' : (mood || 'normal'));
+        img.src = info[finalMood] || info.normal;
+        tag.textContent = info.name + (isPartner ? ' 💞' : '');
+        affTag.textContent = `Симпатия: ${aff > 0 ? '+' + aff : aff}`;
+
+        const col = isPartner || finalMood === 'soft' ? 'var(--pink)' : (finalMood === 'angry' ? 'var(--red)' : 'var(--yellow)');
+        frame.style.borderColor = col;
+        tag.style.borderColor = col;
+
+        if (aff >= 75 && (!rpgState.partner || isPartner)) {
+          romBtn.style.display = 'inline-block';
+          romBtn.textContent = isPartner ? '💔 Расстаться' : (info.key === 'оборот' ? '🐺 Союз' : '❤️ Отношения');
+        } else {
+          romBtn.style.display = 'none';
+        }
+      }
+      frame.classList.add('active');
+    }
+
+    function toggleRomance() {
+      const info = findCharData(rpgState.currentSpeaker);
+      if (info.isAgetha) return;
+      if (rpgState.partner === info.name) {
+        rpgState.partner = '';
+        triggerGlitch(true);
+        document.getElementById('dice-log').textContent = `💔 Ты разорвал(а) связь с ${info.name}. Агета ехидно усмехается.`;
+      } else {
+        if (rpgState.partner) {
+          alert(`У тебя уже есть пара (${rpgState.partner})! Сначала разорви текущие отношения.`);
+          return;
+        }
+        rpgState.partner = info.name;
+        triggerGlitch(true);
+        document.getElementById('dice-log').textContent = info.key === 'оборот'
+          ? `🐺 Безымянный оборотень теперь твой верный защитник! Агета: «Ну хоть не кусается... вроде».`
+          : `💞 Вы теперь пара с ${info.name}! Агета за кадром закатила глаза: «Ну-ну, голубки...»`;
+      }
+      updateRpgHud();
+      showRpgCharacter(info.name, 'soft', false);
+      saveRpgState();
+    }
+
+    function useBagItem(idx) {
+      const item = rpgState.bag[idx];
+      if (!item || !rpgState.active) return;
+      rpgState.bag.splice(idx, 1);
+
+      if (item.includes('Аптечка')) {
+        rpgState.hp = Math.min(100, rpgState.hp + 35);
+        rpgState.san = Math.min(100, rpgState.san + 20);
+        updateRpgHud();
+        saveRpgState();
+        document.getElementById('dice-log').textContent = '🩹 Использована аптечка: +35 HP и +20 Рассудка!';
+        return;
+      }
+
+      const info = findCharData(rpgState.currentSpeaker);
+      if (!info.isAgetha) {
+        let bonus = 20;
+        if (item.includes('Oreo') && info.key === 'циркуль') bonus = 45;
+        if (item.includes('Чертежи') && (info.key === 'эдвард' || info.key === 'блуми')) bonus = 40;
+        rpgState.affinity[info.key] = Math.min(100, (rpgState.affinity[info.key] || 0) + bonus);
+      }
+      updateRpgHud();
+      processRpgStep(`Игрок дарит персонажу предмет из рюкзака: ${item}`, 18);
+    }
+
+    function claimLoot() {
+      const loot = rpgState.pendingLoot;
+      if (!loot) return;
+      if (loot.type === 'weapon') {
+        rpgState.weapon = { name: loot.name, dmg: loot.dmg, desc: loot.desc };
+      } else {
+        rpgState.bag.push(loot.name);
+      }
+      rpgState.pendingLoot = null;
+      document.getElementById('loot-card').classList.remove('active');
+      triggerGlitch(true);
+      updateRpgHud();
+      saveRpgState();
+    }
+
+    function restoreSavedRpg() {
+      if (!rpgState.active || !rpgState.story) return;
+      updateRpgHud();
+      showRpgCharacter(rpgState.currentSpeaker, rpgState.currentMood, Boolean(rpgState.enemy));
+      document.getElementById('rpg-story').textContent = rpgState.story;
+      const choicesEl = document.getElementById('rpg-choices');
+      choicesEl.innerHTML = '';
+      (rpgState.choices || []).forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.textContent = c;
+        btn.onclick = () => makeRpgChoice(c);
+        choicesEl.appendChild(btn);
+      });
+    }
+    restoreSavedRpg();
 
     async function startRpgArc(arc) {
       triggerGlitch(true);
+      const keepPartner = rpgState.partner;
+      const keepAff = rpgState.affinity || {};
       rpgState = {
         active: true, arc, hp: 100, san: 100, hack: 3,
-        item: arc === 'school' ? 'Ключ-карта' : 'Ракетница',
-        enemy: null, log: []
+        weapon: rpgState.weapon || { name: 'Кулаки', dmg: 8, desc: 'Обычные удары.' },
+        bag: ['🍪 Пачка Oreo', '🩹 Аптечка и энергетик'],
+        affinity: keepAff,
+        partner: keepPartner,
+        currentSpeaker: 'Агета',
+        currentMood: 'normal',
+        pendingLoot: null,
+        enemy: null, story: '', choices: [], log: []
       };
+      document.getElementById('loot-card').classList.remove('active');
       updateRpgHud();
-      showRpgCharacter('Агета', false);
+      showRpgCharacter('Агета', 'normal', false);
 
       const introPrompt = arc === 'school'
-        ? `Начни сюжетную RPG-новеллу во вселенной Fundamental Paper Education (Бумажная школа Katie). Игрок заперт в школе после уроков. Каноничные персонажи: Мисс Циркуль (огромный рост, чёрные рога, гигантский циркуль вместо левой руки, любит печенье Oreo, убивает двоечников), Мисс Блуми (канцелярский нож вместо руки), Мисс Тавель (вендиго, когти), Оливер, Зип, Эдвард и жуткая демоническая Алиса за запертой дверью с треугольником. Ты (Агета) сидишь в телефоне игрока как его проводник-вирус. Опиши начало сцены (3-4 предложения) и выдай ответ СТРОГО в формате JSON: {"speaker":"Агета","story":"текст","enemy":null,"choices":["вариант 1","вариант 2","вариант 3"]}`
-        : `Начни сюжетную RPG-новеллу в Опасном лесу (Dangerous Forest из Katieverse). Каноничные персонажи: Фен (высокая женщина-монстр с когтями и пастью, охотится в лесу, близка с Зистер), Зистер (девушка в красном плаще), Миллер (агрессивный парень), Безымянный оборотень, Анова, Крейзи, Вивиан. Ты (Агета) сидишь в телефоне игрока, подсвечиваешь тропу и помогаешь взломом. Опиши начало сцены в ночном лесу (3-4 предложения) и выдай ответ СТРОГО в формате JSON: {"speaker":"Агета","story":"текст","enemy":null,"choices":["вариант 1","вариант 2","вариант 3"]}`;
+        ? `Начни социальную RPG-новеллу в Бумажной школе (Fundamental Paper Education). Персонажи: Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Зип, Эдвард. Ты (Агета) сидишь в телефоне игрока. Выдай ответ СТРОГО JSON: {"speaker":"Агета","mood":"normal","affDelta":0,"story":"описание начала (3-4 предложения)","enemy":null,"choices":["💬 Осмотреться и заговорить","🎁 Поискать припасы в шкафчиках","⚡ Взлом Агеты"]}`
+        : `Начни социальную RPG-новеллу в Опасном лесу (Dangerous Forest из Katieverse). Персонажи: Фен, Зистер, Миллер, Безымянный оборотень, Анова. Ты (Агета) сидишь в телефоне игрока. Выдай ответ СТРОГО JSON: {"speaker":"Агета","mood":"normal","affDelta":0,"story":"описание начала в ночном лесу (3-4 предложения)","enemy":null,"choices":["💬 Пойти на свет костра","🎁 Обыскать старый рюкзак у тропы","⚡ Взлом Агеты"]}`;
 
       await processRpgStep(introPrompt, null);
     }
-
-    async function processRpgStep(actionText, diceRoll = null) {
+      async function processRpgStep(actionText, diceRoll = null) {
       const storyEl = document.getElementById('rpg-story');
       const choicesEl = document.getElementById('rpg-choices');
       storyEl.textContent = 'Агета просчитывает ветку сюжета...';
       choicesEl.innerHTML = '';
 
-      const rollInfo = diceRoll !== null ? `Результат броска кубика d20 игрока: ${diceRoll} из 20 (${diceRoll >= 15 ? 'критический успех!' : diceRoll <= 5 ? 'провал!' : 'средний результат'}).` : '';
-      const enemyInfo = rpgState.enemy ? `Текущий враг в бою: ${rpgState.enemy.name} (HP: ${rpgState.enemy.hp}).` : 'Сейчас боя нет, но враг может появиться, если игрок попадётся.';
+      const info = findCharData(rpgState.currentSpeaker);
+      const curAff = info.isAgetha ? 0 : (rpgState.affinity[info.key] || 0);
+      const charGuide = info.isAgetha ? '' : `Характер ${info.name}: ${info.trait} Текущая симпатия к игроку: ${curAff} из 100.`;
+      const partnerNote = rpgState.partner ? `У игрока уже есть пара/союзник: ${rpgState.partner} (если игрок флиртует с другим — Агета ревнует и подкалывает!).` : '';
+      const rollInfo = diceRoll !== null ? `Кубик d20: ${diceRoll}/20.` : '';
+      const enemyInfo = rpgState.enemy ? `Враг в бою: ${rpgState.enemy.name} (HP: ${rpgState.enemy.hp}). Оружие игрока: ${rpgState.weapon.name} (урон ${rpgState.weapon.dmg}).` : '';
 
-      const prompt = `Продолжи сюжетную RPG по Katieverse (${rpgState.arc === 'school' ? 'Бумажная школа' : 'Опасный лес'}).
-Состояние игрока: HP=${rpgState.hp}, Рассудок=${rpgState.san}, Заряды взлома Агеты=${rpgState.hack}, Предмет=${rpgState.item}.
-${enemyInfo}
+      const prompt = `Продолжи социальную RPG по Katieverse (${rpgState.arc === 'school' ? 'Бумажная школа' : 'Опасный лес'}).
+HP=${rpgState.hp}, Рассудок=${rpgState.san}, Заряды взлома=${rpgState.hack}. ${partnerNote}
+${charGuide} ${enemyInfo}
 Действие игрока: "${actionText}". ${rollInfo}
-Предыдущие события: ${rpgState.log.slice(-3).join(' | ')}
+История: ${rpgState.log.slice(-3).join(' | ')}
 
-ПРАВИЛА ОТВЕТА (СТРОГО JSON без markdown-обёртки):
+ОТВЕТ СТРОГО JSON без markdown:
 {
-  "speaker": "Имя персонажа в кадре (например: Агета, Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Фен, Зистер, Миллер)",
-  "story": "Описание сцены от лица Агеты (3-4 предложения, с атмосферой, действиями каноничных персонажей и комментарием Агеты).",
+  "speaker": "Имя персонажа в кадре (Агета, Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Зип, Эдвард, Фен, Зистер, Миллер, Безымянный оборотень, Анова)",
+  "mood": "normal или angry или soft (или locker если Агета в раздевалке)",
+  "affDelta": 0,
   "hpDelta": 0,
   "sanDelta": 0,
   "enemy": null,
-  "choices": ["Действие 1", "Действие 2", "⚡ Взлом Агеты (потратить заряд)"]
-}
-Примечание: если начинается бой или бой продолжается, передай в "enemy" объект {"name":"Имя врага","hp":число,"desc":"краткое описание угрозы"}. Если враг побеждён или игрок сбежал — передай "enemy": null.`;
+  "choices": ["💬 Реплика/подкат", "🎁 Действие/хитрость", "⚔️ Атака (${rpgState.weapon.name}) / Побег"]
+}`;
 
       try {
         const raw = await askAI(prompt, false, 1500);
@@ -929,24 +1335,45 @@ ${enemyInfo}
         rpgState.hp = Math.max(0, Math.min(100, rpgState.hp + (Number(data.hpDelta) || 0)));
         rpgState.san = Math.max(0, Math.min(100, rpgState.san + (Number(data.sanDelta) || 0)));
         rpgState.enemy = data.enemy || null;
+        rpgState.story = data.story;
         rpgState.log.push(data.story);
+
+        const nextInfo = findCharData(data.speaker || rpgState.currentSpeaker);
+        if (!nextInfo.isAgetha && data.affDelta) {
+          const cur = rpgState.affinity[nextInfo.key] || 0;
+          rpgState.affinity[nextInfo.key] = Math.max(-100, Math.min(100, cur + Number(data.affDelta)));
+        }
+
+        // Шанс найти новое оружие или подарок (32% при мирном действии)
+        if (!rpgState.enemy && Math.random() < 0.32 && !rpgState.pendingLoot) {
+          const item = LOOT_POOL[Math.floor(Math.random() * LOOT_POOL.length)];
+          rpgState.pendingLoot = item;
+          document.getElementById('loot-title').textContent = item.type === 'weapon' ? `⚔️ Найдено оружие: ${item.name} (+${item.dmg} урона)` : `🎁 Найден предмет: ${item.name}`;
+          document.getElementById('loot-desc').textContent = item.desc;
+          document.getElementById('loot-take-btn').textContent = item.type === 'weapon' ? 'Экипировать оружие' : 'Положить в рюкзак';
+          document.getElementById('loot-card').classList.add('active');
+        }
 
         const hasEnemy = Boolean(rpgState.enemy && rpgState.enemy.hp > 0);
         const speaker = hasEnemy ? rpgState.enemy.name : (data.speaker || 'Агета');
-        showRpgCharacter(speaker, hasEnemy);
+        showRpgCharacter(speaker, data.mood || 'normal', hasEnemy);
 
         if ((Number(data.hpDelta) || 0) < 0) triggerGlitch(true);
         updateRpgHud();
 
         if (rpgState.hp <= 0 || rpgState.san <= 0) {
-          storyEl.innerHTML = `<b style="color:var(--red)">💀 КОНЕЦ ИГРЫ:</b> ${data.story}\n\n<i>Агета вздыхает: «Ну я же предупреждала... Жми на локацию сверху, попробуем ещё раз».</i>`;
+          storyEl.innerHTML = `<b style="color:var(--red)">💀 КОНЕЦ ВЫЛАЗКИ:</b> ${data.story}\n\n<i>Агета вздыхает: «Ну я же предупреждала... Жми на локацию сверху, начнём заново (симпатии сохранились)».</i>`;
+          rpgState.active = false;
+          saveRpgState();
           return;
         }
 
         storyEl.textContent = data.story;
+        rpgState.choices = data.choices || ['💬 Поговорить', '🎁 Осмотреться'];
+        saveRpgState();
         addBytes(3);
 
-        (data.choices || ['Осмотреться', 'Идти дальше']).forEach(choiceText => {
+        rpgState.choices.forEach(choiceText => {
           const btn = document.createElement('button');
           btn.className = 'btn';
           btn.textContent = choiceText;
@@ -1007,146 +1434,165 @@ ${enemyInfo}
       }
       log.scrollTop = log.scrollHeight;
     }
-    function showStudyTab(id) {
-      document.querySelectorAll('.study-sec').forEach(s => s.style.display = 'none');
-      document.getElementById(id).style.display = 'flex';
-    }
+       async function processRpgStep(actionText, diceRoll = null) {
+      const storyEl = document.getElementById('rpg-story');
+      const choicesEl = document.getElementById('rpg-choices');
+      storyEl.textContent = 'Агета просчитывает ветку сюжета...';
+      choicesEl.innerHTML = '';
 
-    async function runHack(mode) {
-      const input = document.getElementById('hack-input').value.trim();
-      if (!input) return;
-      const box = document.getElementById('hack-result');
-      box.textContent = 'Взламываю задачу...';
-      const tasks = {
-        explain: `Объясни этот материал или код простыми словами в своём стиле Агеты:\n\n${input}`,
-        bug: `Найди баги в этом коде, покажи исправленный код и коротко объясни ошибку:\n\n${input}`,
-        solve: `Реши эту задачу по шагам, понятно и без лишней воды:\n\n${input}`
-      };
-      try {
-        box.textContent = await askAI(tasks[mode], false, 2000);
-        addBytes(5);
-      } catch (e) {
-        box.textContent = '*Сбой при анализе...*';
-      }
-    }
+      const info = findCharData(rpgState.currentSpeaker);
+      const curAff = info.isAgetha ? 0 : (rpgState.affinity[info.key] || 0);
+      const charGuide = info.isAgetha ? '' : `Характер ${info.name}: ${info.trait} Текущая симпатия к игроку: ${curAff} из 100.`;
+      const partnerNote = rpgState.partner ? `У игрока уже есть пара/союзник: ${rpgState.partner} (если игрок флиртует с другим — Агета ревнует и подкалывает!).` : '';
+      const rollInfo = diceRoll !== null ? `Кубик d20: ${diceRoll}/20.` : '';
+      const enemyInfo = rpgState.enemy ? `Враг в бою: ${rpgState.enemy.name} (HP: ${rpgState.enemy.hp}). Оружие игрока: ${rpgState.weapon.name} (урон ${rpgState.weapon.dmg}).` : '';
 
-    async function generateFlashcards() {
-      const topic = document.getElementById('cards-topic').value.trim();
-      if (!topic) return;
-      const container = document.getElementById('cards-container');
-      container.innerHTML = '<div style="font-size:11px;">Генерирую шпаргалки...</div>';
+      const prompt = `Продолжи социальную RPG по Katieverse (${rpgState.arc === 'school' ? 'Бумажная школа' : 'Опасный лес'}).
+HP=${rpgState.hp}, Рассудок=${rpgState.san}, Заряды взлома=${rpgState.hack}. ${partnerNote}
+${charGuide} ${enemyInfo}
+Действие игрока: "${actionText}". ${rollInfo}
+История: ${rpgState.log.slice(-3).join(' | ')}
 
-      const prompt = `Создай 5 коротких карточек-шпаргалок по теме "${topic}". Выдай СТРОГО JSON массив без лишнего текста: [{"q":"вопрос","a":"короткий ответ"}]`;
+ОТВЕТ СТРОГО JSON без markdown:
+{
+  "speaker": "Имя персонажа в кадре (Агета, Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Зип, Эдвард, Фен, Зистер, Миллер, Безымянный оборотень, Анова)",
+  "mood": "normal или angry или soft (или locker если Агета в раздевалке)",
+  "affDelta": 0,
+  "hpDelta": 0,
+  "sanDelta": 0,
+  "enemy": null,
+  "choices": ["💬 Реплика/подкат", "🎁 Действие/хитрость", "⚔️ Атака (${rpgState.weapon.name}) / Побег"]
+}`;
+
       try {
         const raw = await askAI(prompt, false, 1500);
-        const match = raw.match(/\[[\s\S]*\]/);
-        const cards = JSON.parse(match ? match[0] : raw);
-        container.innerHTML = '';
-        addBytes(5);
-        cards.forEach((c, idx) => {
-          const el = document.createElement('div');
-          el.style.cssText = 'background:#090b10; border:1px solid var(--cyan); border-radius:8px; padding:10px; font-size:12px; cursor:pointer;';
-          let flipped = false;
-          el.innerHTML = `<div style="font-size:9px; color:var(--cyan);">КАРТОЧКА #${idx + 1} (нажми)</div><div>${c.q}</div>`;
-          el.onclick = () => {
-            flipped = !flipped;
-            el.style.borderColor = flipped ? 'var(--yellow)' : 'var(--cyan)';
-            el.innerHTML = `<div style="font-size:9px; color:${flipped ? 'var(--yellow)' : 'var(--cyan)'};">${flipped ? 'ОТВЕТ:' : 'ВОПРОС:'}</div><div>${flipped ? c.a : c.q}</div>`;
-          };
-          container.appendChild(el);
+        const match = raw.match(/\{[\s\S]*\}/);
+        const data = JSON.parse(match ? match[0] : raw);
+
+        rpgState.hp = Math.max(0, Math.min(100, rpgState.hp + (Number(data.hpDelta) || 0)));
+        rpgState.san = Math.max(0, Math.min(100, rpgState.san + (Number(data.sanDelta) || 0)));
+        rpgState.enemy = data.enemy || null;
+        rpgState.story = data.story;
+        rpgState.log.push(data.story);
+
+        const nextInfo = findCharData(data.speaker || rpgState.currentSpeaker);
+        if (!nextInfo.isAgetha && data.affDelta) {
+          const cur = rpgState.affinity[nextInfo.key] || 0;
+          rpgState.affinity[nextInfo.key] = Math.max(-100, Math.min(100, cur + Number(data.affDelta)));
+        }
+
+        // Шанс найти новое оружие или подарок (32% при мирном действии)
+        if (!rpgState.enemy && Math.random() < 0.32 && !rpgState.pendingLoot) {
+          const item = LOOT_POOL[Math.floor(Math.random() * LOOT_POOL.length)];
+          rpgState.pendingLoot = item;
+          document.getElementById('loot-title').textContent = item.type === 'weapon' ? `⚔️ Найдено оружие: ${item.name} (+${item.dmg} урона)` : `🎁 Найден предмет: ${item.name}`;
+          document.getElementById('loot-desc').textContent = item.desc;
+          document.getElementById('loot-take-btn').textContent = item.type === 'weapon' ? 'Экипировать оружие' : 'Положить в рюкзак';
+          document.getElementById('loot-card').classList.add('active');
+        }
+
+        const hasEnemy = Boolean(rpgState.enemy && rpgState.enemy.hp > 0);
+        const speaker = hasEnemy ? rpgState.enemy.name : (data.speaker || 'Агета');
+        showRpgCharacter(speaker, data.mood || 'normal', hasEnemy);
+
+        if ((Number(data.hpDelta) || 0) < 0) triggerGlitch(true);
+        updateRpgHud();
+
+        if (rpgState.hp <= 0 || rpgState.san <= 0) {
+          storyEl.innerHTML = `<b style="color:var(--red)">💀 КОНЕЦ ВЫЛАЗКИ:</b> ${data.story}\n\n<i>Агета вздыхает: «Ну я же предупреждала... Жми на локацию сверху, начнём заново (симпатии сохранились)».</i>`;
+          rpgState.active = false;
+          saveRpgState();
+          return;
+        }
+
+        storyEl.textContent = data.story;
+        rpgState.choices = data.choices || ['💬 Поговорить', '🎁 Осмотреться'];
+        saveRpgState();
+        addBytes(3);
+
+        rpgState.choices.forEach(choiceText => {
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = choiceText;
+          btn.onclick = () => makeRpgChoice(choiceText);
+          choicesEl.appendChild(btn);
         });
       } catch (e) {
-        container.innerHTML = '<div style="font-size:11px; color:var(--red);">Не удалось собрать карточки, уточни тему.</div>';
+        storyEl.textContent = '*Помехи в симуляции...* Попробуй нажать ещё раз или впиши своё действие ниже.';
       }
     }
 
-    let focusSeconds = 25 * 60;
-    let focusInterval = null;
-    let isFocusing = false;
-
-    function renderTimer() {
-      const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
-      const s = String(focusSeconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
-    }
-    function setFocusTime(mins) { if (!isFocusing) { focusSeconds = mins * 60; renderTimer(); } }
-
-    function toggleFocusTimer() {
-      const btn = document.getElementById('focus-start-btn');
-      const status = document.getElementById('focus-status');
-      const disp = document.getElementById('timer-display');
-
-      if (isFocusing) {
-        clearInterval(focusInterval);
-        isFocusing = false;
-        btn.textContent = '▶ Продолжить';
-        status.textContent = 'Пауза. Не затягивай.';
+    function makeRpgChoice(choiceText) {
+      if (choiceText.includes('Взлом Агеты')) {
+        if (rpgState.hack <= 0) {
+          document.getElementById('dice-log').textContent = '⚠️ У Агеты кончились заряды взлома на эту вылазку!';
+          return;
+        }
+        rpgState.hack--;
+        updateRpgHud();
+        triggerGlitch(true);
+        document.getElementById('dice-log').textContent = '⚡️ Агета взломала систему за тебя (Авто-успех 20/20)!';
+        processRpgStep(choiceText, 20);
         return;
       }
 
-      isFocusing = true;
-      btn.textContent = '⏸ Пауза';
-      disp.style.color = 'var(--cyan)';
-      status.textContent = '👁 Я смотрю за тобой. Не смей сворачивать экран.';
-
-      focusInterval = setInterval(() => {
-        focusSeconds--;
-        renderTimer();
-        if (focusSeconds <= 0) {
-          clearInterval(focusInterval);
-          isFocusing = false;
-          btn.textContent = '▶ Старт слежки';
-          triggerGlitch(true);
-          addBytes(15);
-          status.textContent = 'Время вышло. Начислила +15 Байт, можешь отдохнуть 😉';
-        }
-      }, 1000);
+      const roll = Math.floor(Math.random() * 20) + 1;
+      document.getElementById('dice-log').textContent = `🎲 Кубик d20: выпало ${roll} (${roll >= 15 ? 'Удача!' : roll <= 5 ? 'Провал!' : 'Норма'})`;
+      processRpgStep(choiceText, roll);
     }
 
-    function resetFocusTimer() {
-      clearInterval(focusInterval);
-      isFocusing = false;
-      focusSeconds = 25 * 60;
-      renderTimer();
-      document.getElementById('focus-start-btn').textContent = '▶ Старт слежки';
-      document.getElementById('timer-display').style.color = 'var(--cyan)';
-      document.getElementById('focus-status').textContent = 'Если свернёшь приложение — я сразу замечу 👀 (+15 Байт за сессию)';
+    function rpgCustomTurn() {
+      const inp = document.getElementById('rpg-custom');
+      const txt = inp.value.trim();
+      if (!txt || !rpgState.active) return;
+      inp.value = '';
+      makeRpgChoice(txt);
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && isFocusing) {
-        triggerGlitch(true);
-        document.getElementById('timer-display').style.color = 'var(--red)';
-        document.getElementById('focus-status').innerHTML = '<b style="color:var(--red)">⚠️ ПОПАЛСЯ!</b> Я же видела, что ты ушёл с экрана. Вернись к делу 🔪';
-      }
-    });
+    async function sendChat() {
+      const inp = document.getElementById('chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
 
-    function setTodSpicy(val) {
-      spicyMode = val;
-      document.getElementById('mode-reg-btn').style.borderColor = !val ? 'var(--cyan)' : 'var(--border)';
-      document.getElementById('mode-sp-btn').style.borderColor = val ? 'var(--red)' : 'var(--border)';
-      document.getElementById('tod-card').textContent = val
-        ? '⚠️ Сюда лучше не лезть. Сам напросился — жми «Правда» или «Действие».'
-        : 'Обычный режим. Выбирай, трусишка.';
-    }
+      const log = document.getElementById('chat-log');
+      log.innerHTML += `<div class="msg user">${text.replace(/</g, '&lt;')}</div>`;
+      const loading = document.createElement('div');
+      loading.className = 'msg agetha';
+      loading.textContent = '...';
+      log.appendChild(loading);
+      log.scrollTop = log.scrollHeight;
 
-    async function playTod(type) {
-      const card = document.getElementById('tod-card');
-      card.textContent = 'Агета придумывает...';
-      const q = spicyMode
-        ? `Игра «Правда или действие», острый режим «сюда лучше не лезть» (смелый флирт и личные секреты). Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай один провокационный вопрос или смелое задание.`
-        : `Игра «Правда или действие», обычный режим. Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай каверзный вопрос или нестандартное задание.`;
       try {
-        card.textContent = await askAI(q, true, 600);
+        loading.textContent = await askAI(text, true, 1200);
+        addBytes(1);
       } catch (e) {
-        card.textContent = '*Ошибка генерации...*';
+        loading.textContent = '*Сбой связи...*';
       }
+      log.scrollTop = log.scrollHeight;
     }
         let audioCtx = null;
+    let guitarTone = 'dist';
+
     function getAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
+    }
+
+    function setGuitarTone(tone) {
+      guitarTone = tone;
+      document.getElementById('g-tone-dist').classList.toggle('btn-cyan', tone === 'dist');
+      document.getElementById('g-tone-glitch').classList.toggle('btn-cyan', tone === 'glitch');
+    }
+
+    function makeDistortionCurve(amount) {
+      const n = 44100, curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+      }
+      return curve;
     }
 
     function playGlitchSound() {
@@ -1168,14 +1614,48 @@ ${enemyInfo}
       try {
         const ctx = getAudio();
         const osc = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.18, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.95);
+        const shaper = ctx.createWaveShaper();
+
+        if (guitarTone === 'dist') {
+          osc.type = 'sawtooth';
+          osc2.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          osc2.frequency.setValueAtTime(freq * 1.498, ctx.currentTime);
+          shaper.curve = makeDistortionCurve(85);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.95);
+          osc.connect(shaper); osc2.connect(shaper);
+          shaper.connect(gain); gain.connect(ctx.destination);
+        } else {
+          osc.type = 'square';
+          osc2.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          osc2.frequency.setValueAtTime(freq * 2, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.98, ctx.currentTime + 0.5);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+          osc.connect(gain); osc2.connect(gain);
+          gain.connect(ctx.destination);
+        }
+
+        osc.start(); osc2.start();
+        osc.stop(ctx.currentTime + 1.0); osc2.stop(ctx.currentTime + 1.0);
       } catch (e) {}
+    }
+
+    let riffCooldown = false;
+    function playAgethaRiff() {
+      const notes = [82.41, 82.41, 164.81, 146.83, 130.81, 110.00, 123.47, 82.41];
+      notes.forEach((f, i) => {
+        setTimeout(() => playGuitarNote(f), i * 190);
+      });
+      if (!riffCooldown) {
+        riffCooldown = true;
+        addBytes(1);
+        setTimeout(() => riffCooldown = false, 8000);
+      }
     }
 
     let circusAnim = null;
@@ -1183,7 +1663,7 @@ ${enemyInfo}
       cancelAnimationFrame(circusAnim);
       const canvas = document.getElementById('circus-canvas');
       const ctx = canvas.getContext('2d');
-      let playerY = 104, velY = 0, jumping = false;
+      let playerY = 98, velY = 0, jumping = false;
       let obsX = 330, speed = 4.2, score = 0, alive = true, frame = 0;
 
       canvas.onpointerdown = () => { if (!jumping && alive) { velY = -10.5; jumping = true; } };
@@ -1191,19 +1671,20 @@ ${enemyInfo}
       function drawAgetha(x, y) {
         ctx.shadowColor = '#00f0ff';
         ctx.shadowBlur = 8;
-        ctx.fillStyle = '#0d1017';
+        ctx.fillStyle = '#2d2438';
         ctx.fillRect(x + 2, y + 2, 20, 16);
-        ctx.fillStyle = '#00f0ff';
-        ctx.fillRect(x + 3, y - 3, 4, 6);
-        ctx.fillRect(x + 17, y - 3, 4, 6);
-        ctx.fillStyle = '#e8ecf4';
+        ctx.fillStyle = '#ff6b4a';
+        ctx.fillRect(x + 2, y + 2, 8, 6);
+        ctx.fillStyle = '#3a86ff';
+        ctx.fillRect(x + 14, y + 2, 8, 6);
+        ctx.fillStyle = '#181d2b';
         ctx.fillRect(x + 5, y + 6, 14, 11);
         ctx.fillStyle = '#00f0ff';
-        ctx.fillRect(x + 7, y + 10, 3, 3);
-        ctx.fillRect(x + 14, y + 10, 3, 3);
-        ctx.fillStyle = '#181d2b';
+        ctx.fillRect(x + 7, y + 10, 4, 3);
+        ctx.fillRect(x + 13, y + 10, 4, 3);
+        ctx.fillStyle = '#141722';
         ctx.fillRect(x + 4, y + 18, 16, 12);
-        ctx.strokeStyle = '#00f0ff';
+        ctx.strokeStyle = '#ff4d94';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(x + 4, y + 18, 16, 12);
         const step = Math.floor(frame / 5) % 2 === 0 ? 0 : 3;
@@ -1214,7 +1695,7 @@ ${enemyInfo}
       }
 
       function drawMissCircle(x) {
-        const y = 92;
+        const y = 86;
         ctx.shadowColor = '#ff2a55';
         ctx.shadowBlur = 8;
         ctx.fillStyle = '#090a0f';
@@ -1248,10 +1729,10 @@ ${enemyInfo}
 
         ctx.strokeStyle = '#262d40';
         ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(0, 140); ctx.lineTo(canvas.width, 140); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, 134); ctx.lineTo(canvas.width, 134); ctx.stroke();
 
         playerY += velY; velY += 0.55;
-        if (playerY >= 104) { playerY = 104; velY = 0; jumping = false; }
+        if (playerY >= 98) { playerY = 98; velY = 0; jumping = false; }
 
         drawAgetha(36, playerY);
 
@@ -1265,12 +1746,12 @@ ${enemyInfo}
 
         drawMissCircle(obsX);
 
-        if (obsX - 10 < 56 && obsX + 20 > 38 && playerY + 34 > 98) {
+        if (obsX - 10 < 56 && obsX + 20 > 38 && playerY + 34 > 92) {
           alive = false;
           triggerGlitch(true);
           ctx.fillStyle = '#ff2a55';
           ctx.font = 'bold 13px Courier New';
-          ctx.fillText('ПОЙМАЛА! Мисс Циркуль довольна...', 18, 65);
+          ctx.fillText('ПОЙМАЛА! Мисс Циркуль довольна...', 18, 60);
           return;
         }
         circusAnim = requestAnimationFrame(loop);
@@ -1281,4 +1762,3 @@ ${enemyInfo}
 </body>
         </html>
           
-      
