@@ -309,7 +309,7 @@
     <!-- Живой питомец-вирус Агета на рабочем столе -->
     <div id="pet-widget">
       <div class="pet-head">
-        <img id="pet-img" class="pet-avatar" src="https://yandex.net" alt="Agetha" />
+        <img id="pet-img" class="pet-avatar" src="https://nocookie.net" alt="Agetha" />
         <div>
           <div style="font-size:11px; font-weight:bold; color:var(--accent)">Агета v2.0</div>
           <div style="font-size:9px; color:var(--muted)" id="pet-state">Наблюдает...</div>
@@ -327,8 +327,7 @@
         <button class="pet-btn" onclick="petAgetha()" title="Погладить / подколоть">👾 Тык</button>
       </div>
     </div>
-
-    <!-- ОКНО 1: СЮЖЕТНАЯ RPG + ВИЗУАЛЬНАЯ НОВЕЛЛА -->
+        <!-- ОКНО 1: СЮЖЕТНАЯ RPG + ВИЗУАЛЬНАЯ НОВЕЛЛА -->
     <div id="win-rpg" class="os-window">
       <div class="win-bar">
         <span>🌲 FPE & ОПАСНЫЙ ЛЕС // RPG</span>
@@ -372,7 +371,8 @@
         </div>
       </div>
     </div>
-        <!-- ОКНО 2: ЧАТ С АГЕТОЙ -->
+
+    <!-- ОКНО 2: ЧАТ С АГЕТОЙ -->
     <div id="win-chat" class="os-window">
       <div class="win-bar">
         <span>💬 ТЕРМИНАЛ АГЕТЫ</span>
@@ -512,8 +512,8 @@
     const API_URL = 'https://openrouter.ai';
 
     const AVATARS = {
-      normal: 'https://yandex.net',
-      angry: 'https://yandex.net',
+      normal: 'https://nocookie.net',
+      angry: 'https://tenor.com',
       flirt: 'https://jannyai.com'
     };
 
@@ -659,7 +659,6 @@
       if (saveToChat) history.push({ role: 'assistant', content: reply });
       return reply;
     }
-
     // ДВИЖОК СЮЖЕТНОЙ RPG (КАНОН KATIEVERSE / FPE & ОПАСНЫЙ ЛЕС)
     let rpgState = { active: false, arc: '', hp: 100, san: 100, hack: 3, item: 'Фонарик', enemy: null, log: [] };
 
@@ -693,7 +692,8 @@
 
       await processRpgStep(introPrompt, null);
     }
-          async function processRpgStep(actionText, diceRoll = null) {
+
+    async function processRpgStep(actionText, diceRoll = null) {
       const storyEl = document.getElementById('rpg-story');
       const choicesEl = document.getElementById('rpg-choices');
       storyEl.textContent = 'Агета просчитывает ветку сюжета...';
@@ -799,9 +799,8 @@ ${enemyInfo}
         loading.textContent = '*Сбой связи...*';
       }
       log.scrollTop = log.scrollHeight;
-    }
-
-    function showStudyTab(id) {
+        }
+          function showStudyTab(id) {
       document.querySelectorAll('.study-sec').forEach(s => s.style.display = 'none');
       document.getElementById(id).style.display = 'flex';
     }
@@ -822,7 +821,9 @@ ${enemyInfo}
       } catch (e) {
         box.textContent = '*Сбой при анализе...*';
       }
-          async function generateFlashcards() {
+    }
+
+    async function generateFlashcards() {
       const topic = document.getElementById('cards-topic').value.trim();
       if (!topic) return;
       const container = document.getElementById('cards-container');
@@ -1024,7 +1025,6 @@ ${enemyInfo}
 </body>
 </html>
 
-  
-                                                                 }
-      
+    
+
       
