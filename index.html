@@ -546,7 +546,161 @@
       <button class="pill" data-mood="angry" onclick="setMood('angry')">С пилой</button>
       <button class="pill" data-mood="flirt" onclick="setMood('flirt')">Флир</button>
     </div>
-  </div>
+  </div>  <script>
+    const MODEL = 'deepseek/deepseek-v4.1-flash-1214';
+    const ALLOWED_ID = 5498643473;
+    const API_URL = 'https://' + 'openrouter.ai/api/v1/chat/completions';
+
+    const AVATARS = {
+      normal: 'https://' + 'static.wikia.nocookie.net/4c62cf75-69a4-4f4f-af11-865edf009363/scale-to-width/755',
+      angry: 'https://' + 'https://tenor.com',
+      flirt: 'https://' + 'https://jannyai.com'
+    };
+
+    let userApiKey = localStorage.getItem('agetha_or_key') || '';
+    let userDossier = localStorage.getItem('agetha_dossier') || 'Живёт в Тольятти.';
+    let bytes = Number(localStorage.getItem('agetha_bytes') || 50);
+    let petEnergy = Number(localStorage.getItem('agetha_energy') || 80);
+    let petTrust = Number(localStorage.getItem('agetha_trust') || 50);
+    let currentMood = 'normal';
+    let spicyMode = false;
+    const history = [];
+
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const userId = tg.initDataUnsafe?.user?.id;
+      if (userId && userId !== ALLOWED_ID) {
+        document.getElementById('denied-screen').style.display = 'flex';
+      }
+    }
+
+    function updatePetUI() {
+      document.getElementById('bytes-badge').textContent = `💾 ${bytes} Байт`;
+      document.getElementById('val-energy').textContent = petEnergy;
+      document.getElementById('bar-energy').style.width = petEnergy + '%';
+      document.getElementById('val-trust').textContent = petTrust;
+      document.getElementById('bar-trust').style.width = petTrust + '%';
+      localStorage.setItem('agetha_bytes', bytes);
+      localStorage.setItem('agetha_energy', petEnergy);
+      localStorage.setItem('agetha_trust', petTrust);
+    }
+    updatePetUI();
+    document.getElementById('pet-img').src = AVATARS.normal;
+
+    function addBytes(n) {
+      bytes += n;
+      updatePetUI();
+    }
+
+    function feedAgetha() {
+      if (bytes < 10) {
+        document.getElementById('pet-bubble').textContent = 'Мало Байт! Реши задачу или поиграй в Циркуль.';
+        return;
+      }
+      bytes -= 10;
+      petEnergy = Math.min(100, petEnergy + 20);
+      petTrust = Math.min(100, petTrust + 3);
+      triggerGlitch(true);
+      document.getElementById('pet-bubble').textContent = 'Ммм, свежий трафик... Заряд сети восстановлен ⚡️';
+      updatePetUI();
+    }
+
+    function petAgetha() {
+      triggerGlitch(true);
+      const phrases = [
+        'Эй, пальцы убери от стекла, заляпаешь 🙄',
+        'Ну чего тыкаешь? Скучно стало?',
+        'Если будешь так тыкать, я тебе обои на телефоне снесу 😈',
+        'Ладно-ладно, вижу, что ты тут...'
+      ];
+      document.getElementById('pet-bubble').textContent = phrases[Math.floor(Math.random() * phrases.length)];
+      petTrust = Math.min(100, petTrust + 1);
+      updatePetUI();
+    }
+
+    function openWin(id) {
+      document.querySelectorAll('.os-window').forEach(w => w.classList.remove('open'));
+      document.getElementById(id).classList.add('open');
+      if (id === 'win-dossier') {
+        document.getElementById('dossier-input').value = userDossier;
+        document.getElementById('api-key-input').value = userApiKey;
+      }
+    }
+    function closeWin(id) { document.getElementById(id).classList.remove('open'); }
+
+    if (!userApiKey) openWin('win-dossier');
+
+    function saveApiKey() {
+      const val = document.getElementById('api-key-input').value.trim();
+      if (!val.startsWith('sk-')) return alert('Ключ должен начинаться с sk-or-v1-...');
+      localStorage.setItem('agetha_or_key', val);
+      userApiKey = val;
+      triggerGlitch(true);
+      closeWin('win-dossier');
+    }
+
+    function saveDossier() {
+      userDossier = document.getElementById('dossier-input').value.trim();
+      localStorage.setItem('agetha_dossier', userDossier);
+      triggerGlitch(true);
+      closeWin('win-dossier');
+    }
+
+    function triggerGlitch(withSound = true) {
+      document.body.classList.remove('glitch-active');
+      void document.body.offsetWidth;
+      document.body.classList.add('glitch-active');
+      if (withSound) playGlitchSound();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const tlt = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 4 * 3600000);
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('tlt-clock').textContent = `${pad(tlt.getHours())}:${pad(tlt.getMinutes())} ТЛТ`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    function setMood(mood) {
+      currentMood = mood;
+      triggerGlitch(true);
+      document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
+      const root = document.documentElement;
+      document.getElementById('pet-img').src = AVATARS[mood] || AVATARS.normal;
+
+      if (mood === 'angry') root.style.setProperty('--accent', '#ff2a55');
+      else if (mood === 'flirt') root.style.setProperty('--accent', '#ff4d94');
+      else root.style.setProperty('--accent', '#00f0ff');
+    }
+
+    function getPrompt() {
+      const moods = {
+        normal: 'Ты в обычном настроении: дерзкая, саркастичная, ленивая.',
+        angry: 'Ты в злом настроении: раздражённая, пугающая, с пилой.',
+        flirt: 'Ты в режиме смелого флирта: игривая, дразнящая, шепчешь через экран.'
+      };
+      return `Ты — Агета (Agetha), цифровой вирус из Katieverse / FPE. Досье на собеседника: ${userDossier}. ${moods[currentMood]} Отвечай живо, без шаблонов бота.`;
+    }
+
+    async function askAI(userText, saveToChat = true, maxTok = 1000) {
+      if (!userApiKey) { openWin('win-dossier'); return '*Вставь API-ключ в окне Досье...*'; }
+      const msgs = saveToChat ? [...history, { role: 'user', content: userText }] : [{ role: 'user', content: userText }];
+      if (saveToChat) { history.push({ role: 'user', content: userText }); if (history.length > 20) history.shift(); }
+
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${userApiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: MODEL, max_tokens: maxTok, temperature: 0.9, messages: [{ role: 'system', content: getPrompt() }, ...msgs] })
+      });
+      const data = await res.json();
+      const reply = data.choices?.[0]?.message?.content || '*Помехи на экране...*';
+      if (saveToChat) history.push({ role: 'assistant', content: reply });
+      return reply;
+    }
+                                               
       // ПОРТРЕТЫ ПЕРСОНАЖЕЙ KATIEVERSE / FPE ДЛЯ КРУПНОЙ РАМКИ В RPG
     const CUSTOM_PORTRAITS = {
       // Если захочешь поставить свою ссылку на арт/гифку — впиши сюда:
