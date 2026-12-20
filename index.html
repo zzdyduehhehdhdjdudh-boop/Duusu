@@ -546,15 +546,17 @@
       <button class="pill" data-mood="angry" onclick="setMood('angry')">С пилой</button>
       <button class="pill" data-mood="flirt" onclick="setMood('flirt')">Флир</button>
     </div>
-  </div>  <script>
+  </div> 
+  <script>
     const MODEL = 'deepseek/deepseek-v4.1-flash-1214';
     const ALLOWED_ID = 5498643473;
     const API_URL = 'https://' + 'openrouter.ai/api/v1/chat/completions';
 
     const AVATARS = {
       normal: 'https://' + 'static.wikia.nocookie.net/4c62cf75-69a4-4f4f-af11-865edf009363/scale-to-width/755',
-      angry: 'https://' + 'https://tenor.com',
-      flirt: 'https://' + 'https://jannyai.com'
+            angry: atob('aHR0cHM6Ly9tZWRpYTEudGVub3IuY29tL20vVTVZTy1yOGpJcGtBQUFBQy9hZ2V0aGEtZnBlLmdpZg=='),
+      flirt: atob('aHR0cHM6Ly9pbWFnZS5qYW5ueWFpLmNvbS9ib3QtYXZhdGFycy80ZUJndlJkX2lYSXptMXNxZjNfV2Uud2VicA==')
+      
     };
 
     let userApiKey = localStorage.getItem('agetha_or_key') || '';
