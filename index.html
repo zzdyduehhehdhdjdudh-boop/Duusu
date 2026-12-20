@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Agetha // Terminal</title>
+  <title>Agetha // OS v2.0</title>
   <script src="https://telegram.org"></script>
   <style>
     :root {
@@ -40,6 +40,17 @@
       z-index: 999;
     }
 
+    body.glitch-active {
+      animation: screenGlitch 0.35s steps(2, end);
+    }
+    @keyframes screenGlitch {
+      0% { transform: translate(0, 0); filter: hue-rotate(0deg); }
+      25% { transform: translate(-4px, 2px); filter: hue-rotate(90deg) contrast(1.4); }
+      50% { transform: translate(4px, -2px); filter: invert(0.15); }
+      75% { transform: translate(-2px, -1px); filter: hue-rotate(-90deg); }
+      100% { transform: translate(0, 0); filter: none; }
+    }
+
     #denied-screen {
       display: none;
       position: fixed;
@@ -54,21 +65,19 @@
       padding: 24px;
     }
     #denied-screen h1 { font-size: 26px; text-shadow: 2px 0 var(--cyan), -2px 0 var(--red); margin-bottom: 12px; }
-
-    .header {
+        .header {
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      position: relative;
+      gap: 10px;
     }
 
     .avatar-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 12px;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
       background: #050608;
       border: 2px solid var(--accent);
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
@@ -79,23 +88,35 @@
 
     .header-info { flex: 1; }
     .header-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
     }
     .status-dot {
+      display: inline-block;
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 8px var(--accent);
+      margin-right: 6px;
       animation: pulse 1.5s infinite;
     }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
+    .dossier-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
     .header-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .mood-bar { display: flex; gap: 5px; margin-top: 6px; }
+    .mood-bar { display: flex; gap: 5px; margin-top: 5px; }
     .mood-btn {
       background: #181c26;
       border: 1px solid var(--border);
@@ -119,8 +140,8 @@
     .tab {
       flex: 1;
       text-align: center;
-      padding: 10px 4px;
-      font-size: 12px;
+      padding: 9px 2px;
+      font-size: 11px;
       color: var(--muted);
       cursor: pointer;
       border-bottom: 2px solid transparent;
@@ -144,23 +165,16 @@
       user-select: text;
     }
     .msg {
-      max-width: 85%;
+      max-width: 86%;
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 13px;
       line-height: 1.4;
       word-wrap: break-word;
+      white-space: pre-wrap;
     }
-    .msg.agetha {
-      align-self: flex-start;
-      background: var(--panel);
-      border-left: 3px solid var(--accent);
-    }
-    .msg.user {
-      align-self: flex-end;
-      background: #1b2234;
-      border-right: 3px solid var(--blue);
-    }
+    .msg.agetha { align-self: flex-start; background: var(--panel); border-left: 3px solid var(--accent); }
+    .msg.user { align-self: flex-end; background: #1b2234; border-right: 3px solid var(--blue); }
 
     .chat-input-box {
       display: flex;
@@ -189,6 +203,84 @@
       cursor: pointer;
     }
 
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: #0a0c10;
+      border-bottom: 1px solid var(--border);
+    }
+    .sub-btn {
+      flex: 1;
+      padding: 7px 4px;
+      font-size: 11px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .sub-btn.active { border-color: var(--accent); color: var(--accent); font-weight: bold; }
+
+    .sub-view { display: none; flex: 1; flex-direction: column; overflow-y: auto; padding: 12px; gap: 10px; }
+    .sub-view.active { display: flex; }
+
+    textarea, .text-input {
+      width: 100%;
+      background: #050608;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      outline: none;
+      resize: none;
+    }
+    .btn-action {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary { background: var(--accent); color: #000; border: none; }
+
+    .result-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+
+    .flashcard {
+      background: var(--panel);
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .flashcard .fc-tag { font-size: 10px; color: var(--cyan); margin-bottom: 4px; }
+    .flashcard .fc-body { font-size: 13px; line-height: 1.4; }
+
+    .timer-display {
+      font-size: 42px;
+      font-weight: bold;
+      text-align: center;
+      color: var(--cyan);
+      padding: 16px 0;
+      text-shadow: 0 0 15px rgba(0,240,255,0.3);
+    }
+
     .tod-wrap {
       flex: 1;
       padding: 16px;
@@ -201,49 +293,22 @@
     }
     .tod-card {
       width: 100%;
-      min-height: 170px;
+      min-height: 160px;
       background: var(--panel);
       border: 1px solid var(--accent);
       border-radius: 14px;
-      padding: 18px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.45;
-      box-shadow: 0 0 20px rgba(0,0,0,0.6);
       user-select: text;
     }
-    .tod-controls { display: flex; gap: 10px; width: 100%; }
-    .btn-action {
-      flex: 1;
-      padding: 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
-    }
 
-    .game-wrap {
-      flex: 1;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .game-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      background: var(--panel);
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
     #arena {
       flex: 1;
+      min-height: 240px;
       background: #050608;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -252,95 +317,36 @@
     }
     .virus-node {
       position: absolute;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
       cursor: pointer;
-      animation: pop 0.15s ease-out;
     }
-    @keyframes pop { from { transform: scale(0.4); } to { transform: scale(1); } }
+    .guitar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex: 1; }
+    .guitar-fret {
+      background: linear-gradient(135deg, #151822, #0c0e14);
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-weight: bold;
+      cursor: pointer;
+      min-height: 64px;
+    }
+    .guitar-fret:active { background: var(--cyan); color: #000; }
   </style>
 </head>
-<body>
-  <div id="denied-screen">
-    <h1>⚡️ ДОСТУП ЗАПРЕЩЁН</h1>
-    <p>Агета захлопнула экран перед твоим носом. Тебя здесь не ждали.</p>
-  </div>
-
-  <div class="header">
-    <div class="avatar-box" id="avatar-box">
-      <img id="agetha-img" src="https://yandex.net" alt="Agetha" style="width:100%; height:100%; object-fit:cover; display:block;" />
-    </div>
-
-    <div class="header-info">
-      <div class="header-title">
-        <span class="status-dot"></span>
-        <span>AGETHA // OS</span>
-      </div>
-      <div class="header-sub" id="tlt-clock">Тольятти // синхронизация...</div>
-      <div class="mood-bar">
-        <button class="mood-btn active" data-mood="normal" onclick="setMood('normal')">Обычная</button>
-        <button class="mood-btn" data-mood="angry" onclick="setMood('angry')">С пилой</button>
-        <button class="mood-btn" data-mood="flirt" onclick="setMood('flirt')">Флирт</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab('chat', this)">💬 Экран</div>
-    <div class="tab" onclick="switchTab('tod', this)">🎲 П или Д</div>
-    <div class="tab" onclick="switchTab('game', this)">👾 Взлом</div>
-  </div>
-
-  <div id="tab-chat" class="screen active">
-    <div class="chat-log" id="chat-log">
-      <div class="msg agetha">...Ну привет. Решил заглянуть прямо ко мне в терминал? Осторожнее с экраном, не заляпай 😉</div>
-    </div>
-    <div class="chat-input-box">
-      <input type="text" id="chat-input" placeholder="Написать Агете..." onkeydown="if(event.key==='Enter') sendChat()" />
-      <button onclick="sendChat()">▶</button>
-    </div>
-  </div>
-
-  <div id="tab-tod" class="screen">
-    <div class="tod-wrap">
-      <div style="display:flex; gap:8px; width:100%;">
-        <button class="btn-action" id="mode-reg-btn" style="border-color:var(--cyan)" onclick="setTodSpicy(false)">🎲 Обычный</button>
-        <button class="btn-action" id="mode-sp-btn" onclick="setTodSpicy(true)">🔥 Сюда лучше не лезть</button>
-      </div>
-      <div class="tod-card" id="tod-card">Выбирай режим и жми «Правда» или «Действие», трусишка.</div>
-      <div class="tod-controls">
-        <button class="btn-action" onclick="playTod('truth')">🗣 Правда</button>
-        <button class="btn-action" onclick="playTod('dare')">⚡️ Действие</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="tab-game" class="screen">
-    <div class="game-wrap">
-      <div class="game-stats">
-        <span>Счёт: <b id="g-score">0</b></span>
-        <span id="g-comment" style="color:var(--cyan)">Лови пакеты данных!</span>
-      </div>
-      <div id="arena"></div>
-      <button class="btn-action" onclick="startVirusGame()">▶ Запустить вирусный поток</button>
-    </div>
-  </div>
-    <div id="key-modal" style="display:none; position:fixed; inset:0; background:rgba(5,6,8,0.96); z-index:950; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center;">
-    <h2 style="color:var(--cyan); margin-bottom:10px; font-size:18px;">⚡️ ТРЕБУЕТСЯ КЛЮЧ ДОСТУПА</h2>
-    <p style="color:var(--muted); font-size:12px; margin-bottom:16px; line-height:1.4;">Вставь свой API-ключ OpenRouter. Он сохранится только локально в памяти твоего телефона.</p>
-    <input type="password" id="api-key-input" placeholder="sk-or-v1-..." style="width:100%; max-width:340px; padding:12px; border-radius:8px; border:1px solid var(--cyan); background:#0d1017; color:var(--text); font-size:13px; margin-bottom:12px; outline:none;" />
-    <button onclick="saveApiKey()" style="width:100%; max-width:340px; padding:12px; border-radius:8px; border:none; background:var(--cyan); color:#000; font-weight:bold; font-size:13px; cursor:pointer;">Подключиться к экрану</button>
-  </div>
-
   <script>
     const MODEL = 'deepseek/deepseek-v4.1-flash-1214';
     const ALLOWED_ID = 5498643473;
-    const API_URL = 'https://openrouter.ai' + '/api/v1/chat/completions';
+    const API_URL = 'https://openrouter.ai';
 
     const AVATARS = {
       normal: 'https://yandex.net',
@@ -349,6 +355,7 @@
     };
 
     let userApiKey = localStorage.getItem('agetha_or_key') || '';
+    let userDossier = localStorage.getItem('agetha_dossier') || 'Живёт в Тольятти.';
 
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -364,15 +371,32 @@
       document.getElementById('key-modal').style.display = 'flex';
     }
 
+    function triggerGlitch(withSound = true) {
+      document.body.classList.remove('glitch-active');
+      void document.body.offsetWidth;
+      document.body.classList.add('glitch-active');
+      if (withSound) playGlitchSound();
+    }
+
     function saveApiKey() {
       const val = document.getElementById('api-key-input').value.trim();
-      if (!val.startsWith('sk-')) {
-        alert('Ключ должен начинаться с sk-or-v1-...');
-        return;
-      }
+      if (!val.startsWith('sk-')) return alert('Ключ должен начинаться с sk-or-v1-...');
       localStorage.setItem('agetha_or_key', val);
       userApiKey = val;
       document.getElementById('key-modal').style.display = 'none';
+      triggerGlitch(true);
+    }
+
+    function openDossierModal() {
+      document.getElementById('dossier-input').value = userDossier;
+      document.getElementById('dossier-modal').style.display = 'flex';
+    }
+
+    function saveDossier() {
+      userDossier = document.getElementById('dossier-input').value.trim();
+      localStorage.setItem('agetha_dossier', userDossier);
+      document.getElementById('dossier-modal').style.display = 'none';
+      triggerGlitch(true);
     }
 
     let currentMood = 'normal';
@@ -395,27 +419,25 @@
       document.getElementById('tab-' + name).classList.add('active');
     }
 
+    function switchSub(group, name, el) {
+      const parent = document.getElementById('tab-' + group);
+      parent.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+      parent.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById(group + '-' + name).classList.add('active');
+    }
+
     function setMood(mood) {
       currentMood = mood;
+      triggerGlitch(true);
       document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
       const root = document.documentElement;
       const img = document.getElementById('agetha-img');
-      const box = document.getElementById('avatar-box');
+      if (AVATARS[mood]) img.src = AVATARS[mood];
 
-      if (AVATARS[mood]) {
-        img.src = AVATARS[mood];
-      }
-
-      if (mood === 'angry') {
-        root.style.setProperty('--accent', '#ff2a55');
-        box.style.boxShadow = '0 0 14px rgba(255, 42, 85, 0.45)';
-      } else if (mood === 'flirt') {
-        root.style.setProperty('--accent', '#ff4d94');
-        box.style.boxShadow = '0 0 14px rgba(255, 77, 148, 0.45)';
-      } else {
-        root.style.setProperty('--accent', '#00f0ff');
-        box.style.boxShadow = '0 0 12px rgba(0, 240, 255, 0.25)';
-      }
+      if (mood === 'angry') root.style.setProperty('--accent', '#ff2a55');
+      else if (mood === 'flirt') root.style.setProperty('--accent', '#ff4d94');
+      else root.style.setProperty('--accent', '#00f0ff');
     }
 
     function getPrompt() {
@@ -424,38 +446,39 @@
         angry: 'Ты в злом настроении: раздражённая, пугающая, с пилой, угрожаешь сбоями.',
         flirt: 'Ты в режиме смелого флирта: игривая, дразнящая, шепчешь через экран, провоцируешь, чередуй эмодзи (😉, 😏, 😈, 🫦, 👀, 🔥, 🖤).'
       };
-      return `Ты — Агета (Agetha), цифровой вирус из FPE / Katieverse. Общаешься со своим единственным знакомым человеком (из Тольятти). ${moods[currentMood]} Отвечай живо, коротко (1-3 предложения), без шаблонов бота.`;
+      return `Ты — Агета (Agetha), цифровой вирус из FPE / Katieverse. Досье на собеседника: ${userDossier}. ${moods[currentMood]} Отвечай живо, без шаблонов бота.`;
     }
 
-    async function askAI(userText) {
+    async function askAI(userText, saveToChat = true, maxTok = 1000) {
       if (!userApiKey) {
         document.getElementById('key-modal').style.display = 'flex';
         return '*Нет ключа доступа...*';
       }
+      const msgs = saveToChat
+        ? [...history, { role: 'user', content: userText }]
+        : [{ role: 'user', content: userText }];
 
-      history.push({ role: 'user', content: userText });
-      if (history.length > 20) history.shift();
+      if (saveToChat) {
+        history.push({ role: 'user', content: userText });
+        if (history.length > 20) history.shift();
+      }
 
       const res = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${userApiKey}`,
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Authorization': `Bearer ${userApiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: MODEL,
-          max_tokens: 800,
+          max_tokens: maxTok,
           temperature: 0.9,
-          messages: [{ role: 'system', content: getPrompt() }, ...history]
+          messages: [{ role: 'system', content: getPrompt() }, ...msgs]
         })
       });
       const data = await res.json();
       const reply = data.choices?.[0]?.message?.content || '*Помехи на экране...* Попробуй ещё раз.';
-      history.push({ role: 'assistant', content: reply });
+      if (saveToChat) history.push({ role: 'assistant', content: reply });
       return reply;
     }
-
-    async function sendChat() {
+        async function sendChat() {
       const inp = document.getElementById('chat-input');
       const text = inp.value.trim();
       if (!text) return;
@@ -470,14 +493,126 @@
       log.scrollTop = log.scrollHeight;
 
       try {
-        loading.textContent = await askAI(text);
+        loading.textContent = await askAI(text, true, 1200);
       } catch (e) {
         loading.textContent = '*Сбой связи...*';
       }
       log.scrollTop = log.scrollHeight;
     }
 
-    function setTodSpicy(val) {
+    async function runHack(mode) {
+      const input = document.getElementById('hack-input').value.trim();
+      if (!input) return;
+      const box = document.getElementById('hack-result');
+      box.textContent = 'Взламываю задачу...';
+      const tasks = {
+        explain: `Объясни этот материал или код простыми словами в своём стиле Агеты (будто сливаешь закрытую шпаргалку):\n\n${input}`,
+        bug: `Найди все ошибки/баги в этом коде, покажи исправленный вариант и коротко объясни в чём был косяк:\n\n${input}`,
+        solve: `Реши эту задачу по шагам, понятно и без лишней воды:\n\n${input}`
+      };
+      try {
+        box.textContent = await askAI(tasks[mode], false, 2000);
+      } catch (e) {
+        box.textContent = '*Сбой при анализе...*';
+      }
+    }
+
+    async function generateFlashcards() {
+      const topic = document.getElementById('cards-topic').value.trim();
+      if (!topic) return;
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '<div class="result-box">Генерирую шпаргалки...</div>';
+
+      const prompt = `Создай 5 коротких учебных карточек-шпаргалок по теме "${topic}". Выдай СТРОГО в формате JSON массива без лишнего текста: [{"q":"вопрос или термин","a":"короткий ответ"}]`;
+      try {
+        const raw = await askAI(prompt, false, 1500);
+        const jsonMatch = raw.match(/\[[\s\S]*\]/);
+        const cards = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
+        container.innerHTML = '';
+        cards.forEach((c, idx) => {
+          const el = document.createElement('div');
+          el.className = 'flashcard';
+          let flipped = false;
+          el.innerHTML = `<div class="fc-tag">КАРТОЧКА #${idx + 1} (нажми, чтобы перевернуть)</div><div class="fc-body">${c.q}</div>`;
+          el.onclick = () => {
+            flipped = !flipped;
+            el.style.borderColor = flipped ? 'var(--yellow)' : 'var(--cyan)';
+            el.innerHTML = `<div class="fc-tag" style="color:${flipped ? 'var(--yellow)' : 'var(--cyan)'}">${flipped ? 'ОТВЕТ:' : 'ВОПРОС:'}</div><div class="fc-body">${flipped ? c.a : c.q}</div>`;
+          };
+          container.appendChild(el);
+        });
+      } catch (e) {
+        container.innerHTML = '<div class="result-box">Не удалось собрать карточки, попробуй уточнить тему.</div>';
+      }
+    }
+
+    let focusSeconds = 25 * 60;
+    let focusInterval = null;
+    let isFocusing = false;
+
+    function renderTimer() {
+      const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+      const s = String(focusSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function setFocusTime(mins) {
+      if (isFocusing) return;
+      focusSeconds = mins * 60;
+      renderTimer();
+    }
+
+    function toggleFocusTimer() {
+      const btn = document.getElementById('focus-start-btn');
+      const status = document.getElementById('focus-status');
+      const disp = document.getElementById('timer-display');
+
+      if (isFocusing) {
+        clearInterval(focusInterval);
+        isFocusing = false;
+        btn.textContent = '▶ Продолжить';
+        status.textContent = 'Пауза. Не затягивай.';
+        return;
+      }
+
+      isFocusing = true;
+      btn.textContent = '⏸ Пауза';
+      disp.style.color = 'var(--cyan)';
+      status.textContent = '👁 Я смотрю за тобой. Не смей сворачивать экран.';
+
+      focusInterval = setInterval(() => {
+        focusSeconds--;
+        renderTimer();
+        if (focusSeconds <= 0) {
+          clearInterval(focusInterval);
+          isFocusing = false;
+          btn.textContent = '▶ Запустить слежку';
+          triggerGlitch(true);
+          status.textContent = 'Время вышло. Ладно, неплохо справился, можешь отдохнуть 😉';
+        }
+      }, 1000);
+    }
+
+    function resetFocusTimer() {
+      clearInterval(focusInterval);
+      isFocusing = false;
+      focusSeconds = 25 * 60;
+      renderTimer();
+      document.getElementById('focus-start-btn').textContent = '▶ Запустить слежку';
+      document.getElementById('timer-display').style.color = 'var(--cyan)';
+      document.getElementById('focus-status').textContent = 'Если свернёшь приложение или уйдёшь с экрана — я сразу замечу 👀';
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isFocusing) {
+        triggerGlitch(true);
+        const disp = document.getElementById('timer-display');
+        const status = document.getElementById('focus-status');
+        disp.style.color = 'var(--red)';
+        status.innerHTML = '<b>⚠️ ПОПАЛСЯ!</b> Я же видела, что ты ушёл с экрана. Вернись к делу, пока я не достала пилу 🔪';
+      }
+    });
+        function setTodSpicy(val) {
       spicyMode = val;
       document.getElementById('mode-reg-btn').style.borderColor = !val ? 'var(--cyan)' : 'var(--border)';
       document.getElementById('mode-sp-btn').style.borderColor = val ? 'var(--red)' : 'var(--border)';
@@ -493,17 +628,124 @@
         ? `Игра «Правда или действие», острый пикантный режим «сюда лучше не лезть» (смелый флирт и личные секреты). Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай один провокационный вопрос или смелое задание в твоём стиле.`
         : `Игра «Правда или действие», обычный режим. Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай каверзный вопрос или нестандартное задание.`;
       try {
-        card.textContent = await askAI(q);
+        card.textContent = await askAI(q, true, 600);
       } catch (e) {
         card.textContent = '*Ошибка генерации...*';
       }
     }
 
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playGlitchSound() {
+      try {
+        const ctx = getAudio();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch (e) {}
+    }
+
+    function playGuitarNote(freq) {
+      try {
+        const ctx = getAudio();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.95);
+      } catch (e) {}
+    }
+
+    let circusAnim = null;
+    let cBest = Number(localStorage.getItem('agetha_circus_best') || 0);
+    document.getElementById('c-best').textContent = cBest;
+
+    function startCircusGame() {
+      cancelAnimationFrame(circusAnim);
+      const canvas = document.getElementById('circus-canvas');
+      const ctx = canvas.getContext('2d');
+      let playerY = 140, velY = 0, jumping = false;
+      let obsX = 350, speed = 4.2, score = 0, alive = true;
+
+      canvas.onpointerdown = () => {
+        if (!jumping && alive) { velY = -10.5; jumping = true; }
+      };
+
+      function loop() {
+        if (!alive) return;
+        ctx.fillStyle = '#050608';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = '#232838';
+        ctx.beginPath();
+        ctx.moveTo(0, 172);
+        ctx.lineTo(canvas.width, 172);
+        ctx.stroke();
+
+        playerY += velY;
+        velY += 0.55;
+        if (playerY >= 140) { playerY = 140; velY = 0; jumping = false; }
+
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillRect(40, playerY, 24, 32);
+
+        obsX -= speed;
+        if (obsX < -25) {
+          obsX = 340 + Math.random() * 100;
+          score++;
+          speed += 0.18;
+          document.getElementById('c-score').textContent = score;
+          if (score > cBest) {
+            cBest = score;
+            localStorage.setItem('agetha_circus_best', cBest);
+            document.getElementById('c-best').textContent = cBest;
+          }
+        }
+
+        ctx.fillStyle = '#ff2a55';
+        ctx.beginPath();
+        ctx.moveTo(obsX, 172);
+        ctx.lineTo(obsX + 12, 134);
+        ctx.lineTo(obsX + 24, 172);
+        ctx.fill();
+
+        if (obsX < 62 && obsX + 20 > 42 && playerY + 30 > 138) {
+          alive = false;
+          triggerGlitch(true);
+          ctx.fillStyle = '#ff2a55';
+          ctx.font = 'bold 16px Courier New';
+          ctx.fillText('ПОЙМАЛА! Мисс Циркуль довольна...', 24, 95);
+          return;
+        }
+
+        circusAnim = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
     let gameTimer = null;
-    let score = 0;
+    let vScore = 0;
     function startVirusGame() {
       clearInterval(gameTimer);
-      score = 0;
+      vScore = 0;
       document.getElementById('g-score').textContent = '0';
       document.getElementById('g-comment').textContent = 'Не зевай!';
       const arena = document.getElementById('arena');
@@ -516,18 +758,19 @@
         node.textContent = isSaw ? '🪚' : '👾';
         node.style.background = isSaw ? 'rgba(255,42,85,0.2)' : 'rgba(0,240,255,0.15)';
         node.style.border = isSaw ? '1px solid #ff2a55' : '1px solid #00f0ff';
-        node.style.left = Math.floor(Math.random() * (arena.clientWidth - 52)) + 'px';
-        node.style.top = Math.floor(Math.random() * (arena.clientHeight - 52)) + 'px';
+        node.style.left = Math.floor(Math.random() * Math.max(20, arena.clientWidth - 52)) + 'px';
+        node.style.top = Math.floor(Math.random() * Math.max(20, arena.clientHeight - 52)) + 'px';
 
         node.onclick = () => {
           if (isSaw) {
-            score = Math.max(0, score - 2);
+            vScore = Math.max(0, vScore - 2);
+            triggerGlitch(true);
             document.getElementById('g-comment').textContent = 'Ай! Пилу не трогай 🙄';
           } else {
-            score++;
-            document.getElementById('g-comment').textContent = score > 10 ? 'Неплохо для человека 😉' : 'Лови ещё!';
+            vScore++;
+            document.getElementById('g-comment').textContent = vScore > 10 ? 'Неплохо для человека 😉' : 'Лови ещё!';
           }
-          document.getElementById('g-score').textContent = score;
+          document.getElementById('g-score').textContent = vScore;
           node.remove();
         };
 
