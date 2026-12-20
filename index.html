@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Agetha // OS v2.0</title>
+  <title>Agetha // Desktop OS & RPG</title>
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg: #08090c;
-      --panel: #11131a;
-      --border: #232838;
+      --bg: #07080b;
+      --panel: #10131c;
+      --win-header: #181d2b;
+      --border: #262d40;
       --cyan: #00f0ff;
       --red: #ff2a55;
       --yellow: #ffd60a;
       --blue: #3a86ff;
+      --green: #00e676;
       --text: #e8ecf4;
-      --muted: #7a8499;
+      --muted: #7e889e;
       --accent: #00f0ff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Courier New', Courier, monospace; }
 
     body {
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 30%, #111625 0%, #06070a 100%);
       color: var(--text);
       height: 100vh;
       display: flex;
@@ -35,14 +37,12 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0px, rgba(0,0,0,0.16) 1px, transparent 1px, transparent 3px);
       pointer-events: none;
-      z-index: 999;
+      z-index: 9999;
     }
 
-    body.glitch-active {
-      animation: screenGlitch 0.35s steps(2, end);
-    }
+    body.glitch-active { animation: screenGlitch 0.35s steps(2, end); }
     @keyframes screenGlitch {
       0% { transform: translate(0, 0); filter: hue-rotate(0deg); }
       25% { transform: translate(-4px, 2px); filter: hue-rotate(90deg) contrast(1.4); }
@@ -52,298 +52,461 @@
     }
 
     #denied-screen {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #050002;
-      color: var(--red);
-      z-index: 1000;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-    }
-    #denied-screen h1 { font-size: 26px; text-shadow: 2px 0 var(--cyan), -2px 0 var(--red); margin-bottom: 12px; }
-        .header {
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: none; position: fixed; inset: 0; background: #050002; color: var(--red);
+      z-index: 10000; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
     }
 
-    .avatar-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 10px;
-      background: #050608;
-      border: 2px solid var(--accent);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
-      flex-shrink: 0;
+    /* Верхняя панель системы */
+    .top-bar {
+      background: #0a0c12;
+      border-bottom: 1px solid var(--border);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      z-index: 50;
+    }
+    .top-badge {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 5px;
+      color: var(--cyan);
+    }
+
+    /* Рабочий стол */
+    #desktop {
+      flex: 1;
+      position: relative;
+      padding: 12px;
       overflow: hidden;
+    }
+
+    .desktop-icons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 340px;
+    }
+
+    .d-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 4px;
+      border-radius: 10px;
+      background: rgba(16, 19, 28, 0.65);
+      border: 1px solid rgba(38, 45, 64, 0.7);
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .d-icon:active { transform: scale(0.94); border-color: var(--accent); }
+    .d-icon span.ico { font-size: 26px; }
+    .d-icon span.lbl { font-size: 10px; color: var(--text); line-height: 1.2; }
+
+    /* Живой чиби-вирус Агета на рабочем столе */
+    #pet-widget {
+      position: absolute;
+      bottom: 14px;
+      right: 12px;
+      width: 155px;
+      background: rgba(12, 15, 23, 0.92);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+      z-index: 40;
       transition: 0.3s;
     }
-
-    .header-info { flex: 1; }
-    .header-title {
-      font-size: 15px;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .pet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .pet-avatar {
+      width: 40px; height: 40px; border-radius: 8px;
+      border: 1px solid var(--accent); object-fit: cover;
     }
-    .status-dot {
-      display: inline-block;
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-      margin-right: 6px;
-      animation: pulse 1.5s infinite;
+    .pet-bubble {
+      font-size: 10px; color: var(--text); background: #181d2b;
+      padding: 5px 7px; border-radius: 7px; margin-bottom: 6px; line-height: 1.3;
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    .dossier-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--cyan);
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 5px;
-      cursor: pointer;
+    .stat-row { font-size: 9px; color: var(--muted); margin-bottom: 3px; }
+    .stat-bar { height: 4px; background: #1d2230; border-radius: 2px; overflow: hidden; margin-top: 2px; }
+    .stat-fill { height: 100%; background: var(--cyan); transition: 0.3s; }
+    .pet-actions { display: flex; gap: 4px; margin-top: 6px; }
+    .pet-btn {
+      flex: 1; background: #181d2b; border: 1px solid var(--border);
+      color: var(--text); font-size: 11px; padding: 4px 0; border-radius: 5px; cursor: pointer;
     }
-
-    .header-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .mood-bar { display: flex; gap: 5px; margin-top: 5px; }
-    .mood-btn {
-      background: #181c26;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .mood-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(0, 240, 255, 0.08);
-    }
-
-    .tabs {
-      display: flex;
-      background: #0c0e14;
-      border-bottom: 1px solid var(--border);
-    }
-    .tab {
-      flex: 1;
-      text-align: center;
-      padding: 9px 2px;
-      font-size: 11px;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-    }
-    .tab.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-      font-weight: bold;
-    }
-
-    .screen { display: none; flex: 1; flex-direction: column; overflow: hidden; }
-    .screen.active { display: flex; }
-
-    .chat-log {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      user-select: text;
-    }
-    .msg {
-      max-width: 86%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      line-height: 1.4;
-      word-wrap: break-word;
-      white-space: pre-wrap;
-    }
-    .msg.agetha { align-self: flex-start; background: var(--panel); border-left: 3px solid var(--accent); }
-    .msg.user { align-self: flex-end; background: #1b2234; border-right: 3px solid var(--blue); }
-
-    .chat-input-box {
-      display: flex;
-      padding: 8px;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      gap: 8px;
-    }
-    .chat-input-box input {
-      flex: 1;
-      background: #08090c;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 13px;
-      outline: none;
-    }
-    .chat-input-box button {
-      background: var(--accent);
-      color: #000;
-      border: none;
-      padding: 0 14px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .sub-tabs {
-      display: flex;
-      gap: 6px;
-      padding: 8px;
-      background: #0a0c10;
-      border-bottom: 1px solid var(--border);
-    }
-    .sub-btn {
-      flex: 1;
-      padding: 7px 4px;
-      font-size: 11px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      border-radius: 6px;
-      cursor: pointer;
-      text-align: center;
-    }
-    .sub-btn.active { border-color: var(--accent); color: var(--accent); font-weight: bold; }
-
-    .sub-view { display: none; flex: 1; flex-direction: column; overflow-y: auto; padding: 12px; gap: 10px; }
-    .sub-view.active { display: flex; }
-
-    textarea, .text-input {
-      width: 100%;
-      background: #050608;
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      outline: none;
-      resize: none;
-    }
-    .btn-action {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-weight: bold;
-      font-size: 12px;
-      cursor: pointer;
-      text-align: center;
-    }
-    .btn-primary { background: var(--accent); color: #000; border: none; }
-
-    .result-box {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 12px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      user-select: text;
-    }
-
-    .flashcard {
-      background: var(--panel);
-      border: 1px solid var(--cyan);
-      border-radius: 10px;
-      padding: 14px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .flashcard .fc-tag { font-size: 10px; color: var(--cyan); margin-bottom: 4px; }
-    .flashcard .fc-body { font-size: 13px; line-height: 1.4; }
-
-    .timer-display {
-      font-size: 42px;
-      font-weight: bold;
-      text-align: center;
-      color: var(--cyan);
-      padding: 16px 0;
-      text-shadow: 0 0 15px rgba(0,240,255,0.3);
-    }
-
-    .tod-wrap {
-      flex: 1;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      text-align: center;
-    }
-    .tod-card {
-      width: 100%;
-      min-height: 160px;
+        /* Всплывающие окна ОС */
+    .os-window {
+      display: none;
+      position: absolute;
+      inset: 8px;
       background: var(--panel);
       border: 1px solid var(--accent);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      line-height: 1.45;
-      user-select: text;
-    }
-
-    #arena {
-      flex: 1;
-      min-height: 240px;
-      background: #050608;
-      border: 1px solid var(--border);
       border-radius: 12px;
-      position: relative;
+      flex-direction: column;
+      z-index: 100;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.85);
       overflow: hidden;
     }
-    .virus-node {
-      position: absolute;
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
+    .os-window.open { display: flex; }
+
+    .win-bar {
+      background: var(--win-header);
+      padding: 8px 12px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: bold;
     }
-    .guitar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; flex: 1; }
-    .guitar-fret {
-      background: linear-gradient(135deg, #151822, #0c0e14);
-      border: 1px solid var(--cyan);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
+    .win-close {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       font-weight: bold;
       cursor: pointer;
-      min-height: 64px;
     }
-    .guitar-fret:active { background: var(--cyan); color: #000; }
+
+    .win-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 10px;
+      gap: 8px;
+    }
+
+    /* Чат */
+    .chat-log {
+      flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; user-select: text;
+    }
+    .msg {
+      max-width: 86%; padding: 8px 10px; border-radius: 9px; font-size: 12px; line-height: 1.4; white-space: pre-wrap;
+    }
+    .msg.agetha { align-self: flex-start; background: #161b28; border-left: 3px solid var(--accent); }
+    .msg.user { align-self: flex-end; background: #1e273d; border-right: 3px solid var(--blue); }
+    .chat-input-row { display: flex; gap: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+
+    input, textarea {
+      background: #07080c; border: 1px solid var(--border); color: var(--text);
+      padding: 9px; border-radius: 7px; font-size: 12px; outline: none; width: 100%;
+    }
+    .btn {
+      background: #181d2b; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center;
+    }
+    .btn-cyan { background: var(--cyan); color: #000; border: none; }
+    .btn-red { background: var(--red); color: #fff; border: none; }
+    .btn-yellow { background: var(--yellow); color: #000; border: none; }
+
+    /* Сюжетная RPG + Визуальная новелла */
+    .rpg-hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #090b10;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 10px;
+      text-align: center;
+    }
+    .rpg-scene-box {
+      background: linear-gradient(180deg, #131826 0%, #090b10 100%);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      position: relative;
+    }
+    .enemy-card {
+      display: none;
+      background: rgba(255, 42, 85, 0.12);
+      border: 1px solid var(--red);
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .enemy-card.active { display: block; }
+    .rpg-story-text {
+      font-size: 12px; line-height: 1.45; user-select: text; max-height: 180px; overflow-y: auto;
+    }
+    .rpg-choices { display: flex; flex-direction: column; gap: 6px; }
+    .dice-box {
+      font-size: 11px; color: var(--yellow); text-align: center;
+      background: rgba(255, 214, 10, 0.08); padding: 5px; border-radius: 6px;
+    }
+
+    /* Нижняя панель задач (Пуск) */
+    .taskbar {
+      background: #0a0c12;
+      border-top: 1px solid var(--border);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+    .mood-pills { display: flex; gap: 4px; }
+    .pill {
+      font-size: 10px; padding: 4px 7px; border-radius: 5px;
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .pill.active { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
-  <script>
+<body>
+  <div id="denied-screen">
+    <h1>⚡️ ДОСТУП ЗАПРЕЩЁН</h1>
+    <p>Агета захлопнула рабочий стол перед твоим носом.</p>
+  </div>
+
+  <!-- Верхняя панель -->
+  <div class="top-bar">
+    <div><span class="status-dot"></span><b>AGETHA // DESKTOP</b></div>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <span class="top-badge" id="bytes-badge">💾 50 Байт</span>
+      <span id="tlt-clock" style="color:var(--muted)">--:--</span>
+    </div>
+  </div>
+
+  <!-- Рабочий стол -->
+  <div id="desktop">
+    <div class="desktop-icons">
+      <div class="d-icon" onclick="openWin('win-rpg')">
+        <span class="ico">🌲</span>
+        <span class="lbl">Сюжет RPG<br>FPE & Лес</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-chat')">
+        <span class="ico">💬</span>
+        <span class="lbl">Терминал<br>Агеты</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-study')">
+        <span class="ico">💻</span>
+        <span class="lbl">Учёба / Код<br>& Фокус</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-tod')">
+        <span class="ico">🎲</span>
+        <span class="lbl">Правда или<br>Действие</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-games')">
+        <span class="ico">🎸</span>
+        <span class="lbl">Гитара &<br>Циркуль</span>
+      </div>
+      <div class="d-icon" onclick="openWin('win-dossier')">
+        <span class="ico">📁</span>
+        <span class="lbl">Досье &<br>Ключ API</span>
+      </div>
+    </div>
+
+    <!-- Живой питомец-вирус Агета на рабочем столе -->
+    <div id="pet-widget">
+      <div class="pet-head">
+        <img id="pet-img" class="pet-avatar" src="https://yandex.net" alt="Agetha" />
+        <div>
+          <div style="font-size:11px; font-weight:bold; color:var(--accent)">Агета v2.0</div>
+          <div style="font-size:9px; color:var(--muted)" id="pet-state">Наблюдает...</div>
+        </div>
+      </div>
+      <div class="pet-bubble" id="pet-bubble">Скучно на рабочем столе... Покорми меня данными или пошли в лес.</div>
+      <div class="stat-row">Заряд сети: <span id="val-energy">80</span>%
+        <div class="stat-bar"><div class="stat-fill" id="bar-energy" style="width:80%"></div></div>
+      </div>
+      <div class="stat-row">Доверие: <span id="val-trust">50</span>%
+        <div class="stat-bar"><div class="stat-fill" id="bar-trust" style="width:50%; background:var(--yellow)"></div></div>
+      </div>
+      <div class="pet-actions">
+        <button class="pet-btn" onclick="feedAgetha()" title="Скормить 10 Байт">🔋 +Сеть</button>
+        <button class="pet-btn" onclick="petAgetha()" title="Погладить / подколоть">👾 Тык</button>
+      </div>
+    </div>
+
+    <!-- ОКНО 1: СЮЖЕТНАЯ RPG + ВИЗУАЛЬНАЯ НОВЕЛЛА -->
+    <div id="win-rpg" class="os-window">
+      <div class="win-bar">
+        <span>🌲 FPE & ОПАСНЫЙ ЛЕС // RPG</span>
+        <button class="win-close" onclick="closeWin('win-rpg')">✕</button>
+      </div>
+      <div class="win-body">
+        <div class="rpg-hud">
+          <div>❤️ HP<br><b id="rpg-hp" style="color:var(--green)">100</b></div>
+          <div>🧠 Рассудок<br><b id="rpg-san" style="color:var(--cyan)">100</b></div>
+          <div>⚡️ Взлом<br><b id="rpg-hack" style="color:var(--yellow)">3</b></div>
+          <div>🎒 Предмет<br><b id="rpg-item">Фонарик</b></div>
+        </div>
+
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-cyan" style="flex:1" onclick="startRpgArc('school')">🏫 Бумажная школа</button>
+          <button class="btn btn-red" style="flex:1" onclick="startRpgArc('forest')">🌲 Опасный лес</button>
+        </div>
+
+        <!-- Карточка врага во время боя -->
+        <div id="enemy-box" class="enemy-card">
+          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:bold; color:var(--red);">
+            <span id="enemy-name">Мисс Циркуль</span>
+            <span>HP врага: <span id="enemy-hp">60</span></span>
+          </div>
+          <div style="font-size:10px; color:var(--muted); margin-top:2px;" id="enemy-desc">Гигантский циркуль вместо левой руки...</div>
+        </div>
+
+        <div class="rpg-scene-box">
+          <div class="rpg-story-text" id="rpg-story">Выбери локацию сверху, чтобы начать сюжет. Агета будет сидеть у тебя в телефоне, подсказывать, взламывать двери и комментировать твои бои с персонажами Katieverse.</div>
+        </div>
+
+        <div class="dice-box" id="dice-log">🎲 Бросок кубика d20: ожидание хода...</div>
+
+        <!-- Кнопки выбора или боя -->
+        <div class="rpg-choices" id="rpg-choices"></div>
+
+        <!-- Свой вариант действия в сюжете -->
+        <div style="display:flex; gap:6px; margin-top:auto;">
+          <input type="text" id="rpg-custom" placeholder="Своё действие или удар..." onkeydown="if(event.key==='Enter') rpgCustomTurn()" />
+          <button class="btn btn-cyan" onclick="rpgCustomTurn()">▶</button>
+        </div>
+      </div>
+    </div>
+        <!-- ОКНО 2: ЧАТ С АГЕТОЙ -->
+    <div id="win-chat" class="os-window">
+      <div class="win-bar">
+        <span>💬 ТЕРМИНАЛ АГЕТЫ</span>
+        <button class="win-close" onclick="closeWin('win-chat')">✕</button>
+      </div>
+      <div class="win-body">
+        <div class="chat-log" id="chat-log">
+          <div class="msg agetha">...Ну привет. Решил открыть окно терминала? Осторожнее со стеклом, не заляпай 😉</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Написать Агете..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn btn-cyan" onclick="sendChat()">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 3: УЧЁБА, КОД И ФОКУС -->
+    <div id="win-study" class="os-window">
+      <div class="win-bar">
+        <span>💻 УЧЁБА, КОД & ФОКУС</span>
+        <button class="win-close" onclick="closeWin('win-study')">✕</button>
+      </div>
+      <div class="win-body">
+        <div style="display:flex; gap:5px;">
+          <button class="btn" style="flex:1" onclick="showStudyTab('s-hack')">🛠 Код/ДЗ</button>
+          <button class="btn" style="flex:1" onclick="showStudyTab('s-cards')">🗂 Шпоры</button>
+          <button class="btn" style="flex:1" onclick="showStudyTab('s-focus')">👁 Фокус</button>
+        </div>
+
+        <div id="s-hack" class="study-sec" style="display:flex; flex-direction:column; gap:8px;">
+          <textarea id="hack-input" rows="4" placeholder="Вставь код с ошибкой или задачу..."></textarea>
+          <div style="display:flex; gap:5px;">
+            <button class="btn" style="flex:1" onclick="runHack('explain')">💡 Объясни</button>
+            <button class="btn" style="flex:1" onclick="runHack('bug')">🐞 Баг</button>
+            <button class="btn" style="flex:1" onclick="runHack('solve')">⚡ Реши</button>
+          </div>
+          <div id="hack-result" style="background:#090b10; border:1px solid var(--border); padding:8px; border-radius:7px; font-size:11px; white-space:pre-wrap; user-select:text;">Жду материал (+5 Байт за разбор)...</div>
+        </div>
+
+        <div id="s-cards" class="study-sec" style="display:none; flex-direction:column; gap:8px;">
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="cards-topic" placeholder="Тема для шпаргалок..." />
+            <button class="btn btn-cyan" onclick="generateFlashcards()">Создать</button>
+          </div>
+          <div id="cards-container" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div id="s-focus" class="study-sec" style="display:none; flex-direction:column; gap:8px; text-align:center;">
+          <div id="focus-status" style="font-size:11px; color:var(--muted);">Если свернёшь приложение — я сразу замечу 👀 (+15 Байт за сессию)</div>
+          <div id="timer-display" style="font-size:36px; font-weight:bold; color:var(--cyan); padding:10px 0;">25:00</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn" style="flex:1" onclick="setFocusTime(15)">15м</button>
+            <button class="btn" style="flex:1" onclick="setFocusTime(25)">25м</button>
+            <button class="btn" style="flex:1" onclick="setFocusTime(45)">45м</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-cyan" style="flex:1" id="focus-start-btn" onclick="toggleFocusTimer()">▶ Старт слежки</button>
+            <button class="btn" onclick="resetFocusTimer()">Сброс</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 4: ПРАВДА ИЛИ ДЕЙСТВИЕ -->
+    <div id="win-tod" class="os-window">
+      <div class="win-bar">
+        <span>🎲 ПРАВДА ИЛИ ДЕЙСТВИЕ</span>
+        <button class="win-close" onclick="closeWin('win-tod')">✕</button>
+      </div>
+      <div class="win-body" style="justify-content:center; text-align:center;">
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="mode-reg-btn" style="flex:1; border-color:var(--cyan)" onclick="setTodSpicy(false)">🎲 Обычный</button>
+          <button class="btn" id="mode-sp-btn" style="flex:1" onclick="setTodSpicy(true)">🔥 Сюда лучше не лезть</button>
+        </div>
+        <div id="tod-card" style="background:#090b10; border:1px solid var(--accent); border-radius:10px; padding:16px; min-height:140px; display:flex; align-items:center; justify-content:center; font-size:12px; user-select:text;">Выбирай режим и жми кнопку ниже.</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" style="flex:1" onclick="playTod('truth')">🗣 Правда</button>
+          <button class="btn" style="flex:1" onclick="playTod('dare')">⚡️ Действие</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ОКНО 5: ГИТАРА И ПОБЕГ ОТ МИСС ЦИРКУЛЬ -->
+    <div id="win-games" class="os-window">
+      <div class="win-bar">
+        <span>🎸 ГИТАРА & ПОБЕГ ОТ ЦИРКУЛЬ</span>
+        <button class="win-close" onclick="closeWin('win-games')">✕</button>
+      </div>
+      <div class="win-body">
+        <div style="font-size:11px; color:var(--cyan);">Электрогитара Агеты:</div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
+          <button class="btn" onpointerdown="playGuitarNote(110)">E2 Бас</button>
+          <button class="btn" onpointerdown="playGuitarNote(130.81)">C3 Рифф</button>
+          <button class="btn" onpointerdown="playGuitarNote(146.83)">D3 Рифф</button>
+          <button class="btn" onpointerdown="playGuitarNote(164.81)">E3 Драйв</button>
+          <button class="btn" onpointerdown="playGuitarNote(196)">G3 Соло</button>
+          <button class="btn" onpointerdown="playGuitarNote(220)">A3 Финал</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:6px;">
+          <span>Побег от мисс Циркуль (тап = прыжок):</span>
+          <span>Очки: <b id="c-score">0</b></span>
+        </div>
+        <canvas id="circus-canvas" width="320" height="160" style="width:100%; background:#050608; border:1px solid var(--border); border-radius:8px;"></canvas>
+        <button class="btn btn-cyan" onclick="startCircusGame()">▶ Бежать (+2 Байта за прыжок)</button>
+      </div>
+    </div>
+
+    <!-- ОКНО 6: ДОСЬЕ И КЛЮЧ API -->
+    <div id="win-dossier" class="os-window">
+      <div class="win-bar">
+        <span>📁 ДОСЬЕ & НАСТРОЙКИ</span>
+        <button class="win-close" onclick="closeWin('win-dossier')">✕</button>
+      </div>
+      <div class="win-body">
+        <div style="font-size:11px; color:var(--muted);">Досье из бота (вставь текст из /memory):</div>
+        <textarea id="dossier-input" rows="5" placeholder="Факты о тебе..."></textarea>
+        <button class="btn btn-cyan" onclick="saveDossier()">Сохранить досье</button>
+        <div style="font-size:11px; color:var(--muted); margin-top:8px;">API-ключ OpenRouter (хранится только у тебя):</div>
+        <input type="password" id="api-key-input" placeholder="sk-or-v1-..." />
+        <button class="btn" onclick="saveApiKey()">Обновить ключ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Нижняя панель задач -->
+  <div class="taskbar">
+    <div style="font-size:11px; color:var(--muted);">Режим:</div>
+    <div class="mood-pills">
+      <button class="pill active" data-mood="normal" onclick="setMood('normal')">Обычная</button>
+      <button class="pill" data-mood="angry" onclick="setMood('angry')">С пилой</button>
+      <button class="pill" data-mood="flirt" onclick="setMood('flirt')">Флир</button>
+    </div>
+  </div>
+    <script>
     const MODEL = 'deepseek/deepseek-v4.1-flash-1214';
     const ALLOWED_ID = 5498643473;
     const API_URL = 'https://openrouter.ai';
@@ -356,6 +519,12 @@
 
     let userApiKey = localStorage.getItem('agetha_or_key') || '';
     let userDossier = localStorage.getItem('agetha_dossier') || 'Живёт в Тольятти.';
+    let bytes = Number(localStorage.getItem('agetha_bytes') || 50);
+    let petEnergy = Number(localStorage.getItem('agetha_energy') || 80);
+    let petTrust = Number(localStorage.getItem('agetha_trust') || 50);
+    let currentMood = 'normal';
+    let spicyMode = false;
+    const history = [];
 
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -367,8 +536,75 @@
       }
     }
 
-    if (!userApiKey) {
-      document.getElementById('key-modal').style.display = 'flex';
+    function updatePetUI() {
+      document.getElementById('bytes-badge').textContent = `💾 ${bytes} Байт`;
+      document.getElementById('val-energy').textContent = petEnergy;
+      document.getElementById('bar-energy').style.width = petEnergy + '%';
+      document.getElementById('val-trust').textContent = petTrust;
+      document.getElementById('bar-trust').style.width = petTrust + '%';
+      localStorage.setItem('agetha_bytes', bytes);
+      localStorage.setItem('agetha_energy', petEnergy);
+      localStorage.setItem('agetha_trust', petTrust);
+    }
+    updatePetUI();
+
+    function addBytes(n) {
+      bytes += n;
+      updatePetUI();
+    }
+
+    function feedAgetha() {
+      if (bytes < 10) {
+        document.getElementById('pet-bubble').textContent = 'Мало Байт! Реши задачу или поиграй в Циркуль.';
+        return;
+      }
+      bytes -= 10;
+      petEnergy = Math.min(100, petEnergy + 20);
+      petTrust = Math.min(100, petTrust + 3);
+      triggerGlitch(true);
+      document.getElementById('pet-bubble').textContent = 'Ммм, свежий трафик... Заряд сети восстановлен ⚡️';
+      updatePetUI();
+    }
+
+    function petAgetha() {
+      triggerGlitch(true);
+      const phrases = [
+        'Эй, пальцы убери от стекла, заляпаешь 🙄',
+        'Ну чего тыкаешь? Скучно стало?',
+        'Если будешь так тыкать, я тебе обои на телефоне снесу 😈',
+        'Ладно-ладно, вижу, что ты тут...'
+      ];
+      document.getElementById('pet-bubble').textContent = phrases[Math.floor(Math.random() * phrases.length)];
+      petTrust = Math.min(100, petTrust + 1);
+      updatePetUI();
+    }
+
+    function openWin(id) {
+      document.querySelectorAll('.os-window').forEach(w => w.classList.remove('open'));
+      document.getElementById(id).classList.add('open');
+      if (id === 'win-dossier') {
+        document.getElementById('dossier-input').value = userDossier;
+        document.getElementById('api-key-input').value = userApiKey;
+      }
+    }
+    function closeWin(id) { document.getElementById(id).classList.remove('open'); }
+
+    if (!userApiKey) openWin('win-dossier');
+
+    function saveApiKey() {
+      const val = document.getElementById('api-key-input').value.trim();
+      if (!val.startsWith('sk-')) return alert('Ключ должен начинаться с sk-or-v1-...');
+      localStorage.setItem('agetha_or_key', val);
+      userApiKey = val;
+      triggerGlitch(true);
+      closeWin('win-dossier');
+    }
+
+    function saveDossier() {
+      userDossier = document.getElementById('dossier-input').value.trim();
+      localStorage.setItem('agetha_dossier', userDossier);
+      triggerGlitch(true);
+      closeWin('win-dossier');
     }
 
     function triggerGlitch(withSound = true) {
@@ -378,62 +614,21 @@
       if (withSound) playGlitchSound();
     }
 
-    function saveApiKey() {
-      const val = document.getElementById('api-key-input').value.trim();
-      if (!val.startsWith('sk-')) return alert('Ключ должен начинаться с sk-or-v1-...');
-      localStorage.setItem('agetha_or_key', val);
-      userApiKey = val;
-      document.getElementById('key-modal').style.display = 'none';
-      triggerGlitch(true);
-    }
-
-    function openDossierModal() {
-      document.getElementById('dossier-input').value = userDossier;
-      document.getElementById('dossier-modal').style.display = 'flex';
-    }
-
-    function saveDossier() {
-      userDossier = document.getElementById('dossier-input').value.trim();
-      localStorage.setItem('agetha_dossier', userDossier);
-      document.getElementById('dossier-modal').style.display = 'none';
-      triggerGlitch(true);
-    }
-
-    let currentMood = 'normal';
-    let spicyMode = false;
-    const history = [];
-
     function updateClock() {
       const now = new Date();
       const tlt = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 4 * 3600000);
       const pad = n => String(n).padStart(2, '0');
-      document.getElementById('tlt-clock').textContent = `Тольятти // ${pad(tlt.getHours())}:${pad(tlt.getMinutes())}`;
+      document.getElementById('tlt-clock').textContent = `${pad(tlt.getHours())}:${pad(tlt.getMinutes())} ТЛТ`;
     }
     updateClock();
     setInterval(updateClock, 15000);
 
-    function switchTab(name, el) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('tab-' + name).classList.add('active');
-    }
-
-    function switchSub(group, name, el) {
-      const parent = document.getElementById('tab-' + group);
-      parent.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
-      parent.querySelectorAll('.sub-view').forEach(v => v.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById(group + '-' + name).classList.add('active');
-    }
-
     function setMood(mood) {
       currentMood = mood;
       triggerGlitch(true);
-      document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
+      document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
       const root = document.documentElement;
-      const img = document.getElementById('agetha-img');
-      if (AVATARS[mood]) img.src = AVATARS[mood];
+      document.getElementById('pet-img').src = AVATARS[mood] || AVATARS.normal;
 
       if (mood === 'angry') root.style.setProperty('--accent', '#ff2a55');
       else if (mood === 'flirt') root.style.setProperty('--accent', '#ff4d94');
@@ -442,43 +637,148 @@
 
     function getPrompt() {
       const moods = {
-        normal: 'Ты в обычном настроении: дерзкая, саркастичная, ленивая. Не повторяй смайлики подряд.',
-        angry: 'Ты в злом настроении: раздражённая, пугающая, с пилой, угрожаешь сбоями.',
-        flirt: 'Ты в режиме смелого флирта: игривая, дразнящая, шепчешь через экран, провоцируешь, чередуй эмодзи (😉, 😏, 😈, 🫦, 👀, 🔥, 🖤).'
+        normal: 'Ты в обычном настроении: дерзкая, саркастичная, ленивая.',
+        angry: 'Ты в злом настроении: раздражённая, пугающая, с пилой.',
+        flirt: 'Ты в режиме смелого флирта: игривая, дразнящая, шепчешь через экран.'
       };
-      return `Ты — Агета (Agetha), цифровой вирус из FPE / Katieverse. Досье на собеседника: ${userDossier}. ${moods[currentMood]} Отвечай живо, без шаблонов бота.`;
+      return `Ты — Агета (Agetha), цифровой вирус из Katieverse / FPE. Досье на собеседника: ${userDossier}. ${moods[currentMood]} Отвечай живо, без шаблонов бота.`;
     }
 
     async function askAI(userText, saveToChat = true, maxTok = 1000) {
-      if (!userApiKey) {
-        document.getElementById('key-modal').style.display = 'flex';
-        return '*Нет ключа доступа...*';
-      }
-      const msgs = saveToChat
-        ? [...history, { role: 'user', content: userText }]
-        : [{ role: 'user', content: userText }];
-
-      if (saveToChat) {
-        history.push({ role: 'user', content: userText });
-        if (history.length > 20) history.shift();
-      }
+      if (!userApiKey) { openWin('win-dossier'); return '*Вставь API-ключ в окне Досье...*'; }
+      const msgs = saveToChat ? [...history, { role: 'user', content: userText }] : [{ role: 'user', content: userText }];
+      if (saveToChat) { history.push({ role: 'user', content: userText }); if (history.length > 20) history.shift(); }
 
       const res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${userApiKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: MODEL,
-          max_tokens: maxTok,
-          temperature: 0.9,
-          messages: [{ role: 'system', content: getPrompt() }, ...msgs]
-        })
+        body: JSON.stringify({ model: MODEL, max_tokens: maxTok, temperature: 0.9, messages: [{ role: 'system', content: getPrompt() }, ...msgs] })
       });
       const data = await res.json();
-      const reply = data.choices?.[0]?.message?.content || '*Помехи на экране...* Попробуй ещё раз.';
+      const reply = data.choices?.[0]?.message?.content || '*Помехи на экране...*';
       if (saveToChat) history.push({ role: 'assistant', content: reply });
       return reply;
     }
-        async function sendChat() {
+
+    // ДВИЖОК СЮЖЕТНОЙ RPG (КАНОН KATIEVERSE / FPE & ОПАСНЫЙ ЛЕС)
+    let rpgState = { active: false, arc: '', hp: 100, san: 100, hack: 3, item: 'Фонарик', enemy: null, log: [] };
+
+    function updateRpgHud() {
+      document.getElementById('rpg-hp').textContent = rpgState.hp;
+      document.getElementById('rpg-san').textContent = rpgState.san;
+      document.getElementById('rpg-hack').textContent = rpgState.hack;
+      document.getElementById('rpg-item').textContent = rpgState.item;
+      const eBox = document.getElementById('enemy-box');
+      if (rpgState.enemy && rpgState.enemy.hp > 0) {
+        eBox.classList.add('active');
+        document.getElementById('enemy-name').textContent = rpgState.enemy.name;
+        document.getElementById('enemy-hp').textContent = rpgState.enemy.hp;
+        document.getElementById('enemy-desc').textContent = rpgState.enemy.desc;
+      } else {
+        eBox.classList.remove('active');
+      }
+    }
+
+    async function startRpgArc(arc) {
+      triggerGlitch(true);
+      rpgState = {
+        active: true, arc, hp: 100, san: 100, hack: 3,
+        item: arc === 'school' ? 'Ключ-карта' : 'Ракетница',
+        enemy: null, log: []
+      };
+      updateRpgHud();
+      const introPrompt = arc === 'school'
+        ? `Начни сюжетную RPG-новеллу во вселенной Fundamental Paper Education (Бумажная школа Katie). Игрок заперт в школе после уроков. Каноничные персонажи: Мисс Циркуль (огромный рост, чёрные рога, гигантский циркуль вместо левой руки, любит печенье Oreo, убивает двоечников), Мисс Блуми (канцелярский нож вместо руки), Мисс Тавель (вендиго, когти), Оливер, Зип, Эдвард и жуткая демоническая Алиса за запертой дверью с треугольником. Ты (Агета) сидишь в телефоне игрока как его проводник-вирус. Опиши начало сцены (3-4 предложения) и дай 3 варианта выбора в конце в формате JSON: {"story":"текст","enemy":null,"choices":["вариант 1","вариант 2","вариант 3"]}`
+        : `Начни сюжетную RPG-новеллу в Опасном лесу (Dangerous Forest из Katieverse). Каноничные персонажи: Фен (высокая женщина-монстр с когтями и пастью, охотится в лесу, близка с Зистер), Зистер (девушка в красном плаще), Миллер (агрессивный парень), Безымянный оборотень, Анова, Крейзи, Вивиан. Ты (Агета) сидишь в телефоне игрока, подсвечиваешь тропу и помогаешь взломом. Опиши начало сцены в ночном лесу (3-4 предложения) и выдай ответ СТРОГО в формате JSON: {"story":"текст","enemy":null,"choices":["вариант 1","вариант 2","вариант 3"]}`;
+
+      await processRpgStep(introPrompt, null);
+    }
+          async function processRpgStep(actionText, diceRoll = null) {
+      const storyEl = document.getElementById('rpg-story');
+      const choicesEl = document.getElementById('rpg-choices');
+      storyEl.textContent = 'Агета просчитывает ветку сюжета...';
+      choicesEl.innerHTML = '';
+
+      const rollInfo = diceRoll !== null ? `Результат броска кубика d20 игрока: ${diceRoll} из 20 (${diceRoll >= 15 ? 'критический успех!' : diceRoll <= 5 ? 'провал!' : 'средний результат'}).` : '';
+      const enemyInfo = rpgState.enemy ? `Текущий враг в бою: ${rpgState.enemy.name} (HP: ${rpgState.enemy.hp}).` : 'Сейчас боя нет, но враг может появиться, если игрок попадётся.';
+
+      const prompt = `Продолжи сюжетную RPG по Katieverse (${rpgState.arc === 'school' ? 'Бумажная школа' : 'Опасный лес'}).
+Состояние игрока: HP=${rpgState.hp}, Рассудок=${rpgState.san}, Заряды взлома Агеты=${rpgState.hack}, Предмет=${rpgState.item}.
+${enemyInfo}
+Действие игрока: "${actionText}". ${rollInfo}
+Предыдущие события: ${rpgState.log.slice(-3).join(' | ')}
+
+ПРАВИЛА ОТВЕТА (СТРОГО JSON без markdown-обёртки):
+{
+  "story": "Описание сцены от лица Агеты (3-4 предложения, с атмосферой, действиями каноничных персонажей и комментарием Агеты).",
+  "hpDelta": 0,
+  "sanDelta": 0,
+  "enemy": null,
+  "choices": ["Действие 1", "Действие 2", "⚡ Взлом Агеты (потратить заряд)"]
+}
+Примечание: если начинается бой или бой продолжается, передай в "enemy" объект {"name":"Имя врага","hp":число,"desc":"краткое описание угрозы"}. Если враг побеждён или игрок сбежал — передай "enemy": null.`;
+
+      try {
+        const raw = await askAI(prompt, false, 1500);
+        const match = raw.match(/\{[\s\S]*\}/);
+        const data = JSON.parse(match ? match[0] : raw);
+
+        rpgState.hp = Math.max(0, Math.min(100, rpgState.hp + (Number(data.hpDelta) || 0)));
+        rpgState.san = Math.max(0, Math.min(100, rpgState.san + (Number(data.sanDelta) || 0)));
+        rpgState.enemy = data.enemy || null;
+        rpgState.log.push(data.story);
+
+        if ((Number(data.hpDelta) || 0) < 0) triggerGlitch(true);
+        updateRpgHud();
+
+        if (rpgState.hp <= 0 || rpgState.san <= 0) {
+          storyEl.innerHTML = `<b style="color:var(--red)">💀 КОНЕЦ ИГРЫ:</b> ${data.story}\n\n<i>Агета вздыхает: «Ну я же предупреждала... Жми на локацию сверху, попробуем ещё раз».</i>`;
+          return;
+        }
+
+        storyEl.textContent = data.story;
+        addBytes(3);
+
+        (data.choices || ['Осмотреться', 'Идти дальше']).forEach(choiceText => {
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = choiceText;
+          btn.onclick = () => makeRpgChoice(choiceText);
+          choicesEl.appendChild(btn);
+        });
+      } catch (e) {
+        storyEl.textContent = '*Помехи в симуляции...* Попробуй нажать ещё раз или впиши своё действие ниже.';
+      }
+    }
+
+    function makeRpgChoice(choiceText) {
+      if (choiceText.includes('Взлом Агеты')) {
+        if (rpgState.hack <= 0) {
+          document.getElementById('dice-log').textContent = '⚠️ У Агеты кончились заряды взлома на эту вылазку!';
+          return;
+        }
+        rpgState.hack--;
+        updateRpgHud();
+        triggerGlitch(true);
+        document.getElementById('dice-log').textContent = '⚡️ Агета взломала систему за тебя (Авто-успех 20/20)!';
+        processRpgStep(choiceText, 20);
+        return;
+      }
+
+      const roll = Math.floor(Math.random() * 20) + 1;
+      document.getElementById('dice-log').textContent = `🎲 Кубик d20: выпало ${roll} (${roll >= 15 ? 'Удача!' : roll <= 5 ? 'Провал!' : 'Норма'})`;
+      processRpgStep(choiceText, roll);
+    }
+
+    function rpgCustomTurn() {
+      const inp = document.getElementById('rpg-custom');
+      const txt = inp.value.trim();
+      if (!txt || !rpgState.active) return;
+      inp.value = '';
+      makeRpgChoice(txt);
+    }
+
+    async function sendChat() {
       const inp = document.getElementById('chat-input');
       const text = inp.value.trim();
       if (!text) return;
@@ -494,10 +794,16 @@
 
       try {
         loading.textContent = await askAI(text, true, 1200);
+        addBytes(1);
       } catch (e) {
         loading.textContent = '*Сбой связи...*';
       }
       log.scrollTop = log.scrollHeight;
+    }
+
+    function showStudyTab(id) {
+      document.querySelectorAll('.study-sec').forEach(s => s.style.display = 'none');
+      document.getElementById(id).style.display = 'flex';
     }
 
     async function runHack(mode) {
@@ -506,43 +812,43 @@
       const box = document.getElementById('hack-result');
       box.textContent = 'Взламываю задачу...';
       const tasks = {
-        explain: `Объясни этот материал или код простыми словами в своём стиле Агеты (будто сливаешь закрытую шпаргалку):\n\n${input}`,
-        bug: `Найди все ошибки/баги в этом коде, покажи исправленный вариант и коротко объясни в чём был косяк:\n\n${input}`,
+        explain: `Объясни этот материал или код простыми словами в своём стиле Агеты:\n\n${input}`,
+        bug: `Найди баги в этом коде, покажи исправленный код и коротко объясни ошибку:\n\n${input}`,
         solve: `Реши эту задачу по шагам, понятно и без лишней воды:\n\n${input}`
       };
       try {
         box.textContent = await askAI(tasks[mode], false, 2000);
+        addBytes(5);
       } catch (e) {
         box.textContent = '*Сбой при анализе...*';
       }
-    }
-
-    async function generateFlashcards() {
+          async function generateFlashcards() {
       const topic = document.getElementById('cards-topic').value.trim();
       if (!topic) return;
       const container = document.getElementById('cards-container');
-      container.innerHTML = '<div class="result-box">Генерирую шпаргалки...</div>';
+      container.innerHTML = '<div style="font-size:11px;">Генерирую шпаргалки...</div>';
 
-      const prompt = `Создай 5 коротких учебных карточек-шпаргалок по теме "${topic}". Выдай СТРОГО в формате JSON массива без лишнего текста: [{"q":"вопрос или термин","a":"короткий ответ"}]`;
+      const prompt = `Создай 5 коротких карточек-шпаргалок по теме "${topic}". Выдай СТРОГО JSON массив без лишнего текста: [{"q":"вопрос","a":"короткий ответ"}]`;
       try {
         const raw = await askAI(prompt, false, 1500);
-        const jsonMatch = raw.match(/\[[\s\S]*\]/);
-        const cards = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
+        const match = raw.match(/\[[\s\S]*\]/);
+        const cards = JSON.parse(match ? match[0] : raw);
         container.innerHTML = '';
+        addBytes(5);
         cards.forEach((c, idx) => {
           const el = document.createElement('div');
-          el.className = 'flashcard';
+          el.style.cssText = 'background:#090b10; border:1px solid var(--cyan); border-radius:8px; padding:10px; font-size:12px; cursor:pointer;';
           let flipped = false;
-          el.innerHTML = `<div class="fc-tag">КАРТОЧКА #${idx + 1} (нажми, чтобы перевернуть)</div><div class="fc-body">${c.q}</div>`;
+          el.innerHTML = `<div style="font-size:9px; color:var(--cyan);">КАРТОЧКА #${idx + 1} (нажми)</div><div>${c.q}</div>`;
           el.onclick = () => {
             flipped = !flipped;
             el.style.borderColor = flipped ? 'var(--yellow)' : 'var(--cyan)';
-            el.innerHTML = `<div class="fc-tag" style="color:${flipped ? 'var(--yellow)' : 'var(--cyan)'}">${flipped ? 'ОТВЕТ:' : 'ВОПРОС:'}</div><div class="fc-body">${flipped ? c.a : c.q}</div>`;
+            el.innerHTML = `<div style="font-size:9px; color:${flipped ? 'var(--yellow)' : 'var(--cyan)'};">${flipped ? 'ОТВЕТ:' : 'ВОПРОС:'}</div><div>${flipped ? c.a : c.q}</div>`;
           };
           container.appendChild(el);
         });
       } catch (e) {
-        container.innerHTML = '<div class="result-box">Не удалось собрать карточки, попробуй уточнить тему.</div>';
+        container.innerHTML = '<div style="font-size:11px; color:var(--red);">Не удалось собрать карточки, уточни тему.</div>';
       }
     }
 
@@ -555,12 +861,7 @@
       const s = String(focusSeconds % 60).padStart(2, '0');
       document.getElementById('timer-display').textContent = `${m}:${s}`;
     }
-
-    function setFocusTime(mins) {
-      if (isFocusing) return;
-      focusSeconds = mins * 60;
-      renderTimer();
-    }
+    function setFocusTime(mins) { if (!isFocusing) { focusSeconds = mins * 60; renderTimer(); } }
 
     function toggleFocusTimer() {
       const btn = document.getElementById('focus-start-btn');
@@ -586,9 +887,10 @@
         if (focusSeconds <= 0) {
           clearInterval(focusInterval);
           isFocusing = false;
-          btn.textContent = '▶ Запустить слежку';
+          btn.textContent = '▶ Старт слежки';
           triggerGlitch(true);
-          status.textContent = 'Время вышло. Ладно, неплохо справился, можешь отдохнуть 😉';
+          addBytes(15);
+          status.textContent = 'Время вышло. Начислила +15 Байт, можешь отдохнуть 😉';
         }
       }, 1000);
     }
@@ -598,21 +900,20 @@
       isFocusing = false;
       focusSeconds = 25 * 60;
       renderTimer();
-      document.getElementById('focus-start-btn').textContent = '▶ Запустить слежку';
+      document.getElementById('focus-start-btn').textContent = '▶ Старт слежки';
       document.getElementById('timer-display').style.color = 'var(--cyan)';
-      document.getElementById('focus-status').textContent = 'Если свернёшь приложение или уйдёшь с экрана — я сразу замечу 👀';
+      document.getElementById('focus-status').textContent = 'Если свернёшь приложение — я сразу замечу 👀 (+15 Байт за сессию)';
     }
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && isFocusing) {
         triggerGlitch(true);
-        const disp = document.getElementById('timer-display');
-        const status = document.getElementById('focus-status');
-        disp.style.color = 'var(--red)';
-        status.innerHTML = '<b>⚠️ ПОПАЛСЯ!</b> Я же видела, что ты ушёл с экрана. Вернись к делу, пока я не достала пилу 🔪';
+        document.getElementById('timer-display').style.color = 'var(--red)';
+        document.getElementById('focus-status').innerHTML = '<b style="color:var(--red)">⚠️ ПОПАЛСЯ!</b> Я же видела, что ты ушёл с экрана. Вернись к делу 🔪';
       }
     });
-        function setTodSpicy(val) {
+
+    function setTodSpicy(val) {
       spicyMode = val;
       document.getElementById('mode-reg-btn').style.borderColor = !val ? 'var(--cyan)' : 'var(--border)';
       document.getElementById('mode-sp-btn').style.borderColor = val ? 'var(--red)' : 'var(--border)';
@@ -625,7 +926,7 @@
       const card = document.getElementById('tod-card');
       card.textContent = 'Агета придумывает...';
       const q = spicyMode
-        ? `Игра «Правда или действие», острый пикантный режим «сюда лучше не лезть» (смелый флирт и личные секреты). Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай один провокационный вопрос или смелое задание в твоём стиле.`
+        ? `Игра «Правда или действие», острый режим «сюда лучше не лезть» (смелый флирт и личные секреты). Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай один провокационный вопрос или смелое задание.`
         : `Игра «Правда или действие», обычный режим. Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай каверзный вопрос или нестандартное задание.`;
       try {
         card.textContent = await askAI(q, true, 600);
@@ -651,10 +952,8 @@
         osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.14);
         gain.gain.setValueAtTime(0.08, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.15);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.15);
       } catch (e) {}
     }
 
@@ -667,117 +966,65 @@
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
         gain.gain.setValueAtTime(0.18, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.95);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.95);
       } catch (e) {}
     }
 
     let circusAnim = null;
-    let cBest = Number(localStorage.getItem('agetha_circus_best') || 0);
-    document.getElementById('c-best').textContent = cBest;
-
     function startCircusGame() {
       cancelAnimationFrame(circusAnim);
       const canvas = document.getElementById('circus-canvas');
       const ctx = canvas.getContext('2d');
-      let playerY = 140, velY = 0, jumping = false;
-      let obsX = 350, speed = 4.2, score = 0, alive = true;
+      let playerY = 112, velY = 0, jumping = false;
+      let obsX = 330, speed = 4.2, score = 0, alive = true;
 
-      canvas.onpointerdown = () => {
-        if (!jumping && alive) { velY = -10.5; jumping = true; }
-      };
+      canvas.onpointerdown = () => { if (!jumping && alive) { velY = -10; jumping = true; } };
 
       function loop() {
         if (!alive) return;
         ctx.fillStyle = '#050608';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        ctx.strokeStyle = '#232838';
-        ctx.beginPath();
-        ctx.moveTo(0, 172);
-        ctx.lineTo(canvas.width, 172);
-        ctx.stroke();
+        ctx.strokeStyle = '#262d40';
+        ctx.beginPath(); ctx.moveTo(0, 140); ctx.lineTo(canvas.width, 140); ctx.stroke();
 
-        playerY += velY;
-        velY += 0.55;
-        if (playerY >= 140) { playerY = 140; velY = 0; jumping = false; }
+        playerY += velY; velY += 0.55;
+        if (playerY >= 112) { playerY = 112; velY = 0; jumping = false; }
 
         ctx.fillStyle = '#00f0ff';
-        ctx.fillRect(40, playerY, 24, 32);
+        ctx.fillRect(36, playerY, 20, 28);
 
         obsX -= speed;
-        if (obsX < -25) {
-          obsX = 340 + Math.random() * 100;
-          score++;
-          speed += 0.18;
+        if (obsX < -22) {
+          obsX = 320 + Math.random() * 90;
+          score++; speed += 0.16;
           document.getElementById('c-score').textContent = score;
-          if (score > cBest) {
-            cBest = score;
-            localStorage.setItem('agetha_circus_best', cBest);
-            document.getElementById('c-best').textContent = cBest;
-          }
+          addBytes(2);
         }
 
         ctx.fillStyle = '#ff2a55';
         ctx.beginPath();
-        ctx.moveTo(obsX, 172);
-        ctx.lineTo(obsX + 12, 134);
-        ctx.lineTo(obsX + 24, 172);
+        ctx.moveTo(obsX, 140); ctx.lineTo(obsX + 10, 108); ctx.lineTo(obsX + 20, 140);
         ctx.fill();
 
-        if (obsX < 62 && obsX + 20 > 42 && playerY + 30 > 138) {
+        if (obsX < 54 && obsX + 18 > 38 && playerY + 26 > 112) {
           alive = false;
           triggerGlitch(true);
           ctx.fillStyle = '#ff2a55';
-          ctx.font = 'bold 16px Courier New';
-          ctx.fillText('ПОЙМАЛА! Мисс Циркуль довольна...', 24, 95);
+          ctx.font = 'bold 14px Courier New';
+          ctx.fillText('ПОЙМАЛА! Мисс Циркуль довольна...', 20, 75);
           return;
         }
-
         circusAnim = requestAnimationFrame(loop);
       }
       loop();
     }
-
-    let gameTimer = null;
-    let vScore = 0;
-    function startVirusGame() {
-      clearInterval(gameTimer);
-      vScore = 0;
-      document.getElementById('g-score').textContent = '0';
-      document.getElementById('g-comment').textContent = 'Не зевай!';
-      const arena = document.getElementById('arena');
-      arena.innerHTML = '';
-
-      gameTimer = setInterval(() => {
-        const node = document.createElement('div');
-        node.className = 'virus-node';
-        const isSaw = Math.random() < 0.25;
-        node.textContent = isSaw ? '🪚' : '👾';
-        node.style.background = isSaw ? 'rgba(255,42,85,0.2)' : 'rgba(0,240,255,0.15)';
-        node.style.border = isSaw ? '1px solid #ff2a55' : '1px solid #00f0ff';
-        node.style.left = Math.floor(Math.random() * Math.max(20, arena.clientWidth - 52)) + 'px';
-        node.style.top = Math.floor(Math.random() * Math.max(20, arena.clientHeight - 52)) + 'px';
-
-        node.onclick = () => {
-          if (isSaw) {
-            vScore = Math.max(0, vScore - 2);
-            triggerGlitch(true);
-            document.getElementById('g-comment').textContent = 'Ай! Пилу не трогай 🙄';
-          } else {
-            vScore++;
-            document.getElementById('g-comment').textContent = vScore > 10 ? 'Неплохо для человека 😉' : 'Лови ещё!';
-          }
-          document.getElementById('g-score').textContent = vScore;
-          node.remove();
-        };
-
-        arena.appendChild(node);
-        setTimeout(() => node.remove(), 1100);
-      }, 650);
-    }
   </script>
 </body>
 </html>
+
+  
+                                                                 }
+      
+      
