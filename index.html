@@ -1291,3 +1291,377 @@
       '💕 Романтика: Хоримия (Horimiya) — Тёплая, реалистичная и уютная школьная романтика без лишних треугольников.'
     ];
       
+    const FANDOM_ANIM = [
+      '• Дроны-убийцы (Murder Drones) — мрачная фантастика/хоррор-комедия про роботов. За милым дизайном скрываются философия ИИ и тайны корпораций.',
+      '• Удивительный цифровой цирк — психоделический сериал про застрявшую в виртуальном цирке девушку. Яркие цвета и экзистенциальный ужас.',
+      '• Отель Хазбин (Hazbin Hotel) — мрачный музыкальный сериал про дочь Люцифера, открывшую отель для исправления грешников.',
+      '• Адский босс (Helluva Boss) — спин-офф про бесов, открывших контору заказных убийств. Безумный юмор и личные драмы.',
+      '• FPE / Бумажная школа — жуткая атмосферная анимация в стиле бумажных рисунков. Милые ученики и жестокие правила Мисс Керкл.',
+      '• Крестоносцы (Minecraft) — анимационный сериал по Майнкрафту: динамичные бои, приключения и юмор.'
+    ];
+
+    const SPLIT_ART = atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vb3JpZ2luYWxzLzhmL2YzLzQxLzhmZjM0MWUzMTc4MGIxY2ZiZDcwYTFkNTU4OGU1ZDEuanBnP25paT10');
+    const LANA_PICS = [
+      atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9ZDlhZTdmNzA1Nzk2OGFmODBhNzc1NDJmYzZjYzU1MmRfbC01MTYxMDYxLWltYWdlcy10aHVtYnMmbj0zMyZ3PTQ4MCZoPTcyMA=='),
+      atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vb3JpZ2luYWxzL2VkLzYxLzc5L2VkNjE3OTFkNDRjZWIzNTAyOTgyMzBmOTk5N2VmY2Y5LmpwZz9uaWk9dA=='),
+      atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9ZGMxYTcyMzRiMDA2ZjgzN2MyNTY2YjNmYTI2MWEzYjNfbC01NTY4MjA0LWltYWdlcy10aHVtYnMmbj0xMw==')
+    ];
+
+    const SPECIAL_WORLDS = [
+      {
+        title: '🕳 Особое 1: Созданный в Бездне (Made in Abyss)',
+        track: 'abyss.mp3',
+        trackLabel: '▶ Саундтрек Бездны (abyss.mp3)',
+        pics: [
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YTUyNDlkMmNmZmU2ZDVjN2IxZWQxNzJjN2Y5MmMyNmRfbC01MjQ0NDg3LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA=='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NmQ5ZDkzYmM4NTRjYmQ0NDU3MjU5Y2NhMjIzZDVhM2EyYjU5Y2QzZS0xMDI1NjY2NC1pbWFnZXMtdGh1bWJzJm49MTM='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YzU4NWY0MDU5MzQ0Y2U2N2NjMDNiZjY4MGU0OWIxMl9sLTMwNTQ3NDMtaW1hZ2VzLXRodW1icyZuPTMzJnc9NzE4Jmg9NzIw'),
+          atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC8zMy82MC82Ny8zMzYwNjcxYjgzMTI5Yjg4MmNhOTUxOWIxNGM2YmNmNS5qcGc='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9MzEwMjc1MWEzNDNlOGFkMzgzM2E2NjY3YzMzYzQ3ZjNfbC01MzY0MjExLWltYWdlcy10aHVtYnMmbj0zMyZ3PTEyODAmaD03MjA='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YTM5Yzg4MWE3MjkyYWEwYzI4NTEwMWQxMmRlYTRhNzdfbC0xMDU3Njg4Mi1pbWFnZXMtdGh1bWJzJm49MzMmdz0xMjgwJmg9NzIw'),
+          atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC8wNC8zNy80MC8wNDM3NDBlYTU4YTc3YzU2MzY3NTcwZDQ3NGVjY2Q5NC5qcGc='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9MDhhMzJmMjBkMzgyZDg3NGE5MjViNzk0ZGY1N2NkYzJfbC00NTc2Mzk5LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA=='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9OWJmNDBjZTQ2ZTM4NDk2ODg2ZWEzMGZiZmYwMGQzNTlfbC0zNjc0NTgzLWltYWdlcy10aHVtYnMmbj0zMyZ3PTEyODAmaD03MjA='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NDM2OWUzYWYxNDdmYjRkMTc0MGY5OWI5MmU1YTU2ODlfbC0xNjUxMjMwMS1pbWFnZXMtdGh1bWJzJm49MzMmdz04ODcmaD03MjA='),
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9ZDViYWNkZjVmMjIyNjRhZGQxMjk0OTUyZmYzYzllMDRfbC01MjM5OTA1LWltYWdlcy10aHVtYnMmbj0zMyZ3PTEyODAmaD03MjA=')
+        ],
+        text: 'Гигантская бездонная пропасть в центре города Оус (7 слоёв). Рико (дочь Белого свистка Лайзы) и мальчик-робот Рег спускаются на дно вместе с Наначи и Фапутой. Проклятие Бездны делает подъём смертельным, но дружба и преданность сильнее ужаса.'
+      },
+      {
+        title: '📄 Особое 2: Бумажная школа (Fundamental Paper Education / FPE)',
+        track: 'fpe_1.mp3',
+        trackLabel: '▶ Тема Бумажной школы (fpe_1.mp3)',
+        pics: [
+          SPLIT_ART,
+          CHAR_DB['циркуль'].normal,
+          CHAR_DB['блуми'].normal,
+          CHAR_DB['тавель'].normal,
+          CHAR_DB['алис'].normal,
+          CHAR_DB['оливер'].normal,
+          CHAR_DB['зип'].normal,
+          CHAR_DB['эдвард'].normal,
+          ...LANA_PICS,
+          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NWE2Mjc1MjdkNWJlOWZkZTMwZWJmODI2YzA5MzZkZmVfbC01MzM5Mzg4LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA==')
+        ],
+        text: 'Мир в эстетике чёрно-белых бумажных рисунков (Katieverse). Провалил экзамен — попадаешь под циркуль Мисс Циркуль, нож Блуми или когти Тавель. В запретной комнате таится Алиса, а ученики (Лана, Эбби, Клэр) выживают среди розыгрышей Оливера, Зип и Эдварда.'
+      },
+      {
+        title: '🌲 Особое 3: Опасный лес (Dangerous Forest / Katieverse)',
+        track: 'agetha_full.mp3',
+        trackLabel: '▶ Тема Агеты / Леса (agetha_full.mp3)',
+        pics: [
+          SPLIT_ART,
+          CHAR_DB['фен'].normal,
+          CHAR_DB['зистер'].normal,
+          CHAR_DB['миллер'].normal,
+          CHAR_DB['оборот'].normal,
+          CHAR_DB['анов'].normal,
+          AVATARS.spark
+        ],
+        text: 'Мрачная глухая чаща из вселенной Кэти, где действует закон хищника. Здесь обитают безмолвная охотница Фен, циничная Зистер, вспыльчивый Миллер, Безымянный оборотень и ранимая Анова.'
+      }
+    ];
+          let customFandom = { chars: [], anime: [], anim: [] };
+    try {
+      const savedCf = JSON.parse(localStorage.getItem('agetha_custom_fandom') || 'null');
+      if (savedCf) customFandom = { chars: savedCf.chars || [], anime: savedCf.anime || [], anim: savedCf.anim || [] };
+    } catch (e) {}
+
+    function toggleCustomFandomForm() {
+      const f = document.getElementById('custom-fandom-form');
+      f.style.display = f.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    function saveCustomFandomItem() {
+      const cat = document.getElementById('cf-cat').value;
+      const name = document.getElementById('cf-name').value.trim();
+      const desc = document.getElementById('cf-desc').value.trim();
+      const file = document.getElementById('cf-pic-file').files?.[0];
+      if (!name) return alert('Введи имя героя или название!');
+
+      const finish = (picData) => {
+        customFandom[cat].push({ name, desc: desc || 'Добавлено тобой.', pic: picData });
+        localStorage.setItem('agetha_custom_fandom', JSON.stringify(customFandom));
+        document.getElementById('cf-name').value = '';
+        document.getElementById('cf-desc').value = '';
+        document.getElementById('cf-pic-file').value = '';
+        document.getElementById('custom-fandom-form').style.display = 'none';
+        showFandomTab(cat);
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 160; c.height = 160;
+            c.getContext('2d').drawImage(img, 0, 0, 160, 160);
+            finish(c.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        finish('');
+      }
+    }
+
+    function discussWithAgetha(topicText) {
+      openWin('win-chat');
+      const inp = document.getElementById('chat-input');
+      inp.value = `Давай обсудим: ${topicText}`;
+      sendChat();
+    }
+
+    function showFandomTab(tab) {
+      ['chars', 'anime', 'anim', 'spec', 'notes'].forEach(t => {
+        document.getElementById('ftab-' + t).classList.toggle('btn-cyan', t === tab);
+      });
+      const box = document.getElementById('fandom-content');
+      box.innerHTML = '';
+
+      if (tab === 'chars') {
+        const allChars = [...customFandom.chars.map((x, i) => ({ ...x, customIdx: i })), ...FANDOM_CHARS];
+        allChars.forEach((c, idx) => {
+          const card = document.createElement('div');
+          card.className = 'fan-card';
+          const imgHtml = c.pic ? `<img class="fan-thumb" src="${c.pic}" />` : `<div class="fan-thumb" style="display:flex;align-items:center;justify-content:center;font-size:20px;">🧙</div>`;
+          const delBtn = c.customIdx !== undefined ? `<button class="btn btn-red" style="padding:3px 6px;font-size:9px;margin-left:4px;" onclick="deleteCustomFandom('chars',${c.customIdx})">🗑</button>` : '';
+          card.innerHTML = `${imgHtml}<div style="flex:1;font-size:11px;"><b>${idx + 1}. ${c.name}</b><div style="color:var(--muted);font-size:10px;margin:3px 0;">${c.desc}</div><button class="btn" style="padding:3px 7px;font-size:9px;" onclick="discussWithAgetha('${c.name.replace(/'/g, '')}')">💬 Обсудить с Агетой</button>${delBtn}</div>`;
+          box.appendChild(card);
+        });
+      } else if (tab === 'anime') {
+        customFandom.anime.forEach((c, i) => {
+          const card = document.createElement('div');
+          card.className = 'fan-card';
+          const imgHtml = c.pic ? `<img class="fan-thumb" src="${c.pic}" />` : '';
+          card.innerHTML = `${imgHtml}<div style="flex:1;font-size:11px;"><b>⭐ ${c.name}</b><div style="color:var(--muted);font-size:10px;margin:3px 0;">${c.desc}</div><button class="btn" style="padding:3px 7px;font-size:9px;" onclick="discussWithAgetha('${c.name.replace(/'/g, '')}')">💬 Обсудить</button><button class="btn btn-red" style="padding:3px 6px;font-size:9px;margin-left:4px;" onclick="deleteCustomFandom('anime',${i})">🗑</button></div>`;
+          box.appendChild(card);
+        });
+        FANDOM_ANIME.forEach(line => {
+          const card = document.createElement('div');
+          card.className = 'fan-card';
+          card.innerHTML = `<div style="flex:1;font-size:11px;"><div>${line}</div><button class="btn" style="padding:3px 7px;font-size:9px;margin-top:4px;" onclick="discussWithAgetha('${line.split('—')[0].replace(/'/g, '').trim()}')">💬 Обсудить с Агетой</button></div>`;
+          box.appendChild(card);
+        });
+      } else if (tab === 'anim') {
+        customFandom.anim.forEach((c, i) => {
+          const card = document.createElement('div');
+          card.className = 'fan-card';
+          const imgHtml = c.pic ? `<img class="fan-thumb" src="${c.pic}" />` : '';
+          card.innerHTML = `${imgHtml}<div style="flex:1;font-size:11px;"><b>⭐ ${c.name}</b><div style="color:var(--muted);font-size:10px;margin:3px 0;">${c.desc}</div><button class="btn" style="padding:3px 7px;font-size:9px;" onclick="discussWithAgetha('${c.name.replace(/'/g, '')}')">💬 Обсудить</button><button class="btn btn-red" style="padding:3px 6px;font-size:9px;margin-left:4px;" onclick="deleteCustomFandom('anim',${i})">🗑</button></div>`;
+          box.appendChild(card);
+        });
+        FANDOM_ANIM.forEach(line => {
+          const card = document.createElement('div');
+          card.className = 'fan-card';
+          card.innerHTML = `<div style="flex:1;font-size:11px;"><div>${line}</div><button class="btn" style="padding:3px 7px;font-size:9px;margin-top:4px;" onclick="discussWithAgetha('${line.split('—')[0].replace(/'/g, '').trim()}')">💬 Обсудить с Агетой</button></div>`;
+          box.appendChild(card);
+        });
+      } else if (tab === 'spec') {
+        SPECIAL_WORLDS.forEach(w => {
+          const card = document.createElement('div');
+          card.style.cssText = 'background:#0d1018; border:1px solid var(--accent); border-radius:9px; padding:9px; font-size:11px;';
+          const picsHtml = w.pics.map(u => `<img src="${u}" />`).join('');
+          card.innerHTML = `<b style="color:var(--cyan);font-size:12px;">${w.title}</b><div class="fan-gallery">${picsHtml}</div><div style="line-height:1.4;margin:5px 0;">${w.text}</div><div style="display:flex;gap:5px;margin-top:6px;"><button class="btn btn-yellow" style="flex:1;font-size:9px;" onclick="playRepoTrack('${w.track}', '${w.title}')">${w.trackLabel}</button><button class="btn btn-cyan" style="flex:1;font-size:9px;" onclick="discussWithAgetha('${w.title}')">💬 Обсудить</button></div>`;
+          box.appendChild(card);
+        });
+      } else {
+        if (!fandomNotes.length) {
+          box.innerHTML = '<div style="font-size:11px; color:var(--muted);">Агета пока не делала заметок о персонажах или аниме. Поищи с ней кого-нибудь в сети 🌐 или обсуди героя в чате — она сама запишет то, что захочет запомнить!</div>';
+          return;
+        }
+        fandomNotes.slice().reverse().forEach((n, idx) => {
+          const realIdx = fandomNotes.length - 1 - idx;
+          const card = document.createElement('div');
+          card.className = 'fan-card';
+          card.innerHTML = `<div style="flex:1;font-size:11px;"><b style="color:var(--cyan);">🧠 ${n.title}</b> <span style="font-size:9px;color:var(--muted);">(${n.date})</span><div style="margin-top:3px;">${n.note}</div></div><button class="btn btn-red" style="padding:3px 6px;font-size:9px;" onclick="fandomNotes.splice(${realIdx},1);localStorage.setItem('agetha_fandom_notes',JSON.stringify(fandomNotes));showFandomTab('notes');">🗑</button>`;
+          box.appendChild(card);
+        });
+      }
+    }
+
+    function deleteCustomFandom(cat, idx) {
+      customFandom[cat].splice(idx, 1);
+      localStorage.setItem('agetha_custom_fandom', JSON.stringify(customFandom));
+      showFandomTab(cat);
+    }
+
+          let rpgState = {
+      active: false, arc: 'school', hp: 100, san: 100, hack: 3, turnCount: 0,
+      quest: null,
+      weapon: { name: 'Кулаки', dmg: 8, desc: 'Обычные удары.' },
+      bag: ['🍪 Пачка Oreo', '🩹 Аптечка и энергетик'],
+      affinity: {}, partner: '', partnerChat: [],
+      currentSpeaker: 'Агета', currentMood: 'normal',
+      pendingLoot: null, enemy: null, story: '', choices: [], log: []
+    };
+
+    try {
+      const savedRpg = JSON.parse(localStorage.getItem('agetha_rpg_save') || 'null');
+      if (savedRpg && typeof savedRpg === 'object') rpgState = { ...rpgState, ...savedRpg };
+    } catch (e) {}
+
+    function saveRpgState() {
+      if (rpgState.log.length > 15) rpgState.log = rpgState.log.slice(-15);
+      if (rpgState.partnerChat && rpgState.partnerChat.length > 30) rpgState.partnerChat = rpgState.partnerChat.slice(-30);
+      localStorage.setItem('agetha_rpg_save', JSON.stringify(rpgState));
+    }
+
+    function showRpgTab(id) {
+      ['r-sec-story', 'r-sec-rel', 'r-sec-bag'].forEach(s => document.getElementById(s).style.display = s === id ? 'flex' : 'none');
+      document.getElementById('rtab-story').classList.toggle('btn-cyan', id === 'r-sec-story');
+      document.getElementById('rtab-rel').classList.toggle('btn-cyan', id === 'r-sec-rel');
+      document.getElementById('rtab-bag').classList.toggle('btn-cyan', id === 'r-sec-bag');
+      if (id === 'r-sec-rel') renderRelTab();
+      if (id === 'r-sec-bag') renderBagTab();
+    }
+
+    function updateRpgHud() {
+      document.getElementById('rpg-hp').textContent = rpgState.hp;
+      document.getElementById('rpg-san').textContent = rpgState.san;
+      document.getElementById('rpg-hack').textContent = rpgState.hack;
+      document.getElementById('rpg-weapon').textContent = rpgState.weapon?.name || 'Кулаки';
+
+      const qTxt = document.getElementById('rpg-quest-text');
+      const qBtn = document.getElementById('btn-take-quest');
+      if (rpgState.quest) {
+        qTxt.innerHTML = `🎯 <b style="color:var(--yellow)">${rpgState.quest.title}</b> (${rpgState.quest.step}/5)`;
+        qBtn.style.display = 'none';
+      } else {
+        qTxt.textContent = '🎯 Квест: не взят (по желанию)';
+        qBtn.style.display = 'inline-block';
+      }
+
+      const eBox = document.getElementById('enemy-box');
+      if (rpgState.enemy && rpgState.enemy.hp > 0) {
+        eBox.classList.add('active');
+        document.getElementById('enemy-name').textContent = rpgState.enemy.name;
+        document.getElementById('enemy-hp').textContent = rpgState.enemy.hp;
+        document.getElementById('enemy-desc').textContent = rpgState.enemy.desc;
+      } else {
+        eBox.classList.remove('active');
+      }
+    }
+
+    function takeOptionalQuest() {
+      const quests = rpgState.arc === 'school'
+        ? ['Добраться до запретной двери Алисы', 'Пережить контрольную Мисс Циркуль', 'Выкрасть чертежи из лаборатории Эдварда']
+        : ['Найти тайное укрытие Фен и Зистер', 'Приручить Безымянного оборотня', 'Взломать старую радиовышку в чаще'];
+      const title = quests[Math.floor(Math.random() * quests.length)];
+      rpgState.quest = { title, step: 0 };
+      triggerGlitch(true);
+      updateRpgHud();
+      saveRpgState();
+    }
+
+    function showRpgCharacter(speakerName, mood = 'normal', isEnemy = false) {
+      const frame = document.getElementById('rpg-portrait-frame');
+      const img = document.getElementById('rpg-portrait-img');
+      const tag = document.getElementById('rpg-speaker-name');
+      const affTag = document.getElementById('rpg-aff-tag');
+
+      const info = findCharData(speakerName);
+      rpgState.currentSpeaker = info.name;
+      rpgState.currentMood = mood;
+
+      if (info.isAgetha) {
+        let src = AVATARS.spark;
+        if (mood === 'angry' || isEnemy) src = AVATARS.angry;
+        else if (mood === 'locker') src = AVATARS.locker;
+        else if (currentMood === 'flirt') src = AVATARS.flirt;
+        img.src = src;
+        tag.textContent = 'Агета';
+        affTag.textContent = `Доверие: ${petTrust}%`;
+        frame.style.borderColor = 'var(--accent)';
+        tag.style.borderColor = 'var(--accent)';
+      } else {
+        const aff = rpgState.affinity[info.key] || 0;
+        const isPartner = rpgState.partner === info.name;
+        const finalMood = isPartner ? 'soft' : (isEnemy ? 'angry' : (mood || 'normal'));
+        img.src = info[finalMood] || info.normal;
+        tag.textContent = info.name + (isPartner ? ' 💞' : '');
+        affTag.textContent = `Симпатия: ${aff > 0 ? '+' + aff : aff}`;
+        const col = isPartner || finalMood === 'soft' ? 'var(--pink)' : (finalMood === 'angry' ? 'var(--red)' : 'var(--yellow)');
+        frame.style.borderColor = col;
+        tag.style.borderColor = col;
+      }
+      frame.classList.add('active');
+    }
+
+    function renderRelTab() {
+      document.getElementById('rel-partner-label').textContent = rpgState.partner || 'Одиночка';
+      const list = document.getElementById('rel-list');
+      list.innerHTML = '';
+      for (const k in CHAR_DB) {
+        const c = CHAR_DB[k];
+        const aff = rpgState.affinity[k] || 0;
+        const isPartner = rpgState.partner === c.name;
+        const card = document.createElement('div');
+        card.className = 'fan-card';
+        let actionBtn = '';
+        if (isPartner) {
+          actionBtn = `<button class="btn btn-pink" style="padding:3px 7px;font-size:9px;" onclick="openPartnerChat()">💬 Личный чат</button> <button class="btn btn-red" style="padding:3px 6px;font-size:9px;" onclick="toggleRomanceByKey('${k}')">💔</button>`;
+        } else if (aff >= 75 && !rpgState.partner) {
+          actionBtn = `<button class="btn btn-pink" style="padding:3px 7px;font-size:9px;" onclick="toggleRomanceByKey('${k}')">${k === 'оборот' ? '🐺 Союз' : '❤️ Встречаться'}</button>`;
+        }
+        card.innerHTML = `<img class="fan-thumb" src="${isPartner ? c.soft : c.normal}" /><div style="flex:1;font-size:11px;"><b>${c.name}</b> <span style="color:var(--yellow);">(${aff > 0 ? '+' + aff : aff}/100)</span><div style="color:var(--muted);font-size:9px;margin:2px 0;">${c.trait}</div><div>${actionBtn}</div></div>`;
+        list.appendChild(card);
+      }
+    }
+
+    function toggleRomanceByKey(key) {
+      const c = CHAR_DB[key];
+      if (!c) return;
+      if (rpgState.partner === c.name) {
+        rpgState.partner = '';
+        rpgState.partnerChat = [];
+        closePartnerChat();
+      } else {
+        rpgState.partner = c.name;
+        rpgState.partnerChat = [{ role: 'assistant', content: `(${c.name} теперь рядом с тобой. Агета на фоне хмыкает: «Ну-ну, посмотрим...»)` }];
+      }
+      saveRpgState();
+      updateRpgHud();
+      renderRelTab();
+    }
+
+    function openPartnerChat() {
+      if (!rpgState.partner) return;
+      document.getElementById('partner-chat-box').style.display = 'flex';
+      document.getElementById('pchat-title').textContent = `💬 Чат: ${rpgState.partner} (Агета видит)`;
+      renderPartnerChat();
+    }
+    function closePartnerChat() { document.getElementById('partner-chat-box').style.display = 'none'; }
+
+    function renderPartnerChat() {
+      const log = document.getElementById('pchat-log');
+      log.innerHTML = '';
+      (rpgState.partnerChat || []).forEach(m => {
+        const d = document.createElement('div');
+        d.className = 'msg ' + (m.role === 'user' ? 'user' : 'agetha');
+        d.textContent = m.content;
+        log.appendChild(d);
+      });
+      log.scrollTop = log.scrollHeight;
+    }
+
+    async function sendPartnerMsg() {
+      const inp = document.getElementById('pchat-input');
+      const txt = inp.value.trim();
+      if (!txt || !rpgState.partner) return;
+      inp.value = '';
+      rpgState.partnerChat.push({ role: 'user', content: txt });
+      renderPartnerChat();
+
+      const info = findCharData(rpgState.partner);
+      const prompt = `Ты отыгрываешь персонажа ${rpgState.partner} из Katieverse (${info.trait || ''}), который состоит в отношениях/союзе с игроком.
+Игрок пишет тебе в личном чате: "${txt}".
+Ответь от лица ${rpgState.partner} (2-3 предложения в его характере), а в конце в скобках добавь короткую ревнивую или ехидную реплику Агеты, которая подглядывает за перепиской из телефона!`;
+      const res = await askAI(prompt, false, 700);
+      rpgState.partnerChat.push({ role: 'assistant', content: res.text });
+      saveRpgState();
+      renderPartnerChat();
+                           }
+      
