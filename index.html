@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Agetha // Desktop OS & RPG v3</title>
+  <title>Agetha // Desktop OS & RPG v3.1</title>
   <script>
     const tgScript = document.createElement('script');
     tgScript.src = atob('aHR0cHM6Ly90ZWxlZ3JhbS5vcmcvanMvdGVsZWdyYW0td2ViLWFwcC5qcw==');
@@ -48,35 +48,41 @@
       background-size: 26px 26px;
     }
     #desktop-holo {
-      position: absolute; bottom: 8px; left: 8px; width: 170px; height: 170px; border-radius: 14px;
+      position: absolute; bottom: 8px; left: 8px; width: 165px; height: 165px; border-radius: 14px;
       border: 1px solid rgba(0, 240, 255, 0.35); overflow: hidden; opacity: 0;
       transform: translateY(12px) scale(0.96); transition: opacity 0.45s ease, transform 0.45s ease;
       pointer-events: none; z-index: 15; box-shadow: 0 0 22px rgba(0, 240, 255, 0.25);
     }
     #desktop-holo.show { opacity: 0.88; transform: translateY(0) scale(1); }
     #desktop-holo img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.1); }
-    .desktop-icons { position: relative; z-index: 25; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 340px; }
+    #desktop-sticker {
+      display: none; position: absolute; top: 195px; left: 12px; width: 168px;
+      background: #fff3a1; color: #141722; padding: 8px 9px; border-radius: 4px 12px 4px 4px;
+      box-shadow: 2px 5px 14px rgba(0,0,0,0.65); transform: rotate(-2deg); z-index: 35;
+      font-size: 10px; line-height: 1.3; border-left: 4px solid #ff2a55; cursor: pointer;
+    }
+    .desktop-icons { position: relative; z-index: 25; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 360px; }
     .d-icon {
-      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 4px; border-radius: 10px;
-      background: rgba(16, 19, 28, 0.8); border: 1px solid rgba(38, 45, 64, 0.85); cursor: pointer; text-align: center; transition: 0.15s; backdrop-filter: blur(4px);
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 3px; border-radius: 10px;
+      background: rgba(16, 19, 28, 0.82); border: 1px solid rgba(38, 45, 64, 0.85); cursor: pointer; text-align: center; transition: 0.15s; backdrop-filter: blur(4px);
     }
     .d-icon:active { transform: scale(0.94); border-color: var(--accent); }
-    .d-icon span.ico { font-size: 24px; }
-    .d-icon span.lbl { font-size: 10px; color: var(--text); line-height: 1.2; }
+    .d-icon span.ico { font-size: 22px; }
+    .d-icon span.lbl { font-size: 9px; color: var(--text); line-height: 1.15; }
     @keyframes floatPet { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
     #pet-widget {
-      position: absolute; bottom: 12px; right: 12px; width: 158px; background: rgba(12, 15, 23, 0.94);
+      position: absolute; bottom: 10px; right: 10px; width: 156px; background: rgba(12, 15, 23, 0.94);
       border: 1px solid var(--accent); border-radius: 12px; padding: 8px; box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
       z-index: 40; animation: floatPet 4s ease-in-out infinite;
     }
-    .pet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .pet-avatar { width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--accent); object-fit: cover; }
-    .pet-bubble { font-size: 10px; color: var(--text); background: #181d2b; padding: 5px 7px; border-radius: 7px; margin-bottom: 6px; line-height: 1.3; }
+    .pet-head { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; }
+    .pet-avatar { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--accent); object-fit: cover; }
+    .pet-bubble { font-size: 10px; color: var(--text); background: #181d2b; padding: 5px 7px; border-radius: 7px; margin-bottom: 5px; line-height: 1.25; }
     .stat-row { font-size: 9px; color: var(--muted); margin-bottom: 3px; }
     .stat-bar { height: 4px; background: #1d2230; border-radius: 2px; overflow: hidden; margin-top: 2px; }
     .stat-fill { height: 100%; background: var(--cyan); transition: 0.3s; }
-    .pet-actions { display: flex; gap: 4px; margin-top: 6px; }
-    .pet-btn { flex: 1; background: #181d2b; border: 1px solid var(--border); color: var(--text); font-size: 11px; padding: 4px 0; border-radius: 5px; cursor: pointer; }
+    .pet-actions { display: flex; gap: 4px; margin-top: 5px; }
+    .pet-btn { flex: 1; background: #181d2b; border: 1px solid var(--border); color: var(--text); font-size: 10px; padding: 4px 0; border-radius: 5px; cursor: pointer; }
         .os-window {
       display: none; position: absolute; inset: 6px; background: var(--panel); border: 1px solid var(--accent);
       border-radius: 12px; flex-direction: column; z-index: 100; box-shadow: 0 10px 35px rgba(0,0,0,0.85); overflow: hidden;
@@ -87,73 +93,90 @@
       align-items: center; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: bold; flex-shrink: 0;
     }
     .win-close { background: var(--red); color: #fff; border: none; width: 22px; height: 22px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    .win-body { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 9px; gap: 6px; }
+    .win-body { flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 8px; gap: 6px; }
     .chat-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; user-select: text; }
     .msg { max-width: 86%; padding: 8px 10px; border-radius: 9px; font-size: 12px; line-height: 1.4; white-space: pre-wrap; }
     .msg.agetha { align-self: flex-start; background: #161b28; border-left: 3px solid var(--accent); }
     .msg.user { align-self: flex-end; background: #1e273d; border-right: 3px solid var(--blue); }
     .msg img.chat-pic { display: block; max-width: 100%; max-height: 190px; border-radius: 7px; margin-top: 6px; border: 1px solid var(--border); }
     .chat-input-row { display: flex; gap: 5px; padding-top: 6px; border-top: 1px solid var(--border); align-items: center; }
-    input, textarea { background: #07080c; border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 7px; font-size: 12px; outline: none; width: 100%; }
-    .btn { background: #181d2b; border: 1px solid var(--border); color: var(--text); padding: 7px 9px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; }
+    input, textarea, select { background: #07080c; border: 1px solid var(--border); color: var(--text); padding: 7px; border-radius: 7px; font-size: 12px; outline: none; width: 100%; }
+    .btn { background: #181d2b; border: 1px solid var(--border); color: var(--text); padding: 6px 8px; border-radius: 7px; font-size: 11px; font-weight: bold; cursor: pointer; text-align: center; }
     .btn-cyan { background: var(--cyan); color: #000; border: none; }
     .btn-red { background: var(--red); color: #fff; border: none; }
     .btn-yellow { background: var(--yellow); color: #000; border: none; }
     .btn-pink { background: var(--pink); color: #fff; border: none; }
-    .rpg-hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #090b10; padding: 5px; border-radius: 8px; border: 1px solid var(--border); font-size: 10px; text-align: center; flex-shrink: 0; }
-    .rpg-sub-hud { display: flex; justify-content: space-between; align-items: center; background: #0d1018; border: 1px solid var(--border); border-radius: 7px; padding: 4px 6px; font-size: 10px; gap: 4px; flex-shrink: 0; }
-    .rpg-portrait-frame { display: none; position: relative; width: 100%; height: 145px; border-radius: 10px; border: 2px solid var(--accent); background: radial-gradient(circle at 50% 40%, #192033 0%, #07090f 100%); overflow: hidden; flex-shrink: 0; }
+    .rpg-hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: #090b10; padding: 4px; border-radius: 8px; border: 1px solid var(--border); font-size: 10px; text-align: center; flex-shrink: 0; }
+    .rpg-quest-bar { display: flex; justify-content: space-between; align-items: center; background: #0d1018; border: 1px solid var(--border); border-radius: 7px; padding: 4px 7px; font-size: 10px; gap: 6px; flex-shrink: 0; }
+    .rpg-portrait-frame { display: none; position: relative; width: 100%; height: 130px; border-radius: 10px; border: 2px solid var(--accent); background: radial-gradient(circle at 50% 40%, #192033 0%, #07090f 100%); overflow: hidden; flex-shrink: 0; }
     .rpg-portrait-frame.active { display: block; }
     .rpg-portrait-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
     .rpg-speaker-tag { position: absolute; bottom: 5px; left: 7px; background: rgba(7, 8, 12, 0.9); border: 1px solid var(--accent); color: var(--text); padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: bold; }
     .rpg-aff-tag { position: absolute; bottom: 5px; right: 7px; background: rgba(7, 8, 12, 0.9); border: 1px solid var(--border); color: var(--yellow); padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: bold; }
-    .loot-card { display: none; background: rgba(255, 214, 10, 0.1); border: 1px solid var(--yellow); border-radius: 8px; padding: 7px; font-size: 11px; flex-shrink: 0; }
+    .event-banner { display: none; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--cyan); color: var(--cyan); padding: 5px 8px; border-radius: 7px; font-size: 10px; flex-shrink: 0; }
+    .event-banner.active { display: block; }
+    .loot-card { display: none; background: rgba(255, 214, 10, 0.1); border: 1px solid var(--yellow); border-radius: 8px; padding: 6px 8px; font-size: 10px; flex-shrink: 0; }
     .loot-card.active { display: block; }
-    .bag-bar { display: flex; gap: 5px; overflow-x: auto; padding: 3px 0; min-height: 28px; flex-shrink: 0; }
-    .bag-chip { background: #141926; border: 1px solid var(--border); color: var(--text); font-size: 10px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; cursor: pointer; }
-    .enemy-card { display: none; background: rgba(255, 42, 85, 0.12); border: 1px solid var(--red); border-radius: 8px; padding: 6px 8px; flex-shrink: 0; }
+    .enemy-card { display: none; background: rgba(255, 42, 85, 0.12); border: 1px solid var(--red); border-radius: 8px; padding: 5px 8px; flex-shrink: 0; }
     .enemy-card.active { display: block; }
-    .rpg-scene-box { background: linear-gradient(180deg, #131826 0%, #090b10 100%); border: 1px solid var(--border); border-radius: 9px; padding: 9px; min-height: 115px; max-height: 185px; overflow-y: auto; flex-shrink: 0; }
+    .rpg-scene-box { background: linear-gradient(180deg, #131826 0%, #090b10 100%); border: 1px solid var(--border); border-radius: 9px; padding: 9px; min-height: 135px; max-height: 210px; overflow-y: auto; flex-shrink: 0; }
     .rpg-story-text { font-size: 12px; line-height: 1.45; user-select: text; }
     .rpg-choices { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
     .dice-box { font-size: 10px; color: var(--yellow); text-align: center; background: rgba(255, 214, 10, 0.08); padding: 4px; border-radius: 6px; flex-shrink: 0; }
     .fan-card { background: #0d1018; border: 1px solid var(--border); border-radius: 9px; padding: 8px; display: flex; gap: 8px; align-items: flex-start; }
-    .fan-thumb { width: 56px; height: 56px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent); flex-shrink: 0; }
+    .fan-thumb { width: 54px; height: 54px; border-radius: 7px; object-fit: cover; border: 1px solid var(--accent); flex-shrink: 0; }
     .fan-gallery { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0; }
     .fan-gallery img { height: 110px; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; }
     .warn-box { background: rgba(255, 42, 85, 0.12); border: 1px solid var(--red); color: #ff8fa3; padding: 7px; border-radius: 7px; font-size: 10px; line-height: 1.35; }
-    .taskbar { background: #0a0c12; border-top: 1px solid var(--border); padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
+    #prank-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 9500; align-items: center; justify-content: center; padding: 20px; }
+    .taskbar { background: #0a0c12; border-top: 1px solid var(--border); padding: 6px 8px; display: flex; justify-content: space-between; align-items: center; z-index: 50; }
     .mood-pills { display: flex; gap: 4px; }
-    .pill { font-size: 10px; padding: 4px 7px; border-radius: 5px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+    .pill { font-size: 10px; padding: 4px 6px; border-radius: 5px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
     .pill.active { border-color: var(--accent); color: var(--accent); }
   </style>
 </head>
 <body>
   <div id="denied-screen"><h1>⚡️ ДОСТУП ЗАПРЕЩЁН</h1><p>Агета захлопнула рабочий стол перед твоим носом.</p></div>
+  <div id="prank-modal">
+    <div style="background:#10131c; border:2px solid var(--red); border-radius:12px; padding:16px; max-width:300px; text-align:center;">
+      <div style="color:var(--red); font-weight:bold; font-size:13px; margin-bottom:8px;">⚠️ SYSTEM OVERRIDE: AGETHA.EXE</div>
+      <div style="font-size:11px; margin-bottom:12px;" id="prank-text">Я захватила твой экран! Попробуй теперь меня выключить 😈</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-red" style="flex:1;" onclick="closePrank()">Сдаюсь (+3 Байта)</button>
+        <button class="btn" style="flex:1;" onclick="document.getElementById('prank-text').textContent='Не-а, эта кнопка тоже моя 😉 Жми Сдаюсь!'">Удалить</button>
+      </div>
+    </div>
+  </div>
   <div class="top-bar">
-    <div><b>AGETHA // DESKTOP v3</b></div>
-    <div style="display:flex; gap:6px; align-items:center;"><span class="top-badge" id="bytes-badge">💾 50 Байт</span><span id="tlt-clock" style="color:var(--muted)">--:--</span></div>
+    <div><b>AGETHA // OS v3.1</b></div>
+    <div style="display:flex; gap:5px; align-items:center;">
+      <button class="btn btn-red" id="global-stop-btn" style="display:none; padding:2px 6px; font-size:9px;" onclick="stopRepoTrack()">⏹ Стоп</button>
+      <span class="top-badge" id="bytes-badge">💾 50 Байт</span>
+      <span id="tlt-clock" style="color:var(--muted)">--:--</span>
+    </div>
   </div>
   <div id="desktop">
     <div id="desktop-holo"><img id="holo-img" src="" alt="Agetha Holo" /></div>
+    <div id="desktop-sticker" onclick="nextSticker()"></div>
     <div class="desktop-icons">
       <div class="d-icon" onclick="openWin('win-rpg')"><span class="ico">🌲</span><span class="lbl">Сюжет RPG<br>FPE & Лес</span></div>
       <div class="d-icon" onclick="openWin('win-chat')"><span class="ico">💬</span><span class="lbl">Терминал<br>Агеты</span></div>
       <div class="d-icon" onclick="openWin('win-fandom')"><span class="ico">🌟</span><span class="lbl">Фандомы<br>& Герои</span></div>
+      <div class="d-icon" onclick="openWin('win-cinema')"><span class="ico">🎬</span><span class="lbl">Кинозал<br>с Агетой</span></div>
       <div class="d-icon" onclick="openWin('win-study')"><span class="ico">💻</span><span class="lbl">Учёба / Код<br>& Фокус</span></div>
       <div class="d-icon" onclick="openWin('win-tod')"><span class="ico">🎲</span><span class="lbl">Правда или<br>Действие</span></div>
       <div class="d-icon" onclick="openWin('win-games')"><span class="ico">🎸</span><span class="lbl">Гитара &<br>Циркуль</span></div>
-      <div class="d-icon" onclick="openWin('win-dossier')"><span class="ico">📁</span><span class="lbl">Досье &<br>Ключ API</span></div>
+      <div class="d-icon" onclick="openWin('win-dossier')"><span class="ico">📁</span><span class="lbl">Досье &<br>Статус API</span></div>
     </div>
     <div id="pet-widget">
       <div class="pet-head">
         <img id="pet-img" class="pet-avatar" src="" alt="Agetha" />
-        <div><div style="font-size:11px; font-weight:bold; color:var(--accent)">Агета v3.0</div><div style="font-size:9px; color:var(--muted)" id="pet-state">Наблюдает...</div></div>
+        <div><div style="font-size:11px; font-weight:bold; color:var(--accent)">Агета v3.1</div><div style="font-size:9px; color:var(--muted)" id="pet-state">Наблюдает...</div></div>
       </div>
       <div class="pet-bubble" id="pet-bubble">Скучно на рабочем столе... Покорми меня данными или пошли в лес.</div>
       <div class="stat-row">Заряд сети: <span id="val-energy">80</span>%<div class="stat-bar"><div class="stat-fill" id="bar-energy" style="width:80%"></div></div></div>
       <div class="stat-row">Доверие: <span id="val-trust">50</span>%<div class="stat-bar"><div class="stat-fill" id="bar-trust" style="width:50%; background:var(--yellow)"></div></div></div>
-      <div class="pet-actions"><button class="pet-btn" onclick="feedAgetha()">🔋 +Сеть</button><button class="pet-btn" onclick="petAgetha()">👾 Тык</button></div>
+      <div class="pet-actions"><button class="pet-btn" onclick="feedAgetha()">🔋 +Сеть</button><button class="pet-btn" onclick="petAgetha()">👾 Тык</button><button class="pet-btn" onclick="triggerPrank()">😈 Пранк</button></div>
     </div>
         <div id="win-rpg" class="os-window">
       <div class="win-bar">
@@ -165,47 +188,95 @@
         </div>
       </div>
       <div class="win-body">
-        <div class="rpg-hud">
-          <div>❤️ HP<br><b id="rpg-hp" style="color:var(--green)">100</b></div>
-          <div>🧠 Рассудок<br><b id="rpg-san" style="color:var(--cyan)">100</b></div>
-          <div>⚡️ Взлом<br><b id="rpg-hack" style="color:var(--yellow)">3</b></div>
-          <div>⚔️ Оружие<br><b id="rpg-weapon" style="color:var(--red)">Кулаки</b></div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; flex-shrink:0;">
+          <button class="btn btn-cyan" id="rtab-story" style="padding:5px; font-size:10px;" onclick="showRpgTab('r-sec-story')">📖 Сюжет</button>
+          <button class="btn" id="rtab-rel" style="padding:5px; font-size:10px;" onclick="showRpgTab('r-sec-rel')">💞 Связи & Чат</button>
+          <button class="btn" id="rtab-bag" style="padding:5px; font-size:10px;" onclick="showRpgTab('r-sec-bag')">🎒 Рюкзак</button>
         </div>
-        <div class="rpg-sub-hud">
-          <span>💞 Пара: <b id="rpg-partner" style="color:var(--pink)">Одиночка</b></span>
-          <button class="btn btn-pink" id="btn-romance" style="display:none; padding:3px 7px; font-size:9px;" onclick="toggleRomance()">❤️ Отношения</button>
-        </div>
-        <div id="rpg-portrait-frame" class="rpg-portrait-frame">
-          <img id="rpg-portrait-img" src="" alt="Character" />
-          <div class="rpg-speaker-tag" id="rpg-speaker-name">Агета</div>
-          <div class="rpg-aff-tag" id="rpg-aff-tag">Симпатия: 0</div>
-        </div>
-        <div id="loot-card" class="loot-card">
-          <div style="font-weight:bold; color:var(--yellow);" id="loot-title">🎁 Находка!</div>
-          <div style="font-size:10px; color:var(--text); margin:3px 0;" id="loot-desc">Описание...</div>
-          <button class="btn btn-yellow" style="width:100%; padding:4px;" id="loot-take-btn" onclick="claimLoot()">Забрать</button>
-        </div>
-        <div class="bag-bar" id="rpg-bag"></div>
-        <div id="enemy-box" class="enemy-card">
-          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:bold; color:var(--red);">
-            <span id="enemy-name">Мисс Циркуль</span><span>HP: <span id="enemy-hp">60</span></span>
+
+        <div id="r-sec-story" style="display:flex; flex-direction:column; gap:6px;">
+          <div class="rpg-hud">
+            <div>❤️ HP<br><b id="rpg-hp" style="color:var(--green)">100</b></div>
+            <div>🧠 Рассудок<br><b id="rpg-san" style="color:var(--cyan)">100</b></div>
+            <div>⚡️ Взлом<br><b id="rpg-hack" style="color:var(--yellow)">3</b></div>
+            <div>⚔️ Оружие<br><b id="rpg-weapon" style="color:var(--red)">Кулаки</b></div>
           </div>
-          <div style="font-size:10px; color:var(--muted); margin-top:2px;" id="enemy-desc">Угроза...</div>
+
+          <div class="rpg-quest-bar">
+            <span id="rpg-quest-text" style="color:var(--muted);">🎯 Квест: не взят (по желанию)</span>
+            <button class="btn btn-yellow" id="btn-take-quest" style="padding:2px 7px; font-size:9px;" onclick="takeOptionalQuest()">+ Квест</button>
+          </div>
+
+          <div id="rpg-event-banner" class="event-banner"></div>
+
+          <div id="rpg-portrait-frame" class="rpg-portrait-frame">
+            <img id="rpg-portrait-img" src="" alt="Character" />
+            <div class="rpg-speaker-tag" id="rpg-speaker-name">Агета</div>
+            <div class="rpg-aff-tag" id="rpg-aff-tag">Симпатия: 0</div>
+          </div>
+
+          <div id="loot-card" class="loot-card">
+            <div style="font-weight:bold; color:var(--yellow);" id="loot-title">🎁 Находка!</div>
+            <div style="font-size:10px; color:var(--text); margin:2px 0;" id="loot-desc">Описание...</div>
+            <div style="display:flex; gap:5px; margin-top:4px;">
+              <button class="btn btn-yellow" style="flex:1; padding:3px;" id="loot-take-btn" onclick="claimLoot()">Забрать</button>
+              <button class="btn" style="flex:1; padding:3px;" onclick="declineLoot()">🚫 Отказаться</button>
+            </div>
+          </div>
+
+          <div id="enemy-box" class="enemy-card">
+            <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:bold; color:var(--red);">
+              <span id="enemy-name">Мисс Циркуль</span><span>HP: <span id="enemy-hp">60</span></span>
+            </div>
+            <div style="font-size:10px; color:var(--muted); margin-top:2px;" id="enemy-desc">Угроза...</div>
+          </div>
+
+          <div class="rpg-scene-box"><div class="rpg-story-text" id="rpg-story">Нажми 🏫 Школа или 🌲 Лес в шапке окна, чтобы начать новую вылазку (или продолжи прошлую — она сохранена).</div></div>
+          <div class="dice-box" id="dice-log">🎲 Бросок кубика d20: ожидание хода...</div>
+          <div class="rpg-choices" id="rpg-choices"></div>
+
+          <div style="display:flex; gap:6px; margin-top:auto; flex-shrink:0;">
+            <input type="text" id="rpg-custom" placeholder="Своя фраза, подкат или удар..." onkeydown="if(event.key==='Enter') rpgCustomTurn()" />
+            <button class="btn btn-cyan" onclick="rpgCustomTurn()">▶</button>
+          </div>
         </div>
-        <div class="rpg-scene-box"><div class="rpg-story-text" id="rpg-story">Нажми 🏫 Школа или 🌲 Лес в шапке окна, чтобы начать новую вылазку (или продолжи прошлую — она сохранена).</div></div>
-        <div class="dice-box" id="dice-log">🎲 Бросок кубика d20: ожидание хода...</div>
-        <div class="rpg-choices" id="rpg-choices"></div>
-        <div style="display:flex; gap:6px; margin-top:auto; flex-shrink:0;">
-          <input type="text" id="rpg-custom" placeholder="Своя фраза, подкат или удар..." onkeydown="if(event.key==='Enter') rpgCustomTurn()" />
-          <button class="btn btn-cyan" onclick="rpgCustomTurn()">▶</button>
+
+        <div id="r-sec-rel" style="display:none; flex-direction:column; gap:7px; overflow-y:auto;">
+          <div style="font-size:11px; background:#090b10; border:1px solid var(--border); padding:7px; border-radius:7px;">
+            💞 Текущая пара / союзник: <b id="rel-partner-label" style="color:var(--pink);">Одиночка</b>
+          </div>
+          <div id="partner-chat-box" style="display:none; flex-direction:column; gap:6px; background:#090b10; border:1px solid var(--pink); border-radius:8px; padding:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+              <b style="color:var(--pink);" id="pchat-title">💬 Личный чат</b>
+              <button class="btn btn-red" style="padding:2px 6px; font-size:9px;" onclick="closePartnerChat()">Закрыть</button>
+            </div>
+            <div id="pchat-log" style="max-height:160px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; font-size:11px; user-select:text;"></div>
+            <div style="display:flex; gap:5px;">
+              <input type="text" id="pchat-input" placeholder="Написать паре (Агета подглядывает 👀)..." onkeydown="if(event.key==='Enter') sendPartnerMsg()" />
+              <button class="btn btn-pink" onclick="sendPartnerMsg()">▶</button>
+            </div>
+          </div>
+          <div id="rel-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div id="r-sec-bag" style="display:none; flex-direction:column; gap:7px; overflow-y:auto;">
+          <div style="background:#090b10; border:1px solid var(--border); border-radius:8px; padding:8px; font-size:11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span>⚔️ Оружие: <b id="bag-weapon-name" style="color:var(--red);">Кулаки</b></span>
+              <button class="btn btn-red" style="padding:3px 7px; font-size:9px;" onclick="unequipWeapon()">❌ Убрать оружие</button>
+            </div>
+            <div style="font-size:10px; color:var(--muted); margin-top:4px;" id="bag-weapon-desc">Обычные удары.</div>
+          </div>
+          <div style="font-size:11px; color:var(--yellow);">🎒 Предметы в рюкзаке (нажми, чтобы использовать или подарить):</div>
+          <div id="bag-items-list" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
       </div>
     </div>
-
-    <div id="win-chat" class="os-window">
+        <div id="win-chat" class="os-window">
       <div class="win-bar">
         <span>💬 ТЕРМИНАЛ АГЕТЫ</span>
-        <div style="display:flex; gap:5px;">
+        <div style="display:flex; gap:4px;">
+          <button class="btn" id="btn-web-search" style="padding:2px 6px; font-size:10px;" onclick="toggleWebSearch()" title="Поиск в интернете">🌐</button>
           <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="generateAiArt()" title="ИИ-генерация фото">🎨</button>
           <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="clearChatHistory()" title="Очистить">🗑</button>
           <button class="win-close" onclick="closeWin('win-chat')">✕</button>
@@ -213,7 +284,7 @@
       </div>
       <div class="win-body">
         <div class="chat-log" id="chat-log">
-          <div class="msg agetha">...Ну привет. Можешь писать сюда, кидать фотки через 📎 или попросить меня что-нибудь нарисовать через 🎨 😉</div>
+          <div class="msg agetha">...Ну привет. Можешь писать сюда, кидать фотки через 📎, включить поиск в сети 🌐 или попросить меня что-нибудь нарисовать 🎨 😉</div>
         </div>
         <div id="chat-photo-preview" style="display:none; align-items:center; gap:6px; background:#090b10; padding:5px; border-radius:7px; border:1px solid var(--cyan); font-size:10px;">
           <img id="chat-preview-img" src="" style="height:36px; border-radius:4px;" />
@@ -223,25 +294,60 @@
         <div class="chat-input-row">
           <input type="file" id="chat-file-input" accept="image/*" style="display:none;" onchange="handlePhotoAttach(event)" />
           <button class="btn" style="padding:8px 9px;" onclick="document.getElementById('chat-file-input').click()">📎</button>
-          <input type="text" id="chat-input" placeholder="Написать или спросить про фото..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <input type="text" id="chat-input" placeholder="Написать, спросить или поискать..." onkeydown="if(event.key==='Enter') sendChat()" />
           <button class="btn btn-cyan" onclick="sendChat()">▶</button>
         </div>
       </div>
     </div>
 
     <div id="win-fandom" class="os-window">
-      <div class="win-bar"><span>🌟 ФАНДОМЫ & ГЕРОИ</span><button class="win-close" onclick="closeWin('win-fandom')">✕</button></div>
+      <div class="win-bar">
+        <span>🌟 ФАНДОМЫ & ГЕРОИ</span>
+        <div style="display:flex; gap:4px;">
+          <button class="btn btn-yellow" style="padding:2px 6px; font-size:9px;" onclick="toggleCustomFandomForm()">➕ Свой</button>
+          <button class="win-close" onclick="closeWin('win-fandom')">✕</button>
+        </div>
+      </div>
       <div class="win-body">
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px; flex-shrink:0;">
-          <button class="btn btn-cyan" id="ftab-chars" style="padding:5px 2px; font-size:9px;" onclick="showFandomTab('chars')">🧙 Герои (20)</button>
-          <button class="btn" id="ftab-anime" style="padding:5px 2px; font-size:9px;" onclick="showFandomTab('anime')">🎌 Аниме</button>
-          <button class="btn" id="ftab-anim" style="padding:5px 2px; font-size:9px;" onclick="showFandomTab('anim')">🎬 Мульты</button>
-          <button class="btn" id="ftab-spec" style="padding:5px 2px; font-size:9px;" onclick="showFandomTab('spec')">🔥 Особые (3)</button>
+        <div id="custom-fandom-form" style="display:none; flex-direction:column; gap:5px; background:#090b10; border:1px solid var(--yellow); border-radius:8px; padding:7px;">
+          <div style="font-size:10px; color:var(--yellow); font-weight:bold;">Добавить своего персонажа / аниме / мульт:</div>
+          <select id="cf-cat">
+            <option value="chars">🧙 Персонаж</option>
+            <option value="anime">🎌 Аниме</option>
+            <option value="anim">🎬 Мультфильм / Анимация</option>
+          </select>
+          <input type="text" id="cf-name" placeholder="Имя героя или название тайтла..." />
+          <textarea id="cf-desc" rows="2" placeholder="Краткое описание, способности или сюжет..."></textarea>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <input type="file" id="cf-pic-file" accept="image/*" style="font-size:10px; padding:4px;" />
+            <button class="btn btn-cyan" style="white-space:nowrap;" onclick="saveCustomFandomItem()">Сохранить</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:3px; flex-shrink:0;">
+          <button class="btn btn-cyan" id="ftab-chars" style="padding:5px 1px; font-size:8.5px;" onclick="showFandomTab('chars')">🧙 Герои</button>
+          <button class="btn" id="ftab-anime" style="padding:5px 1px; font-size:8.5px;" onclick="showFandomTab('anime')">🎌 Аниме</button>
+          <button class="btn" id="ftab-anim" style="padding:5px 1px; font-size:8.5px;" onclick="showFandomTab('anim')">🎬 Мульты</button>
+          <button class="btn" id="ftab-spec" style="padding:5px 1px; font-size:8.5px;" onclick="showFandomTab('spec')">🔥 Особые</button>
+          <button class="btn" id="ftab-notes" style="padding:5px 1px; font-size:8.5px;" onclick="showFandomTab('notes')">🧠 Память</button>
         </div>
         <div id="fandom-content" style="display:flex; flex-direction:column; gap:7px; overflow-y:auto;"></div>
       </div>
     </div>
 
+    <div id="win-cinema" class="os-window">
+      <div class="win-bar"><span>🎬 КИНОЗАЛ С АГЕТОЙ</span><button class="win-close" onclick="closeWin('win-cinema')">✕</button></div>
+      <div class="win-body">
+        <div style="font-size:10px; color:var(--muted);">Выбери видеофайл (.mp4) с телефона, поставь на нужный момент и нажми «Кадр» (использует vision-модель):</div>
+        <input type="file" id="cinema-file" accept="video/*" style="font-size:10px; padding:5px;" onchange="loadCinemaVideo(event)" />
+        <video id="cinema-player" controls playsinline style="width:100%; max-height:195px; background:#000; border-radius:8px; border:1px solid var(--accent);"></video>
+        <div style="display:flex; gap:5px;">
+          <input type="text" id="cinema-note" placeholder="Твой комментарий к сцене (необязательно)..." />
+          <button class="btn btn-cyan" style="white-space:nowrap;" onclick="watchFrameWithAgetha()">👀 Кадр</button>
+        </div>
+        <div id="cinema-reply" style="background:#090b10; border:1px solid var(--border); padding:8px; border-radius:8px; font-size:11px; min-height:70px; user-select:text;">Агета ждёт, когда включишь видео...</div>
+      </div>
+    </div>
         <div id="win-study" class="os-window">
       <div class="win-bar"><span>💻 УЧЁБА, КОД & ФОКУС</span><button class="win-close" onclick="closeWin('win-study')">✕</button></div>
       <div class="win-body">
@@ -340,7 +446,10 @@
               <button class="btn" style="padding:5px; font-size:9px;" onclick="playRepoTrack('fpe_1.mp3', 'FPE Трек 1')">▶ FPE Трек 1</button>
               <button class="btn" style="padding:5px; font-size:9px;" onclick="playRepoTrack('fpe_2.mp3', 'FPE Трек 2')">▶ FPE Трек 2</button>
             </div>
-            <div id="track-status" style="font-size:9px; color:var(--muted); margin-top:4px; text-align:center;">Плеер готов</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; gap:6px;">
+              <div id="track-status" style="font-size:9px; color:var(--muted);">Плеер готов</div>
+              <button class="btn btn-red" style="padding:3px 8px; font-size:9px;" onclick="stopRepoTrack()">⏹ Стоп</button>
+            </div>
           </div>
         </div>
         <div id="g-sec-circus" style="display:none; flex-direction:column; gap:8px;">
@@ -349,23 +458,61 @@
           <button class="btn btn-cyan" onclick="startCircusGame()">▶ Начать забег (+2 Байта за прыжок)</button>
         </div>
       </div>
+        </div>
+           <div id="win-dossier" class="os-window">
+      <div class="win-bar"><span>📁 ДОСЬЕ, ДНЕВНИК & СТАТУС</span><button class="win-close" onclick="closeWin('win-dossier')">✕</button></div>
+      <div class="win-body">
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; flex-shrink:0;">
+          <button class="btn btn-cyan" id="dtab-mem" style="padding:5px 2px; font-size:9px;" onclick="showDossierTab('d-sec-mem')">📝 Досье/Ключ</button>
+          <button class="btn" id="dtab-diary" style="padding:5px 2px; font-size:9px;" onclick="showDossierTab('d-sec-diary')">📓 Дневник</button>
+          <button class="btn" id="dtab-stat" style="padding:5px 2px; font-size:9px;" onclick="showDossierTab('d-sec-stat')">📊 Статус API</button>
+        </div>
+
+        <div id="d-sec-mem" style="display:flex; flex-direction:column; gap:7px;">
+          <div style="font-size:11px; color:var(--muted);">Досье из бота (вставь текст из /memory):</div>
+          <textarea id="dossier-input" rows="4" placeholder="Факты о тебе..."></textarea>
+          <button class="btn btn-cyan" onclick="saveDossier()">Сохранить досье</button>
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">API-ключ OpenRouter (хранится только у тебя):</div>
+          <input type="password" id="api-key-input" placeholder="sk-or-v1-..." />
+          <button class="btn" onclick="saveApiKey()">Обновить ключ</button>
+        </div>
+
+        <div id="d-sec-diary" style="display:none; flex-direction:column; gap:7px;">
+          <div style="font-size:10px; color:var(--muted);">Личные мысли Агеты о тебе (события RPG не влияют на наш мир, кроме вашего личного общения там):</div>
+          <div style="display:flex; gap:5px;">
+            <button class="btn btn-cyan" style="flex:1; font-size:10px;" onclick="writeDiaryEntry()">✍️ Записать сейчас</button>
+            <button class="btn btn-red" style="font-size:10px;" onclick="resetDiary()">🗑 Ресет</button>
+          </div>
+          <div id="diary-list" style="display:flex; flex-direction:column; gap:6px; overflow-y:auto; max-height:240px;"></div>
+        </div>
+
+        <div id="d-sec-stat" style="display:none; flex-direction:column; gap:7px;">
+          <button class="btn btn-cyan" onclick="checkSystemAndApiStatus()">🔄 Проверить баланс API и статус</button>
+          <div id="status-report" style="background:#090b10; border:1px solid var(--border); padding:9px; border-radius:8px; font-size:11px; line-height:1.45; white-space:pre-wrap; user-select:text;">Нажми кнопку выше, чтобы проверить остаток баланса OpenRouter и состояние Агеты...</div>
+        </div>
+      </div>
     </div>
 
-    <div id="win-dossier" class="os-window">
-      <div class="win-bar"><span>📁 ДОСЬЕ & НАСТРОЙКИ</span><button class="win-close" onclick="closeWin('win-dossier')">✕</button></div>
+    <div id="win-modes" class="os-window">
+      <div class="win-bar"><span>🎭 РЕЖИМЫ & ФЛИРТ-НАСТРОЙКА</span><button class="win-close" onclick="closeWin('win-modes')">✕</button></div>
       <div class="win-body">
-        <div style="font-size:11px; color:var(--muted);">Досье из бота (вставь текст из /memory):</div>
-        <textarea id="dossier-input" rows="5" placeholder="Факты о тебе..."></textarea>
-        <button class="btn btn-cyan" onclick="saveDossier()">Сохранить досье</button>
-        <div style="font-size:11px; color:var(--muted); margin-top:8px;">API-ключ OpenRouter (хранится только у тебя):</div>
-        <input type="password" id="api-key-input" placeholder="sk-or-v1-..." />
-        <button class="btn" onclick="saveApiKey()">Обновить ключ</button>
+        <div style="background:#090b10; border:1px solid var(--border); border-radius:8px; padding:7px; font-size:10px; line-height:1.35;">
+          <div><b>🔹 Обычная:</b> дерзкая, саркастичная, ленивая программа-вирус.</div>
+          <div style="margin-top:3px;"><b>🔪 С пилой:</b> раздражённая, пугающая, ревнивая и агрессивная.</div>
+          <div style="margin-top:3px;"><b>💕 Флир (база):</b> игривая, томная, дразнящая, сокращает дистанцию и может присылать флирт-фото.</div>
+        </div>
+        <div style="font-size:11px; color:var(--pink); font-weight:bold;">➕ Дополнение поверх обычного «Флирта»:</div>
+        <textarea id="flirt-extra-input" rows="3" placeholder="Допиши сюда свои пожелания для поведения Агеты в режиме Флир..."></textarea>
+        <button class="btn btn-pink" onclick="saveFlirtExtra()">Сохранить дополнение Флирта</button>
+        <div style="font-size:11px; color:var(--pink); font-weight:bold; margin-top:4px;">📸 Свои фото для режима «Флир» (строго только для него):</div>
+        <input type="file" id="flirt-photo-file" accept="image/*" style="font-size:10px; padding:5px;" onchange="addCustomFlirtPhoto(event)" />
+        <div id="flirt-gallery-box" style="display:flex; gap:6px; overflow-x:auto; padding:4px 0; min-height:60px;"></div>
       </div>
     </div>
   </div>
 
   <div class="taskbar">
-    <div style="font-size:11px; color:var(--muted);">Режим:</div>
+    <button class="btn" style="padding:4px 7px; font-size:10px; border-color:var(--pink); color:var(--pink);" onclick="openWin('win-modes')">🎭 Режимы</button>
     <div class="mood-pills">
       <button class="pill active" data-mood="normal" onclick="setMood('normal')">Обычная</button>
       <button class="pill" data-mood="angry" onclick="setMood('angry')">С пилой</button>
@@ -373,13 +520,25 @@
     </div>
   </div>
     <script>
+    // Базовая защита от просмотра исходного кода в браузере
+    document.addEventListener('contextmenu', e => {
+      if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || (e.ctrlKey && e.key.toUpperCase() === 'U')) {
+        e.preventDefault();
+      }
+    });
+
     const MODEL = 'deepseek/deepseek-v4.1-flash-1214';
+    const ONLINE_MODEL = 'deepseek/deepseek-v4.1-flash-1214:online';
     const FREE_MODEL = 'openrouter/free';
     const VISION_MODEL = 'google/gemini-2.0-flash-001';
     const FREE_VISION_MODEL = 'google/gemma-3-27b-it:free';
     const IMAGE_MODEL = 'google/gemini-2.5-flash-image-preview';
     const ALLOWED_ID = 5498643473;
     const API_URL = atob('aHR0cHM6Ly9vcGVucm91dGVyLmFpL2FwaS92MS9jaGF0L2NvbXBsZXRpb25z');
+    const KEY_INFO_URL = atob('aHR0cHM6Ly9vcGVucm91dGVyLmFpL2FwaS92MS9hdXRoL2tleQ==');
 
     const AVATARS = {
       normal: atob('aHR0cHM6Ly9zdGF0aWMud2lraWEubm9jb29raWUubmV0LzRjNjJjZjc1LTY5YTQtNGY0Zi1hZjExLTg2NWVkZjAwOTM2My9zY2FsZS10by13aWR0aC83NTU='),
@@ -394,18 +553,36 @@
       selfie3: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vb3JpZ2luYWxzLzg5Lzg0LzUzLzg5ODQ1MzE3NWMzOTlkYTcxMTBlMTRlMDQ5ZmEzZTZhLmpwZw=='),
       guitarPic: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC84YS82Yy9mMS84YTZjZjEzYjQ3ZTMwMTcxMjBjMGYxMDExYzIwN2Q0ZS5qcGc='),
       selfie5: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vb3JpZ2luYWxzL2ZiL2FkL2U3L2ZiYWRlNzg1MDkzMTVmNzY0NTI2MWM5YWEyYWU5ODI2LnBuZw=='),
+      dress: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9MWIxNTkxZmMwZDU0MWEzMTBiNDQwYzkwOGIyY2E3ZGM1NDAxZmZkZS00NTA3OTA3LWltYWdlcy10aHVtYnMmbj0xMw=='),
+      puppet: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC9jOS8yZC9lMy9jOTJkZTM1OTkyMzk3ZjdjYjgxYzI0NTczMzZiZWU5YS5qcGc='),
+      peekGif: atob('aHR0cHM6Ly9tZWRpYTEudGVub3IuY29tL20vQThrTWlndjlDUU1BQUFBQy9hZ2V0aGEtZnBlLmdpZg=='),
+      cryChibi: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YTY5N2M4ODYyNTIyZTEyYzI3NTQzYmM3ZGM5NjdjZWJfbC01NDI5MTI3LWltYWdlcy10aHVtYnMmbj0xMw=='),
+      errWin: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NDg4ZTJjMzRjMGEzOGFiNTY4YWNhMzM0NmViMjY5MWZfbC00NTY2MjY0LWltYWdlcy10aHVtYnMmbj0zMyZ3PTU0MCZoPTcyMA=='),
+      sunHolo: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9OGMxODQ2NTRjOWI5YWFmYTkyZjZmMzhiMDdjZWZjZGRfbC0xMTIxNjc4LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA=='),
+      xpAgetha: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vb3JpZ2luYWxzLzhiL2Y5LzE0LzhiZjkxNDIxYWY3Y2IxMDNkOGU2OGE5NGQ4ZDdhZDhkLmpwZw=='),
       flirt1: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NGFkM2Q2OTFlNTg0NGZhNjQyZGYwZGYyOTg5ZDJhYTJhYWMzNTVhMC0zMTA3NDA1LWltYWdlcy10aHVtYnMmbj0xMw=='),
       flirt2: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YTE0MjA3NjQyZDBkNjQwOWU3YjU3N2NhYTFiNzg4OWUwMmY2Y2RmZi0xMDI0MzU2NS1pbWFnZXMtdGh1bWJzJm49MTM=')
     };
-
-    let userApiKey = localStorage.getItem('agetha_or_key') || '';
+         let userApiKey = localStorage.getItem('agetha_or_key') || '';
     let userDossier = localStorage.getItem('agetha_dossier') || 'Живёт в Тольятти.';
+    let flirtExtra = localStorage.getItem('agetha_flirt_extra') || '';
     let bytes = Number(localStorage.getItem('agetha_bytes') || 50);
     let petEnergy = Number(localStorage.getItem('agetha_energy') || 80);
     let petTrust = Number(localStorage.getItem('agetha_trust') || 50);
+    let sessionTokensUsed = Number(localStorage.getItem('agetha_sess_tokens') || 0);
     let currentMood = 'normal';
     let spicyMode = false;
+    let webSearchOn = false;
     let attachedPhotoBase64 = '';
+
+    let customFlirtPics = [];
+    try { customFlirtPics = JSON.parse(localStorage.getItem('agetha_flirt_pics') || '[]'); } catch (e) {}
+
+    let fandomNotes = [];
+    try { fandomNotes = JSON.parse(localStorage.getItem('agetha_fandom_notes') || '[]'); } catch (e) {}
+
+    let diaryEntries = [];
+    try { diaryEntries = JSON.parse(localStorage.getItem('agetha_diary') || '[]'); } catch (e) {}
 
     let history = [];
     try {
@@ -448,7 +625,8 @@
       localStorage.removeItem('agetha_chat_history');
       document.getElementById('chat-log').innerHTML = '<div class="msg agetha">Память терминала очищена. Ну давай по новой, с чистого листа...</div>';
     }
-         const tg = window.Telegram?.WebApp;
+
+    const tg = window.Telegram?.WebApp;
     if (tg) {
       tg.ready();
       tg.expand();
@@ -487,7 +665,7 @@
         currentMood = 'angry';
         document.documentElement.style.setProperty('--accent', '#ff2a55');
         document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.mood === 'angry'));
-        document.getElementById('pet-img').src = AVATARS.angry;
+        document.getElementById('pet-img').src = AVATARS.cryChibi;
         const missText = `Ну и где тебя носило целых ${hrs} ч.?! Я тут чуть от скуки в коде не закисла, сеть просела... Быстро корми меня данными 🔪`;
         document.getElementById('pet-bubble').textContent = missText;
         appendChatMsg('agetha', missText);
@@ -501,16 +679,40 @@
     setInterval(() => localStorage.setItem('agetha_last_seen', Date.now()), 30000);
     document.getElementById('holo-img').src = AVATARS.holo;
     document.getElementById('guitar-agetha-pic').src = AVATARS.guitarPic;
+          const STICKERS = [
+      '📌 Записка от Агеты: Не забудь покормить меня Байтами, а то обои перерисую 😈',
+      '📌 Агета: Я всё вижу через экран... Иди лучше в Лес сходим или фильм посмотрим 👀',
+      '📌 Напоминание: Если уйдёшь на 10 часов — я достану пилу 🔪',
+      '📌 Секрет: Мисс Циркуль продаст душу за пачку Oreo, а Оливер за кусок мыла 🧼'
+    ];
+    let stickerIdx = 0;
+    function nextSticker() {
+      const st = document.getElementById('desktop-sticker');
+      st.textContent = STICKERS[stickerIdx % STICKERS.length];
+      st.style.display = 'block';
+      stickerIdx++;
+    }
+    setTimeout(nextSticker, 3500);
+
+    function triggerPrank() {
+      triggerGlitch(true);
+      document.getElementById('prank-text').textContent = 'Я захватила твой экран! Попробуй теперь меня выключить 😈';
+      document.getElementById('prank-modal').style.display = 'flex';
+    }
+    function closePrank() {
+      document.getElementById('prank-modal').style.display = 'none';
+      addBytes(3);
+    }
 
     setInterval(() => {
       const holo = document.getElementById('desktop-holo');
       const img = document.getElementById('holo-img');
       if (!holo || document.querySelector('.os-window.open')) return;
-      const pool = [AVATARS.holo, AVATARS.spark, AVATARS.chibi];
+      const pool = [AVATARS.holo, AVATARS.spark, AVATARS.chibi, AVATARS.sunHolo, AVATARS.xpAgetha];
       img.src = pool[Math.floor(Math.random() * pool.length)];
       holo.classList.add('show');
       setTimeout(() => holo.classList.remove('show'), 4500);
-    }, 18000);
+    }, 17000);
 
     function addBytes(n) { bytes += n; updatePetUI(); }
 
@@ -547,9 +749,18 @@
       if (id === 'win-dossier') {
         document.getElementById('dossier-input').value = userDossier;
         document.getElementById('api-key-input').value = userApiKey;
+        renderDiary();
+      }
+      if (id === 'win-modes') {
+        document.getElementById('flirt-extra-input').value = flirtExtra;
+        renderFlirtGallery();
       }
       if (id === 'win-fandom' && !document.getElementById('fandom-content').innerHTML) {
         showFandomTab('chars');
+      }
+      if (id === 'win-rpg') {
+        renderRelTab();
+        renderBagTab();
       }
     }
     function closeWin(id) { document.getElementById(id).classList.remove('open'); }
@@ -570,6 +781,121 @@
       localStorage.setItem('agetha_dossier', userDossier);
       triggerGlitch(true);
       closeWin('win-dossier');
+      }
+          function saveFlirtExtra() {
+      flirtExtra = document.getElementById('flirt-extra-input').value.trim();
+      localStorage.setItem('agetha_flirt_extra', flirtExtra);
+      triggerGlitch(true);
+      alert('Дополнение для режима «Флир» сохранено!');
+    }
+
+    function addCustomFlirtPhoto(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const max = 600;
+          let w = img.width, h = img.height;
+          if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          customFlirtPics.push(c.toDataURL('image/jpeg', 0.8));
+          localStorage.setItem('agetha_flirt_pics', JSON.stringify(customFlirtPics));
+          renderFlirtGallery();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function renderFlirtGallery() {
+      const box = document.getElementById('flirt-gallery-box');
+      if (!box) return;
+      box.innerHTML = '';
+      const all = [AVATARS.flirt1, AVATARS.flirt2, ...customFlirtPics];
+      all.forEach((src, i) => {
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'position:relative; flex-shrink:0;';
+        wrap.innerHTML = `<img src="${src}" style="height:64px; border-radius:6px; border:1px solid var(--pink);" />`;
+        if (i >= 2) {
+          const del = document.createElement('button');
+          del.textContent = '✕';
+          del.style.cssText = 'position:absolute; top:2px; right:2px; background:var(--red); color:#fff; border:none; border-radius:4px; font-size:9px; padding:1px 4px; cursor:pointer;';
+          del.onclick = () => { customFlirtPics.splice(i - 2, 1); localStorage.setItem('agetha_flirt_pics', JSON.stringify(customFlirtPics)); renderFlirtGallery(); };
+          wrap.appendChild(del);
+        }
+        box.appendChild(wrap);
+      });
+    }
+
+    function showDossierTab(id) {
+      ['d-sec-mem', 'd-sec-diary', 'd-sec-stat'].forEach(s => document.getElementById(s).style.display = s === id ? 'flex' : 'none');
+      document.getElementById('dtab-mem').classList.toggle('btn-cyan', id === 'd-sec-mem');
+      document.getElementById('dtab-diary').classList.toggle('btn-cyan', id === 'd-sec-diary');
+      document.getElementById('dtab-stat').classList.toggle('btn-cyan', id === 'd-sec-stat');
+      if (id === 'd-sec-diary') renderDiary();
+      if (id === 'd-sec-stat') checkSystemAndApiStatus();
+    }
+
+    function renderDiary() {
+      const list = document.getElementById('diary-list');
+      if (!list) return;
+      list.innerHTML = diaryEntries.length ? '' : '<div style="font-size:11px; color:var(--muted);">Дневник пока пуст. Нажми «Записать сейчас»!</div>';
+      diaryEntries.slice().reverse().forEach(item => {
+        const el = document.createElement('div');
+        el.style.cssText = 'background:#090b10; border-left:3px solid var(--cyan); padding:7px; border-radius:6px; font-size:11px; user-select:text;';
+        el.innerHTML = `<div style="font-size:9px; color:var(--muted);">${item.date}</div><div>${item.text}</div>`;
+        list.appendChild(el);
+      });
+    }
+
+    async function writeDiaryEntry() {
+      const list = document.getElementById('diary-list');
+      list.innerHTML = '<div style="font-size:11px;">Агета пишет заметку в свой дневник...</div>';
+      const recentChat = history.slice(-8).map(m => `${m.role}: ${m.content}`).join('\n');
+      const rpgChat = (rpgState.log || []).slice(-3).join(' | ');
+      const prompt = `Напиши короткую личную запись (3-4 предложения) в свой секретный дневник о собеседнике.
+ВАЖНО: Мир RPG (Бумажная школа и Опасный лес) — это просто отдельная виртуальная симуляция, куда вы временно перемещались. Почти не учитывай сюжетные события или романы в RPG, как будто они не влияют на ваш реальный мир, КРОМЕ того, как собеседник общался лично с тобой (Агетой).
+Опирайся в основном на ваше реальное общение:\n${recentChat}\n(Контекст общения с тобой в симуляции: ${rpgChat})`;
+      const res = await askAI(prompt, false, 600);
+      diaryEntries.push({ date: new Date().toLocaleString('ru-RU'), text: res.text });
+      localStorage.setItem('agetha_diary', JSON.stringify(diaryEntries));
+      renderDiary();
+    }
+
+    function resetDiary() {
+      if (!confirm('Полностью сбросить секретный дневник Агеты?')) return;
+      diaryEntries = [];
+      localStorage.removeItem('agetha_diary');
+      renderDiary();
+    }
+
+    async function checkSystemAndApiStatus() {
+      const box = document.getElementById('status-report');
+      box.textContent = 'Проверяю ключ OpenRouter и состояние ОС...';
+      let apiInfo = 'Ключ API не указан.';
+      if (userApiKey) {
+        try {
+          const r = await fetch(KEY_INFO_URL, { headers: { 'Authorization': `Bearer ${userApiKey}` } });
+          const j = await r.json();
+          if (j.data) {
+            const d = j.data;
+            const lim = d.limit !== null && d.limit !== undefined ? `$${Number(d.limit).toFixed(4)}` : 'Без жёсткого лимита / Free tier';
+            const rem = d.limit_remaining !== null && d.limit_remaining !== undefined ? `$${Number(d.limit_remaining).toFixed(4)}` : 'Зависит от баланса / лимита';
+            const used = d.usage !== undefined ? `$${Number(d.usage).toFixed(4)}` : '$0.0000';
+            apiInfo = `✅ Ключ активен (${d.label || 'OpenRouter'})\n• Бесплатный уровень (Free Tier): ${d.is_free_tier ? 'Да' : 'Нет (пополненный)'}\n• Лимит ключа: ${lim}\n• Остаток по ключу: ${rem}\n• Потрачено всего: ${used}`;
+          } else {
+            apiInfo = `⚠️ Не удалось прочитать данные ключа (${j.error?.message || 'ошибка'})`;
+          }
+        } catch (e) {
+          apiInfo = '⚠️ Ошибка сети при проверке ключа OpenRouter.';
+        }
+      }
+      box.textContent = `📡 СТАТУС OPENROUTER API:\n${apiInfo}\n\n👾 СОСТОЯНИЕ АГЕТЫ И ОС:\n• Режим: ${currentMood}\n• Заряд сети: ${petEnergy}% | Доверие: ${petTrust}%\n• Баланс Байт: ${bytes}\n• Записей в памяти фандомов: ${fandomNotes.length}\n• Своих флирт-фото: ${customFlirtPics.length}\n• Пара в RPG: ${rpgState.partner || 'Нет'}`;
     }
 
     function triggerGlitch(withSound = true) {
@@ -594,48 +920,83 @@
       document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.mood === mood));
       const root = document.documentElement;
       document.getElementById('pet-img').src = mood === 'normal' ? AVATARS.chibi : (AVATARS[mood] || AVATARS.normal);
-
       if (mood === 'angry') root.style.setProperty('--accent', '#ff2a55');
       else if (mood === 'flirt') root.style.setProperty('--accent', '#ff4d94');
       else root.style.setProperty('--accent', '#00f0ff');
           }
-           function getPrompt(allowSelfies = false) {
+         function getPrompt(allowSelfies = false) {
       const moods = {
         normal: 'Ты в обычном настроении: дерзкая, саркастичная, ленивая.',
         angry: 'Ты в злом настроении: раздражённая, пугающая, с пилой.',
-        flirt: 'Ты в режиме смелого флирта: игривая, дразнящая, шепчешь через экран.'
+        flirt: 'Ты в режиме смелого флирта: игривая, томная, дразнящая, сокращаешь дистанцию, шепчешь через экран.'
       };
+      const fExtra = (currentMood === 'flirt' && flirtExtra) ? ` Дополнительные правила поведения в режиме Флир: ${flirtExtra}.` : '';
+      const loreMem = fandomNotes.length ? ` Твои личные заметки о персонажах и аниме: ${fandomNotes.slice(-15).map(n => n.title + ' — ' + n.note).join('; ')}.` : '';
+
       let selfieHint = '';
       if (allowSelfies) {
-        selfieHint = currentMood === 'flirt'
-          ? ' Если уместно подразнить собеседника или он просит фото, можешь добавить в конец ответа ОДИН тег: [SELFIE:1], [SELFIE:2], [SELFIE:3], [SELFIE:4], [SELFIE:5], [FLIRT:1] или [FLIRT:2].'
-          : ' Если уместно похвастаться, подразнить или он просит фото, можешь добавить в конец ответа ОДИН тег: [SELFIE:1], [SELFIE:2], [SELFIE:3], [SELFIE:4] или [SELFIE:5]. Теги [FLIRT:1] и [FLIRT:2] ЗАПРЕЩЕНЫ.';
+        if (currentMood === 'flirt') {
+          selfieHint = ' Если уместно подразнить или он просит фото, добавь ОДИН тег: [SELFIE:1..5], [DRESS], [PUPPET], [PEEK] или [FLIRT:1] / [FLIRT:2] / [FLIRT:CUSTOM] (теги FLIRT — это особые смелые, дразнящие/откровенные фото строго для режима Флир).';
+        } else if (currentMood === 'angry') {
+          selfieHint = ' Если уместно, можешь добавить ОДИН тег: [SELFIE:1..5] или [PUPPET]. Теги [DRESS], [PEEK] и все [FLIRT:*] ЗАПРЕЩЕНЫ в злом режиме.';
+        } else {
+          selfieHint = ' Если уместно подразнить или он просит фото, добавь ОДИН тег: [SELFIE:1..5], [DRESS] (хвастаешься платьем), [PUPPET] или [PEEK] (подглядываешь). Все теги [FLIRT:*] ЗАПРЕЩЕНЫ.';
+        }
       }
-      return `Ты — Агета (Agetha), цифровой вирус из Katieverse / FPE. Досье на собеседника: ${userDossier}. ${moods[currentMood]}${selfieHint} Отвечай живо, без шаблонов бота.`;
+      const loreHint = allowSelfies ? ' Если вы обсуждаете нового персонажа, аниме или узнали новый факт о герое и ты хочешь это запомнить, можешь добавить в конец ответа тег [LORE: Имя/Название | краткий факт].' : '';
+      return `Ты — Агета (Agetha), цифровой вирус из Katieverse / FPE. Досье на собеседника: ${userDossier}. ${moods[currentMood]}${fExtra}${loreMem}${selfieHint}${loreHint} Отвечай живо, без шаблонов бота.`;
     }
 
-    function parseAgethaSelfie(rawText) {
+    function parseAgethaTags(rawText) {
       let text = rawText;
       let pic = '';
+
+      const loreMatches = [...text.matchAll(/\[LORE:\s*([^|\]]+)\|\s*([^\]]+)\]/gi)];
+      loreMatches.forEach(m => {
+        const title = m[1].trim();
+        const note = m[2].trim();
+        if (title && note) {
+          fandomNotes.push({ title, note, date: new Date().toLocaleDateString('ru-RU') });
+          if (fandomNotes.length > 50) fandomNotes = fandomNotes.slice(-50);
+          localStorage.setItem('agetha_fandom_notes', JSON.stringify(fandomNotes));
+        }
+      });
+      text = text.replace(/\[LORE:[^\]]+\]/gi, '').trim();
+
       const map = {
         '[SELFIE:1]': AVATARS.selfie1,
         '[SELFIE:2]': AVATARS.selfie2,
         '[SELFIE:3]': AVATARS.selfie3,
         '[SELFIE:4]': AVATARS.guitarPic,
-        '[SELFIE:5]': AVATARS.selfie5
+        '[SELFIE:5]': AVATARS.selfie5,
+        '[PUPPET]': AVATARS.puppet
       };
+      if (currentMood !== 'angry') {
+        map['[DRESS]'] = AVATARS.dress;
+        map['[PEEK]'] = AVATARS.peekGif;
+      }
       if (currentMood === 'flirt') {
         map['[FLIRT:1]'] = AVATARS.flirt1;
         map['[FLIRT:2]'] = AVATARS.flirt2;
+        if (customFlirtPics.length) {
+          map['[FLIRT:CUSTOM]'] = customFlirtPics[Math.floor(Math.random() * customFlirtPics.length)];
+        }
       }
+
       for (const tag in map) {
         if (text.includes(tag)) {
           pic = map[tag];
           text = text.replaceAll(tag, '').trim();
         }
       }
-      text = text.replace(/\[FLIRT:\d+\]/g, '').replace(/\[SELFIE:\d+\]/g, '').trim();
+      text = text.replace(/\[(FLIRT|SELFIE|DRESS|PUPPET|PEEK)[^\]]*\]/gi, '').trim();
       return { text, pic };
+      }
+            function toggleWebSearch() {
+      webSearchOn = !webSearchOn;
+      const btn = document.getElementById('btn-web-search');
+      btn.classList.toggle('btn-cyan', webSearchOn);
+      btn.title = webSearchOn ? 'Поиск в интернете: ВКЛ' : 'Поиск в интернете: ВЫКЛ';
     }
 
     async function askAI(userText, saveToChat = true, maxTok = 1000, imageBase64 = '') {
@@ -652,6 +1013,8 @@
         saveChatHistory();
       }
 
+      const needOnline = saveToChat && !imageBase64 && (webSearchOn || /(найди в интернете|погугли|поищи в сети|кто такой|что за аниме|инфу про)/i.test(userText));
+
       const sendReq = async (modelId) => {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -661,7 +1024,7 @@
         return res.json();
       };
 
-      const primary = imageBase64 ? VISION_MODEL : MODEL;
+      const primary = imageBase64 ? VISION_MODEL : (needOnline ? ONLINE_MODEL : MODEL);
       const fallback = imageBase64 ? FREE_VISION_MODEL : FREE_MODEL;
 
       let data = await sendReq(primary);
@@ -670,7 +1033,7 @@
       }
 
       const rawReply = data.choices?.[0]?.message?.content || '*Помехи на экране (проверь ключ или лимит OpenRouter)...*';
-      const parsed = saveToChat ? parseAgethaSelfie(rawReply) : { text: rawReply, pic: '' };
+      const parsed = saveToChat ? parseAgethaTags(rawReply) : { text: rawReply, pic: '' };
 
       if (saveToChat) {
         history.push({ role: 'assistant', content: parsed.text, img: parsed.pic });
@@ -713,7 +1076,7 @@
 
     async function generateAiArt() {
       if (!userApiKey) { openWin('win-dossier'); return; }
-      const ok = confirm('⚠️ ВНИМАНИЕ: ИИ-генерация картинок тратит заметно больше токенов/денег с баланса OpenRouter, чем обычный текст. Продолжить?');
+      const ok = confirm('⚠️ ВНИМАНИЕ: ИИ-генерация картинок тратит заметно больше токенов/денег с баланса OpenRouter. Продолжить?');
       if (!ok) return;
       const prompt = window.prompt('Опиши, какую картинку Агета должна нарисовать:');
       if (!prompt || !prompt.trim()) return;
@@ -725,17 +1088,12 @@
         const res = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Authorization': `Bearer ${userApiKey}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model: IMAGE_MODEL,
-            modalities: ['image', 'text'],
-            messages: [{ role: 'user', content: prompt.trim() }]
-          })
+          body: JSON.stringify({ model: IMAGE_MODEL, modalities: ['image', 'text'], messages: [{ role: 'user', content: prompt.trim() }] })
         });
         const data = await res.json();
         const msg = data.choices?.[0]?.message;
         const imgUrl = msg?.images?.[0]?.image_url?.url || '';
-        const txt = msg?.content || (imgUrl ? 'Вот, держи. Только не говори, что я не старалась 😉' : '*Не удалось сгенерировать картинку (проверь баланс или поддержку модели).*');
-
+        const txt = msg?.content || (imgUrl ? 'Вот, держи. Только не говори, что я не старалась 😉' : '*Не удалось сгенерировать картинку (проверь баланс).*');
         loading.textContent = txt;
         if (imgUrl) {
           const im = document.createElement('img');
@@ -750,7 +1108,34 @@
       }
     }
 
-       const CHAR_DB = {
+    let cinemaObjUrl = '';
+    function loadCinemaVideo(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (cinemaObjUrl) URL.revokeObjectURL(cinemaObjUrl);
+      cinemaObjUrl = URL.createObjectURL(file);
+      const vid = document.getElementById('cinema-player');
+      vid.src = cinemaObjUrl;
+      document.getElementById('cinema-reply').textContent = 'Видео загружено! Запускай, ставь на паузу в нужный момент и жми «👀 Кадр».';
+    }
+
+    async function watchFrameWithAgetha() {
+      const vid = document.getElementById('cinema-player');
+      if (!vid.src || vid.videoWidth === 0) return alert('Сначала выбери и запусти видеофайл!');
+      const c = document.createElement('canvas');
+      c.width = Math.min(640, vid.videoWidth);
+      c.height = Math.round(vid.videoHeight * (c.width / vid.videoWidth));
+      c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+      const frame64 = c.toDataURL('image/jpeg', 0.8);
+      const note = document.getElementById('cinema-note').value.trim();
+      document.getElementById('cinema-note').value = '';
+      const box = document.getElementById('cinema-reply');
+      box.textContent = 'Агета смотрит на экран...';
+      const q = `Мы сейчас смотрим видео вместе. Прокомментируй этот кадр в своём характере Агеты!${note ? ' Мой комментарий: ' + note : ''}`;
+      const res = await askAI(q, true, 900, frame64);
+      box.textContent = res.text;
+        }
+          const CHAR_DB = {
       'циркуль': {
         name: 'Мисс Циркуль',
         normal: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YzdlOTg0OGMzNWNlMDRjNWFjNTFmMGFhOGQwY2ZlOWY3MmI5NTc2Yy0xMDI2MTM5MC1pbWFnZXMtdGh1bWJzJm49MTM='),
@@ -760,7 +1145,7 @@
       },
       'блуми': {
         name: 'Мисс Блуми',
-        normal: atob('aHR0cHM6Ly9zdGF0aWMud2lraWEubm9jb29raWUubmV0L3psb2RlaS9pbWFnZXMvZC9kNC9CbG9vbWVsbGFfUG93ZGVyLnBuZy9yZXZpc2lvbi9sYXRlc3Q/Y2I9MjAyNDA4MDgxNzE2NTMmcGF0aC1wcmVmaXg9cnU='),
+        normal: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC84ZS8yZi8wZS84ZTJmMGU4NzI0MTZlOGI5NWQzOTljZjAzNTczZjdiOS5qcGc='),
         angry: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC84ZS8yZi8wZS84ZTJmMGU4NzI0MTZlOGI5NWQzOTljZjAzNTczZjdiOS5qcGc='),
         soft: atob('aHR0cHM6Ly9jZG4ucG9seXNwZWFrLmFpL3NwZWFrbWFzdGVyL3BvbHktc2Rpc3BhdGNoZXIvaW1hZ2VzLzNiNWRiMThlLTVmODktNDA4Yy1iZjM4LTU3N2M1ZDkxMjRjZi5XRUJQ'),
         trait: 'Холодная, расчётливая, говорит короткими резкими фразами с канцелярским ножом наготове, но ценит ум и уважение.'
@@ -781,7 +1166,7 @@
       },
       'оливер': {
         name: 'Оливер',
-        normal: atob('aHR0cHM6Ly9zdGF0aWMud2lraWEubm9jb29raWUubmV0L2Z1bmRhbWVudGFsLXBhcGVyLWVkdWNhdGlvbi9pbWFnZXMvNC80Yy8lRDAlOUUlRDAlQkIlRDAlQjglRDAlQjIlRDAlQjUlRDElODAlRDAlOTIlRDAlOUElRDAlQkIlRDAlQjAlRDElODElRDElODElRDAlQjUud2VicC9yZXZpc2lvbi9sYXRlc3Q/Y2I9MjAyNDA3MDUxMDA1MDYmcGF0aC1wcmVmaXg9cnU='),
+        normal: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9OTJiZWUzYzdhYzZkYzg2ZWEzNGM3OWRjYTY2Mjg4NGNfbC01NDQzNjU1LWltYWdlcy10aHVtYnMmbj0zMyZ3PTY4MSZoPTcyMA=='),
         angry: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9OTJiZWUzYzdhYzZkYzg2ZWEzNGM3OWRjYTY2Mjg4NGNfbC01NDQzNjU1LWltYWdlcy10aHVtYnMmbj0zMyZ3PTY4MSZoPTcyMA=='),
         soft: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9M2QyYTIzMmNkMTk0OWMzNWRkNjA0ZjdhM2U0ZTIxNWFfbC00NDk3NTY2LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA=='),
         trait: 'Наглый, язвительный задира, обожает розыгрыши и мыло, постоянно подкалывает, при симпатии становится самодовольным защитником.'
@@ -793,7 +1178,7 @@
         soft: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NDcyNDhjMDI5ZjcxNTg0NGM2OWJkZTcxNGYxNDljYzNfbC01MjM0ODA5LWltYWdlcy10aHVtYnMmbj0zMyZ3PTU3NiZoPTcyMA=='),
         trait: 'Хаотичная, гиперактивная пакостница, в сильном стрессе легко срывается в панику и безумие.'
       },
-      'эдвард': {
+            'эдвард': {
         name: 'Эдвард',
         normal: atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC9mZi9lYi85ZS9mZmViOWUzNTBlNjJmMzAzNDY0MjEzNTNmOWFhNTE4ZS5qcGc='),
         angry: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9MzliNjlmMmE1ZTJmZmMxNjRlYzVkOGYyNzFiMzcyOWJfbC05MTA2ODY0LWltYWdlcy10aHVtYnMmbj0xMw=='),
@@ -838,13 +1223,18 @@
     };
 
     const LOOT_POOL = [
-      { type: 'weapon', name: 'Обломок линейки', dmg: 18, desc: 'Тяжёлый металлический край с зазубринами и пятнами чернил. Вибрирует от злости бывшей хозяйки.' },
-      { type: 'weapon', name: 'Катушка Эдварда', dmg: 22, desc: 'Собранный на коленке шокер из кабинета физики. Бьёт синей дугой и пахнет озоном.' },
-      { type: 'weapon', name: 'Факел Зистер', dmg: 20, desc: 'Пропитанное смолой древко из чащи Опасного леса. Отпугивает теней и слепит монстров.' },
-      { type: 'weapon', name: 'Клинок-резак', dmg: 24, desc: 'Складное лезвие с треснувшей рукоятью. Пугающе острое и лёгкое.' },
-      { type: 'item', name: '🍪 Пачка Oreo', desc: 'Свежее печенье. Мгновенно успокаивает Мисс Циркуль и повышает симпатию (+35).' },
-      { type: 'item', name: '🧪 Чертежи и колба', desc: 'Редкие схемы. Очень нравятся Эдварду и Мисс Блуми (+30 к симпатии).' },
-      { type: 'item', name: '🩹 Аптечка и энергетик', desc: 'Восстанавливает +35 HP и +20 Рассудка прямо посреди вылазки.' }
+      { type: 'weapon', name: 'Обломок линейки', dmg: 18, desc: 'Тяжёлый металлический край с зазубринами и пятнами чернил.' },
+      { type: 'weapon', name: 'Катушка Эдварда', dmg: 22, desc: 'Собранный на коленке шокер из кабинета физики.' },
+      { type: 'weapon', name: 'Факел Зистер', dmg: 20, desc: 'Пропитанное смолой древко из чащи Опасного леса.' },
+      { type: 'weapon', name: 'Клинок-резак', dmg: 24, desc: 'Складное лезвие с треснувшей рукоятью.' },
+      { type: 'item', name: '🍪 Пачка Oreo', desc: 'Мгновенно успокаивает Мисс Циркуль и повышает симпатию (+45).' },
+      { type: 'item', name: '🧪 Чертежи и колба', desc: 'Очень нравятся Эдварду и Мисс Блуми (+40 к симпатии).' },
+      { type: 'item', name: '🩹 Аптечка и энергетик', desc: 'Восстанавливает +35 HP и +20 Рассудка.' },
+      { type: 'item', name: '🎧 Наушники Агеты', desc: 'Кибер-наушники; нравятся Зип, Оливеру и Эдварду (+30 симпатии).' },
+      { type: 'item', name: '🥀 Букет тёмных цветов', desc: 'Редкие лесные цветы; смягчают Алису и Анову (+35 симпатии).' },
+      { type: 'item', name: '⚡ Энергетик «Глитч»', desc: 'Восстанавливает +2 заряда взлома Агеты в вылазке.' },
+      { type: 'item', name: '🥩 Кусок свежего мяса', desc: 'Успокаивает Безымянного оборотня и Фен (+40 симпатии).' },
+      { type: 'item', name: '🧼 Кусок душистого мыла', desc: 'Любимая вещь Оливера — поднимает с ним симпатию (+45).' }
     ];
 
     function findCharData(speakerName) {
@@ -854,7 +1244,7 @@
         if (low.includes(k)) return { isAgetha: false, key: k, ...CHAR_DB[k] };
       }
       return { isAgetha: true, name: speakerName || 'Агета' };
-                    }
+    }
           const FANDOM_CHARS = [
       { name: 'Син (Дроны-убийцы)', pic: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NDYyNzNkMTllMDBhNTYyZjMzM2I2ZmUxZDQ5YmU5NGRfbC05MjY2Nzk1LWltYWdlcy10aHVtYnMmbj0zMyZ3PTg2MCZoPTcyMA=='), desc: 'Дрон-марионетка, скрывающая Абсолютного Решателя. Управляет машинами, искажает материю и ломает реальность.' },
       { name: 'Наначи (Созданный в Бездне)', pic: atob('aHR0cHM6Ly9pLnl0aW1nLmNvbS92aS80ajdKWlQxVWhmTS9vYXJkZWZhdWx0LmpwZw=='), desc: 'Милая пустая, целительница. Сильна духом, знает травы, лечение и выживание.' },
@@ -865,7 +1255,7 @@
       { name: 'Алиса (Бумажная школа)', pic: CHAR_DB['алис'].normal, desc: 'Зловещая и непредсказуемая. Улыбается, любит хаос и проверки на прочность.' },
       { name: 'Оливер (Бумажная школа)', pic: CHAR_DB['оливер'].normal, desc: 'Спокойный, вежливый, но холодный и жуткий. Скрытая угроза и манипуляции.' },
       { name: 'Мисс Керкл (Бумажная школа)', pic: CHAR_DB['циркуль'].normal, desc: 'Учитель/директор с гигантским циркулем. Быстра, сильна, наказывает без пощады.' },
-      { name: 'Лана (Бумажная школа)', pic: '', desc: 'Ловкая и сообразительная, сохраняет голову в хаосе и помогает выжить.' },
+      { name: 'Лана (Бумажная школа)', pic: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9ZDlhZTdmNzA1Nzk2OGFmODBhNzc1NDJmYzZjYzU1MmRfbC01MTYxMDYxLWltYWdlcy10aHVtYnMmbj0zMyZ3PTQ4MCZoPTcyMA=='), desc: 'Весёлая ученица с носками-куклами на руках; ловкая и сообразительная, сохраняет голову в хаосе и помогает Эбби.' },
       { name: 'Эбби (Бумажная школа)', pic: atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NWE2Mjc1MjdkNWJlOWZkZTMwZWJmODI2YzA5MzZkZmVfbC01MzM5Mzg4LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA=='), desc: 'Живой, подвижный, непредсказуемый, находчивый в опасности.' },
       { name: 'Танджиро Камадо', pic: '', desc: 'Светлый, упорный, защищает Нэдзуко. Дыхание воды/солнца, чует демонов по запаху.' },
       { name: 'Агентха (Бумажная школа)', pic: AVATARS.spark, desc: 'Загадочная сущность/создатель. Залезает в телефоны и цифровое пространство, ломает систему изнутри.' },
@@ -900,818 +1290,4 @@
       '19. Кабанери железной крепости — Стимпанк-апокалипсис с зомби-кабане и бронированными поездами.',
       '💕 Романтика: Хоримия (Horimiya) — Тёплая, реалистичная и уютная школьная романтика без лишних треугольников.'
     ];
-        const FANDOM_ANIM = [
-      '• Дроны-убийцы (Murder Drones) — мрачная фантастика/хоррор-комедия про роботов. За милым дизайном скрываются философия ИИ и тайны корпораций.',
-      '• Удивительный цифровой цирк — психоделический сериал про застрявшую в виртуальном цирке девушку. Яркие цвета и экзистенциальный ужас.',
-      '• Отель Хазбин (Hazbin Hotel) — мрачный музыкальный сериал про дочь Люцифера, открывшую отель для исправления грешников.',
-      '• Адский босс (Helluva Boss) — спин-офф про бесов, открывших контору заказных убийств. Безумный юмор и личные драмы.',
-      '• FPE / Бумажная школа — жуткая атмосферная анимация в стиле бумажных рисунков. Милые ученики и жестокие правила Мисс Керкл.',
-      '• Крестоносцы (Minecraft) — анимационный сериал по Майнкрафту: динамичные бои, приключения и юмор.'
-    ];
-
-    const SPECIAL_WORLDS = [
-      {
-        title: '🕳 Особое 1: Созданный в Бездне (Made in Abyss)',
-        track: 'abyss.mp3',
-        trackLabel: '▶ Саундтрек Бездны (abyss.mp3)',
-        pics: [
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YTUyNDlkMmNmZmU2ZDVjN2IxZWQxNzJjN2Y5MmMyNmRfbC01MjQ0NDg3LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA=='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NmQ5ZDkzYmM4NTRjYmQ0NDU3MjU5Y2NhMjIzZDVhM2EyYjU5Y2QzZS0xMDI1NjY2NC1pbWFnZXMtdGh1bWJzJm49MTM='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YzU4NWY0MDU5MzQ0Y2U2N2NjMDNiZjY4MGU0OWIxMl9sLTMwNTQ3NDMtaW1hZ2VzLXRodW1icyZuPTMzJnc9NzE4Jmg9NzIw'),
-          atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC8zMy82MC82Ny8zMzYwNjcxYjgzMTI5Yjg4MmNhOTUxOWIxNGM2YmNmNS5qcGc='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9MzEwMjc1MWEzNDNlOGFkMzgzM2E2NjY3YzMzYzQ3ZjNfbC01MzY0MjExLWltYWdlcy10aHVtYnMmbj0zMyZ3PTEyODAmaD03MjA='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9YTM5Yzg4MWE3MjkyYWEwYzI4NTEwMWQxMmRlYTRhNzdfbC0xMDU3Njg4Mi1pbWFnZXMtdGh1bWJzJm49MzMmdz0xMjgwJmg9NzIw'),
-          atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC8wNC8zNy80MC8wNDM3NDBlYTU4YTc3YzU2MzY3NTcwZDQ3NGVjY2Q5NC5qcGc='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9MDhhMzJmMjBkMzgyZDg3NGE5MjViNzk0ZGY1N2NkYzJfbC00NTc2Mzk5LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA=='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9OWJmNDBjZTQ2ZTM4NDk2ODg2ZWEzMGZiZmYwMGQzNTlfbC0zNjc0NTgzLWltYWdlcy10aHVtYnMmbj0zMyZ3PTEyODAmaD03MjA='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NDM2OWUzYWYxNDdmYjRkMTc0MGY5OWI5MmU1YTU2ODlfbC0xNjUxMjMwMS1pbWFnZXMtdGh1bWJzJm49MzMmdz04ODcmaD03MjA='),
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9ZDViYWNkZjVmMjIyNjRhZGQxMjk0OTUyZmYzYzllMDRfbC01MjM5OTA1LWltYWdlcy10aHVtYnMmbj0zMyZ3PTEyODAmaD03MjA=')
-        ],
-        text: 'Гигантская бездонная пропасть в центре города Оус (7 слоёв). Главная героиня Рико (дочь Белого свистка Лайзы) и мальчик-робот Рег спускаются на дно вместе с Наначи и Фапутой. Проклятие Бездны делает подъём смертельным. Главная мысль: несмотря на равнодушную жестокость Бездны и эксперименты Бондрюда, в темноте остаются дружба, тепло и преданность.'
-      },
-      {
-        title: '📄 Особое 2: Бумажная школа (Fundamental Paper Education / FPE)',
-        track: 'fpe_1.mp3',
-        trackLabel: '▶ Тема Бумажной школы (fpe_1.mp3)',
-        pics: [
-          CHAR_DB['циркуль'].normal,
-          CHAR_DB['блуми'].normal,
-          CHAR_DB['тавель'].normal,
-          CHAR_DB['алис'].normal,
-          CHAR_DB['оливер'].normal,
-          CHAR_DB['зип'].normal,
-          CHAR_DB['эдвард'].normal,
-          atob('aHR0cHM6Ly9hdmF0YXJzLm1kcy55YW5kZXgubmV0L2k/aWQ9NWE2Mjc1MjdkNWJlOWZkZTMwZWJmODI2YzA5MzZkZmVfbC01MzM5Mzg4LWltYWdlcy10aHVtYnMmbj0zMyZ3PTcyMCZoPTcyMA==')
-        ],
-        text: 'Уникальный мир в эстетике чёрно-белых бумажных рисунков и аппликаций (Katieverse). За школьной повседневностью скрывается смертельный закон: провалил экзамен — попадаешь под гигантский циркуль Мисс Циркуль, нож Блуми или когти Тавель. В запретной комнате с треугольником таится демоническая Алиса, а ученики (Эбби, Лана, Клэр) выживают среди травли Оливера, Зип и Эдварда.'
-      },
-      {
-        title: '🌲 Особое 3: Опасный лес (Dangerous Forest / Katieverse)',
-        track: 'agetha_full.mp3',
-        trackLabel: '▶ Тема Агеты / Леса (agetha_full.mp3)',
-        pics: [
-          CHAR_DB['фен'].normal,
-          CHAR_DB['зистер'].normal,
-          CHAR_DB['миллер'].normal,
-          CHAR_DB['оборот'].normal,
-          CHAR_DB['анов'].normal,
-          AVATARS.spark
-        ],
-        text: 'Мрачная глухая чаща из вселенной Кэти, где нет школьных звонков, а действует только закон хищника. Здесь обитают безмолвная охотница Фен с гигантскими когтями, циничная Зистер, вспыльчивый Миллер, Безымянный оборотень и ранимая Анова. Контраст хрупкой человечности и первобытной угрозы — главная черта этого мира.'
-      }
-    ];
-
-    function discussWithAgetha(topicText) {
-      openWin('win-chat');
-      const inp = document.getElementById('chat-input');
-      inp.value = `Давай обсудим: ${topicText}`;
-      sendChat();
-    }
-
-    function showFandomTab(tab) {
-      ['chars', 'anime', 'anim', 'spec'].forEach(t => {
-        document.getElementById('ftab-' + t).classList.toggle('btn-cyan', t === tab);
-      });
-      const box = document.getElementById('fandom-content');
-      box.innerHTML = '';
-
-      if (tab === 'chars') {
-        FANDOM_CHARS.forEach((c, idx) => {
-          const card = document.createElement('div');
-          card.className = 'fan-card';
-          const imgHtml = c.pic ? `<img class="fan-thumb" src="${c.pic}" />` : `<div class="fan-thumb" style="display:flex;align-items:center;justify-content:center;font-size:20px;">🧙</div>`;
-          card.innerHTML = `${imgHtml}<div style="flex:1;font-size:11px;"><b>${idx + 1}. ${c.name}</b><div style="color:var(--muted);font-size:10px;margin:3px 0;">${c.desc}</div><button class="btn" style="padding:3px 7px;font-size:9px;" onclick="discussWithAgetha('${c.name.replace(/'/g, '')}')">💬 Обсудить с Агетой</button></div>`;
-          box.appendChild(card);
-        });
-      } else if (tab === 'anime') {
-        FANDOM_ANIME.forEach(line => {
-          const card = document.createElement('div');
-          card.className = 'fan-card';
-          card.innerHTML = `<div style="flex:1;font-size:11px;"><div>${line}</div><button class="btn" style="padding:3px 7px;font-size:9px;margin-top:4px;" onclick="discussWithAgetha('${line.split('—')[0].replace(/'/g, '').trim()}')">💬 Обсудить с Агетой</button></div>`;
-          box.appendChild(card);
-        });
-      } else if (tab === 'anim') {
-        FANDOM_ANIM.forEach(line => {
-          const card = document.createElement('div');
-          card.className = 'fan-card';
-          card.innerHTML = `<div style="flex:1;font-size:11px;"><div>${line}</div><button class="btn" style="padding:3px 7px;font-size:9px;margin-top:4px;" onclick="discussWithAgetha('${line.split('—')[0].replace(/'/g, '').trim()}')">💬 Обсудить с Агетой</button></div>`;
-          box.appendChild(card);
-        });
-      } else {
-        SPECIAL_WORLDS.forEach(w => {
-          const card = document.createElement('div');
-          card.style.cssText = 'background:#0d1018; border:1px solid var(--accent); border-radius:9px; padding:9px; font-size:11px;';
-          const picsHtml = w.pics.map(u => `<img src="${u}" />`).join('');
-          card.innerHTML = `<b style="color:var(--cyan);font-size:12px;">${w.title}</b><div class="fan-gallery">${picsHtml}</div><div style="line-height:1.4;margin:5px 0;">${w.text}</div><div style="display:flex;gap:5px;margin-top:6px;"><button class="btn btn-yellow" style="flex:1;font-size:9px;" onclick="playRepoTrack('${w.track}', '${w.title}')">${w.trackLabel}</button><button class="btn btn-cyan" style="flex:1;font-size:9px;" onclick="discussWithAgetha('${w.title}')">💬 Обсудить</button></div>`;
-          box.appendChild(card);
-        });
-      }
-    }
-
-          let rpgState = {
-      active: false, arc: 'school', hp: 100, san: 100, hack: 3,
-      weapon: { name: 'Кулаки', dmg: 8, desc: 'Обычные удары.' },
-      bag: ['🍪 Пачка Oreo', '🩹 Аптечка и энергетик'],
-      affinity: {}, partner: '', currentSpeaker: 'Агета', currentMood: 'normal',
-      pendingLoot: null, enemy: null, story: '', choices: [], log: []
-    };
-
-    try {
-      const savedRpg = JSON.parse(localStorage.getItem('agetha_rpg_save') || 'null');
-      if (savedRpg && typeof savedRpg === 'object') rpgState = { ...rpgState, ...savedRpg };
-    } catch (e) {}
-
-    function saveRpgState() {
-      if (rpgState.log.length > 15) rpgState.log = rpgState.log.slice(-15);
-      localStorage.setItem('agetha_rpg_save', JSON.stringify(rpgState));
-    }
-
-    function updateRpgHud() {
-      document.getElementById('rpg-hp').textContent = rpgState.hp;
-      document.getElementById('rpg-san').textContent = rpgState.san;
-      document.getElementById('rpg-hack').textContent = rpgState.hack;
-      document.getElementById('rpg-weapon').textContent = rpgState.weapon?.name || 'Кулаки';
-      document.getElementById('rpg-partner').textContent = rpgState.partner || 'Одиночка';
-
-      const eBox = document.getElementById('enemy-box');
-      if (rpgState.enemy && rpgState.enemy.hp > 0) {
-        eBox.classList.add('active');
-        document.getElementById('enemy-name').textContent = rpgState.enemy.name;
-        document.getElementById('enemy-hp').textContent = rpgState.enemy.hp;
-        document.getElementById('enemy-desc').textContent = rpgState.enemy.desc;
-      } else {
-        eBox.classList.remove('active');
-      }
-
-      const bagEl = document.getElementById('rpg-bag');
-      bagEl.innerHTML = '';
-      (rpgState.bag || []).forEach((item, idx) => {
-        const chip = document.createElement('button');
-        chip.className = 'bag-chip';
-        chip.textContent = item;
-        chip.onclick = () => useBagItem(idx);
-        bagEl.appendChild(chip);
-      });
-    }
-
-    function showRpgCharacter(speakerName, mood = 'normal', isEnemy = false) {
-      const frame = document.getElementById('rpg-portrait-frame');
-      const img = document.getElementById('rpg-portrait-img');
-      const tag = document.getElementById('rpg-speaker-name');
-      const affTag = document.getElementById('rpg-aff-tag');
-      const romBtn = document.getElementById('btn-romance');
-
-      const info = findCharData(speakerName);
-      rpgState.currentSpeaker = info.name;
-      rpgState.currentMood = mood;
-
-      if (info.isAgetha) {
-        let src = AVATARS.spark;
-        if (mood === 'angry' || isEnemy) src = AVATARS.angry;
-        else if (mood === 'locker') src = AVATARS.locker;
-        else if (currentMood === 'flirt') src = AVATARS.flirt;
-        img.src = src;
-        tag.textContent = 'Агета';
-        affTag.textContent = `Доверие: ${petTrust}%`;
-        frame.style.borderColor = 'var(--accent)';
-        tag.style.borderColor = 'var(--accent)';
-        romBtn.style.display = 'none';
-      } else {
-        const aff = rpgState.affinity[info.key] || 0;
-        const isPartner = rpgState.partner === info.name;
-        const finalMood = isPartner ? 'soft' : (isEnemy ? 'angry' : (mood || 'normal'));
-        img.src = info[finalMood] || info.normal;
-        tag.textContent = info.name + (isPartner ? ' 💞' : '');
-        affTag.textContent = `Симпатия: ${aff > 0 ? '+' + aff : aff}`;
-
-        const col = isPartner || finalMood === 'soft' ? 'var(--pink)' : (finalMood === 'angry' ? 'var(--red)' : 'var(--yellow)');
-        frame.style.borderColor = col;
-        tag.style.borderColor = col;
-
-        if (aff >= 75 && (!rpgState.partner || isPartner)) {
-          romBtn.style.display = 'inline-block';
-          romBtn.textContent = isPartner ? '💔 Расстаться' : (info.key === 'оборот' ? '🐺 Союз' : '❤️ Отношения');
-        } else {
-          romBtn.style.display = 'none';
-        }
-      }
-      frame.classList.add('active');
-    }
-
-    function toggleRomance() {
-      const info = findCharData(rpgState.currentSpeaker);
-      if (info.isAgetha) return;
-      if (rpgState.partner === info.name) {
-        rpgState.partner = '';
-        triggerGlitch(true);
-        document.getElementById('dice-log').textContent = `💔 Ты разорвал(а) связь с ${info.name}. Агета ехидно усмехается.`;
-      } else {
-        if (rpgState.partner) {
-          alert(`У тебя уже есть пара (${rpgState.partner})! Сначала разорви текущие отношения.`);
-          return;
-        }
-        rpgState.partner = info.name;
-        triggerGlitch(true);
-        document.getElementById('dice-log').textContent = info.key === 'оборот'
-          ? `🐺 Безымянный оборотень теперь твой верный защитник! Агета: «Ну хоть не кусается... вроде».`
-          : `💞 Вы теперь пара с ${info.name}! Агета за кадром закатила глаза: «Ну-ну, голубки...»`;
-      }
-      updateRpgHud();
-      showRpgCharacter(info.name, 'soft', false);
-      saveRpgState();
-    }
-
-    function useBagItem(idx) {
-      const item = rpgState.bag[idx];
-      if (!item || !rpgState.active) return;
-      rpgState.bag.splice(idx, 1);
-
-      if (item.includes('Аптечка')) {
-        rpgState.hp = Math.min(100, rpgState.hp + 35);
-        rpgState.san = Math.min(100, rpgState.san + 20);
-        updateRpgHud();
-        saveRpgState();
-        document.getElementById('dice-log').textContent = '🩹 Использована аптечка: +35 HP и +20 Рассудка!';
-        return;
-      }
-
-      const info = findCharData(rpgState.currentSpeaker);
-      if (!info.isAgetha) {
-        let bonus = 20;
-        if (item.includes('Oreo') && info.key === 'циркуль') bonus = 45;
-        if (item.includes('Чертежи') && (info.key === 'эдвард' || info.key === 'блуми')) bonus = 40;
-        rpgState.affinity[info.key] = Math.min(100, (rpgState.affinity[info.key] || 0) + bonus);
-      }
-      updateRpgHud();
-      processRpgStep(`Игрок дарит персонажу предмет из рюкзака: ${item}`, 18);
-    }
-
-    function claimLoot() {
-      const loot = rpgState.pendingLoot;
-      if (!loot) return;
-      if (loot.type === 'weapon') {
-        rpgState.weapon = { name: loot.name, dmg: loot.dmg, desc: loot.desc };
-      } else {
-        rpgState.bag.push(loot.name);
-      }
-      rpgState.pendingLoot = null;
-      document.getElementById('loot-card').classList.remove('active');
-      triggerGlitch(true);
-      updateRpgHud();
-      saveRpgState();
-    }
-
-    function restoreSavedRpg() {
-      if (!rpgState.active || !rpgState.story) return;
-      updateRpgHud();
-      showRpgCharacter(rpgState.currentSpeaker, rpgState.currentMood, Boolean(rpgState.enemy));
-      document.getElementById('rpg-story').textContent = rpgState.story;
-      const choicesEl = document.getElementById('rpg-choices');
-      choicesEl.innerHTML = '';
-      (rpgState.choices || []).forEach(c => {
-        const btn = document.createElement('button');
-        btn.className = 'btn';
-        btn.textContent = c;
-        btn.onclick = () => makeRpgChoice(c);
-        choicesEl.appendChild(btn);
-      });
-    }
-    restoreSavedRpg();
-
-    async function startRpgArc(arc) {
-      triggerGlitch(true);
-      const keepPartner = rpgState.partner;
-      const keepAff = rpgState.affinity || {};
-      rpgState = {
-        active: true, arc, hp: 100, san: 100, hack: 3,
-        weapon: rpgState.weapon || { name: 'Кулаки', dmg: 8, desc: 'Обычные удары.' },
-        bag: ['🍪 Пачка Oreo', '🩹 Аптечка и энергетик'],
-        affinity: keepAff, partner: keepPartner, currentSpeaker: 'Агета',
-        currentMood: 'normal', pendingLoot: null, enemy: null, story: '', choices: [], log: []
-      };
-      document.getElementById('loot-card').classList.remove('active');
-      updateRpgHud();
-      showRpgCharacter('Агета', 'normal', false);
-
-      const introPrompt = arc === 'school'
-        ? `Начни социальную RPG-новеллу в Бумажной школе (Fundamental Paper Education). Персонажи: Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Зип, Эдвард. Ты (Агета) сидишь в телефоне игрока. Выдай ответ СТРОГО JSON: {"speaker":"Агета","mood":"normal","affDelta":0,"story":"описание начала (3-4 предложения)","enemy":null,"choices":["💬 Осмотреться и заговорить","🎁 Поискать припасы в шкафчиках","⚡ Взлом Агеты"]}`
-        : `Начни социальную RPG-новеллу в Опасном лесу (Dangerous Forest из Katieverse). Персонажи: Фен, Зистер, Миллер, Безымянный оборотень, Анова. Ты (Агета) сидишь в телефоне игрока. Выдай ответ СТРОГО JSON: {"speaker":"Агета","mood":"normal","affDelta":0,"story":"описание начала в ночном лесу (3-4 предложения)","enemy":null,"choices":["💬 Пойти на свет костра","🎁 Обыскать старый рюкзак у тропы","⚡ Взлом Агеты"]}`;
-
-      await processRpgStep(introPrompt, null);
-            }
-             async function processRpgStep(actionText, diceRoll = null) {
-      const storyEl = document.getElementById('rpg-story');
-      const choicesEl = document.getElementById('rpg-choices');
-      storyEl.textContent = 'Агета просчитывает ветку сюжета...';
-      choicesEl.innerHTML = '';
-
-      const info = findCharData(rpgState.currentSpeaker);
-      const curAff = info.isAgetha ? 0 : (rpgState.affinity[info.key] || 0);
-      const charGuide = info.isAgetha ? '' : `Характер ${info.name}: ${info.trait} Текущая симпатия к игроку: ${curAff} из 100.`;
-      const partnerNote = rpgState.partner ? `У игрока уже есть пара/союзник: ${rpgState.partner} (если игрок флиртует с другим — Агета ревнует и подкалывает!).` : '';
-      const rollInfo = diceRoll !== null ? `Кубик d20: ${diceRoll}/20.` : '';
-      const enemyInfo = rpgState.enemy ? `Враг в бою: ${rpgState.enemy.name} (HP: ${rpgState.enemy.hp}). Оружие игрока: ${rpgState.weapon.name} (урон ${rpgState.weapon.dmg}).` : '';
-
-      const prompt = `Продолжи социальную RPG по Katieverse (${rpgState.arc === 'school' ? 'Бумажная школа' : 'Опасный лес'}).
-HP=${rpgState.hp}, Рассудок=${rpgState.san}, Заряды взлома=${rpgState.hack}. ${partnerNote}
-${charGuide} ${enemyInfo}
-Действие игрока: "${actionText}". ${rollInfo}
-История: ${rpgState.log.slice(-3).join(' | ')}
-
-ОТВЕТ СТРОГО JSON без markdown:
-{
-  "speaker": "Имя персонажа в кадре (Агета, Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Зип, Эдвард, Фен, Зистер, Миллер, Безымянный оборотень, Анова)",
-  "mood": "normal или angry или soft (или locker если Агета в раздевалке)",
-  "affDelta": 0,
-  "hpDelta": 0,
-  "sanDelta": 0,
-  "enemy": null,
-  "choices": ["💬 Реплика/подкат", "🎁 Действие/хитрость", "⚔️ Атака (${rpgState.weapon.name}) / Побег"]
-}`;
-
-      try {
-        const resObj = await askAI(prompt, false, 1500);
-        const match = resObj.text.match(/\{[\s\S]*\}/);
-        const data = JSON.parse(match ? match[0] : resObj.text);
-
-        rpgState.hp = Math.max(0, Math.min(100, rpgState.hp + (Number(data.hpDelta) || 0)));
-        rpgState.san = Math.max(0, Math.min(100, rpgState.san + (Number(data.sanDelta) || 0)));
-        rpgState.enemy = data.enemy || null;
-        rpgState.story = data.story;
-        rpgState.log.push(data.story);
-
-        const nextInfo = findCharData(data.speaker || rpgState.currentSpeaker);
-        if (!nextInfo.isAgetha && data.affDelta) {
-          const cur = rpgState.affinity[nextInfo.key] || 0;
-          rpgState.affinity[nextInfo.key] = Math.max(-100, Math.min(100, cur + Number(data.affDelta)));
-        }
-
-        if (!rpgState.enemy && Math.random() < 0.32 && !rpgState.pendingLoot) {
-          const item = LOOT_POOL[Math.floor(Math.random() * LOOT_POOL.length)];
-          rpgState.pendingLoot = item;
-          document.getElementById('loot-title').textContent = item.type === 'weapon' ? `⚔️ Найдено оружие: ${item.name} (+${item.dmg} урона)` : `🎁 Найден предмет: ${item.name}`;
-          document.getElementById('loot-desc').textContent = item.desc;
-          document.getElementById('loot-take-btn').textContent = item.type === 'weapon' ? 'Экипировать оружие' : 'Положить в рюкзак';
-          document.getElementById('loot-card').classList.add('active');
-        }
-
-        const hasEnemy = Boolean(rpgState.enemy && rpgState.enemy.hp > 0);
-        const speaker = hasEnemy ? rpgState.enemy.name : (data.speaker || 'Агета');
-        showRpgCharacter(speaker, data.mood || 'normal', hasEnemy);
-
-        if ((Number(data.hpDelta) || 0) < 0) triggerGlitch(true);
-        updateRpgHud();
-
-        if (rpgState.hp <= 0 || rpgState.san <= 0) {
-          storyEl.innerHTML = `<b style="color:var(--red)">💀 КОНЕЦ ВЫЛАЗКИ:</b> ${data.story}\n\n<i>Агета вздыхает: «Ну я же предупреждала... Жми на локацию сверху, начнём заново (симпатии сохранились)».</i>`;
-          rpgState.active = false;
-          saveRpgState();
-          return;
-        }
-
-        storyEl.textContent = data.story;
-        rpgState.choices = data.choices || ['💬 Поговорить', '🎁 Осмотреться'];
-        saveRpgState();
-        addBytes(3);
-
-        rpgState.choices.forEach(choiceText => {
-          const btn = document.createElement('button');
-          btn.className = 'btn';
-          btn.textContent = choiceText;
-          btn.onclick = () => makeRpgChoice(choiceText);
-          choicesEl.appendChild(btn);
-        });
-      } catch (e) {
-        storyEl.textContent = '*Помехи в симуляции...* Попробуй нажать ещё раз или впиши своё действие ниже.';
-      }
-    }
-
-    function makeRpgChoice(choiceText) {
-      if (choiceText.includes('Взлом Агеты')) {
-        if (rpgState.hack <= 0) {
-          document.getElementById('dice-log').textContent = '⚠️ У Агеты кончились заряды взлома на эту вылазку!';
-          return;
-        }
-        rpgState.hack--;
-        updateRpgHud();
-        triggerGlitch(true);
-        document.getElementById('dice-log').textContent = '⚡️ Агета взломала систему за тебя (Авто-успех 20/20)!';
-        processRpgStep(choiceText, 20);
-        return;
-      }
-
-      const roll = Math.floor(Math.random() * 20) + 1;
-      document.getElementById('dice-log').textContent = `🎲 Кубик d20: выпало ${roll} (${roll >= 15 ? 'Удача!' : roll <= 5 ? 'Провал!' : 'Норма'})`;
-      processRpgStep(choiceText, roll);
-    }
-
-    function rpgCustomTurn() {
-      const inp = document.getElementById('rpg-custom');
-      const txt = inp.value.trim();
-      if (!txt || !rpgState.active) return;
-      inp.value = '';
-      makeRpgChoice(txt);
-    }
-
-    async function sendChat() {
-      const inp = document.getElementById('chat-input');
-      const text = inp.value.trim();
-      const photo = attachedPhotoBase64;
-      if (!text && !photo) return;
-      inp.value = '';
-      clearAttachedPhoto();
-
-      appendChatMsg('user', text || '📷 [Фотография]', photo);
-      const loading = appendChatMsg('agetha', '...');
-
-      try {
-        const res = await askAI(text, true, 1200, photo);
-        loading.textContent = res.text;
-        if (res.pic) {
-          const im = document.createElement('img');
-          im.className = 'chat-pic';
-          im.src = res.pic;
-          loading.appendChild(im);
-        }
-        addBytes(1);
-      } catch (e) {
-        loading.textContent = '*Сбой связи...*';
-      }
-    }
-
-    function showStudyTab(id) {
-      document.querySelectorAll('.study-sec').forEach(s => s.style.display = 'none');
-      document.getElementById(id).style.display = 'flex';
-    }
-
-    async function runHack(mode) {
-      const input = document.getElementById('hack-input').value.trim();
-      if (!input) return;
-      const box = document.getElementById('hack-result');
-      box.textContent = 'Взламываю задачу...';
-      const tasks = {
-        explain: `Объясни этот материал или код простыми словами в своём стиле Агеты:\n\n${input}`,
-        bug: `Найди баги в этом коде, покажи исправленный код и коротко объясни ошибку:\n\n${input}`,
-        solve: `Реши эту задачу по шагам, понятно и без лишней воды:\n\n${input}`
-      };
-      try {
-        const res = await askAI(tasks[mode], false, 2000);
-        box.textContent = res.text;
-        addBytes(5);
-      } catch (e) {
-        box.textContent = '*Сбой при анализе...*';
-      }
-    }
-
-    let lastGeneratedCode = '';
-    async function runCodeGen() {
-      const spec = document.getElementById('codegen-input').value.trim();
-      if (!spec) return;
-      const box = document.getElementById('codegen-result');
-      const copyBtn = document.getElementById('copy-gen-btn');
-      box.textContent = 'Пишу код по твоему ТЗ... Подожди.';
-      copyBtn.style.display = 'none';
-      try {
-        const res = await askAI(`Напиши полный, чистый и рабочий код по следующему техническому заданию. Без лишней воды, сразу готовое решение:\n\n${spec}`, false, 4000);
-        lastGeneratedCode = res.text;
-        box.textContent = res.text;
-        copyBtn.style.display = 'block';
-        addBytes(5);
-      } catch (e) {
-        box.textContent = '*Сбой генерации кода...*';
-      }
-    }
-
-    function copyGenCode() {
-      if (!lastGeneratedCode) return;
-      navigator.clipboard.writeText(lastGeneratedCode);
-      alert('Готовый код скопирован в буфер обмена!');
-      }
-           async function generateFlashcards() {
-      const topic = document.getElementById('cards-topic').value.trim();
-      if (!topic) return;
-      const container = document.getElementById('cards-container');
-      container.innerHTML = '<div style="font-size:11px;">Генерирую шпаргалки...</div>';
-
-      const prompt = `Создай 5 коротких карточек-шпаргалок по теме "${topic}". Выдай СТРОГО JSON массив без лишнего текста: [{"q":"вопрос","a":"короткий ответ"}]`;
-      try {
-        const res = await askAI(prompt, false, 1500);
-        const match = res.text.match(/\[[\s\S]*\]/);
-        const cards = JSON.parse(match ? match[0] : res.text);
-        container.innerHTML = '';
-        addBytes(5);
-        cards.forEach((c, idx) => {
-          const el = document.createElement('div');
-          el.style.cssText = 'background:#090b10; border:1px solid var(--cyan); border-radius:8px; padding:10px; font-size:12px; cursor:pointer;';
-          let flipped = false;
-          el.innerHTML = `<div style="font-size:9px; color:var(--cyan);">КАРТОЧКА #${idx + 1} (нажми)</div><div>${c.q}</div>`;
-          el.onclick = () => {
-            flipped = !flipped;
-            el.style.borderColor = flipped ? 'var(--yellow)' : 'var(--cyan)';
-            el.innerHTML = `<div style="font-size:9px; color:${flipped ? 'var(--yellow)' : 'var(--cyan)'};">${flipped ? 'ОТВЕТ:' : 'ВОПРОС:'}</div><div>${flipped ? c.a : c.q}</div>`;
-          };
-          container.appendChild(el);
-        });
-      } catch (e) {
-        container.innerHTML = '<div style="font-size:11px; color:var(--red);">Не удалось собрать карточки, уточни тему.</div>';
-      }
-    }
-
-    let focusSeconds = 25 * 60;
-    let focusInterval = null;
-    let isFocusing = false;
-
-    function renderTimer() {
-      const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
-      const s = String(focusSeconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
-    }
-    function setFocusTime(mins) { if (!isFocusing) { focusSeconds = mins * 60; renderTimer(); } }
-
-    function toggleFocusTimer() {
-      const btn = document.getElementById('focus-start-btn');
-      const status = document.getElementById('focus-status');
-      const disp = document.getElementById('timer-display');
-
-      if (isFocusing) {
-        clearInterval(focusInterval);
-        isFocusing = false;
-        btn.textContent = '▶ Продолжить';
-        status.textContent = 'Пауза. Не затягивай.';
-        return;
-      }
-
-      isFocusing = true;
-      btn.textContent = '⏸ Пауза';
-      disp.style.color = 'var(--cyan)';
-      status.textContent = '👁 Я смотрю за тобой. Не смей сворачивать экран.';
-
-      focusInterval = setInterval(() => {
-        focusSeconds--;
-        renderTimer();
-        if (focusSeconds <= 0) {
-          clearInterval(focusInterval);
-          isFocusing = false;
-          btn.textContent = '▶ Старт слежки';
-          triggerGlitch(true);
-          addBytes(15);
-          status.textContent = 'Время вышло. Начислила +15 Байт, можешь отдохнуть 😉';
-        }
-      }, 1000);
-    }
-
-    function resetFocusTimer() {
-      clearInterval(focusInterval);
-      isFocusing = false;
-      focusSeconds = 25 * 60;
-      renderTimer();
-      document.getElementById('focus-start-btn').textContent = '▶ Старт слежки';
-      document.getElementById('timer-display').style.color = 'var(--cyan)';
-      document.getElementById('focus-status').textContent = 'Если свернёшь приложение — я сразу замечу 👀 (+15 Байт за сессию)';
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && isFocusing) {
-        triggerGlitch(true);
-        document.getElementById('timer-display').style.color = 'var(--red)';
-        document.getElementById('focus-status').innerHTML = '<b style="color:var(--red)">⚠️ ПОПАЛСЯ!</b> Я же видела, что ты ушёл с экрана. Вернись к делу 🔪';
-      }
-    });
-
-    function setTodSpicy(val) {
-      spicyMode = val;
-      document.getElementById('mode-reg-btn').style.borderColor = !val ? 'var(--cyan)' : 'var(--border)';
-      document.getElementById('mode-sp-btn').style.borderColor = val ? 'var(--red)' : 'var(--border)';
-      document.getElementById('tod-card').textContent = val
-        ? '⚠️ Сюда лучше не лезть. Сам напросился — жми «Правда» или «Действие».'
-        : 'Обычный режим. Выбирай, трусишка.';
-    }
-
-    async function playTod(type) {
-      const card = document.getElementById('tod-card');
-      card.textContent = 'Агета придумывает...';
-      const q = spicyMode
-        ? `Игра «Правда или действие», острый режим «сюда лучше не лезть» (смелый флирт и личные секреты). Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай один провокационный вопрос или смелое задание.`
-        : `Игра «Правда или действие», обычный режим. Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай каверзный вопрос или нестандартное задание.`;
-      try {
-        const res = await askAI(q, true, 600);
-        card.textContent = res.text;
-      } catch (e) {
-        card.textContent = '*Ошибка генерации...*';
-      }
-    }
-
-    function showGameTab(id) {
-      document.getElementById('g-sec-guitar').style.display = id === 'g-sec-guitar' ? 'flex' : 'none';
-      document.getElementById('g-sec-circus').style.display = id === 'g-sec-circus' ? 'flex' : 'none';
-      document.getElementById('gtab-guitar').classList.toggle('btn-cyan', id === 'g-sec-guitar');
-      document.getElementById('gtab-circus').classList.toggle('btn-cyan', id === 'g-sec-circus');
-    }
-
-    let repoAudio = null;
-    function playRepoTrack(fileName, title) {
-      const st = document.getElementById('track-status');
-      if (repoAudio) {
-        repoAudio.pause();
-        repoAudio = null;
-      }
-      repoAudio = new Audio(fileName);
-      if (st) st.textContent = `⏳ Загрузка: ${title}...`;
-      repoAudio.play()
-        .then(() => { if (st) st.textContent = `🔊 Играет: ${title}`; })
-        .catch(() => {
-          if (st) st.textContent = `⚠️ Файл ${fileName} ещё не загружен в GitHub — играю синтезатор!`;
-          playAgethaRiff();
-        });
-    }
-                             let audioCtx = null;
-    let guitarTone = 'dist';
-
-    function getAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
-
-    function setGuitarTone(tone) {
-      guitarTone = tone;
-      document.getElementById('g-tone-dist').classList.toggle('btn-cyan', tone === 'dist');
-      document.getElementById('g-tone-glitch').classList.toggle('btn-cyan', tone === 'glitch');
-    }
-
-    function makeDistortionCurve(amount) {
-      const n = 44100, curve = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        const x = (i * 2) / n - 1;
-        curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
-      }
-      return curve;
-    }
-
-    function playGlitchSound() {
-      try {
-        const ctx = getAudio();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(140, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.14);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.15);
-      } catch (e) {}
-    }
-
-    function playGuitarNote(freq) {
-      try {
-        const ctx = getAudio();
-        const osc = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const gain = ctx.createGain();
-        const shaper = ctx.createWaveShaper();
-
-        if (guitarTone === 'dist') {
-          osc.type = 'sawtooth';
-          osc2.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          osc2.frequency.setValueAtTime(freq * 1.498, ctx.currentTime);
-          shaper.curve = makeDistortionCurve(85);
-          gain.gain.setValueAtTime(0.16, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.95);
-          osc.connect(shaper); osc2.connect(shaper);
-          shaper.connect(gain); gain.connect(ctx.destination);
-        } else {
-          osc.type = 'square';
-          osc2.type = 'sawtooth';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          osc2.frequency.setValueAtTime(freq * 2, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.98, ctx.currentTime + 0.5);
-          gain.gain.setValueAtTime(0.14, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
-          osc.connect(gain); osc2.connect(gain);
-          gain.connect(ctx.destination);
-        }
-
-        osc.start(); osc2.start();
-        osc.stop(ctx.currentTime + 1.0); osc2.stop(ctx.currentTime + 1.0);
-      } catch (e) {}
-    }
-
-    let riffCooldown = false;
-    function playAgethaRiff() {
-      const notes = [82.41, 82.41, 164.81, 146.83, 130.81, 110.00, 123.47, 82.41];
-      notes.forEach((f, i) => {
-        setTimeout(() => playGuitarNote(f), i * 190);
-      });
-      if (!riffCooldown) {
-        riffCooldown = true;
-        addBytes(1);
-        setTimeout(() => riffCooldown = false, 8000);
-      }
-    }
-
-    let circusAnim = null;
-    function startCircusGame() {
-      cancelAnimationFrame(circusAnim);
-      const canvas = document.getElementById('circus-canvas');
-      const ctx = canvas.getContext('2d');
-      let playerY = 118, velY = 0, jumping = false;
-      let obsX = 330, speed = 4.2, score = 0, alive = true, frame = 0;
-
-      canvas.onpointerdown = () => { if (!jumping && alive) { velY = -10.8; jumping = true; } };
-
-      function drawAgetha(x, y) {
-        ctx.shadowColor = '#00f0ff';
-        ctx.shadowBlur = 8;
-        ctx.fillStyle = '#2d2438';
-        ctx.fillRect(x + 2, y + 2, 20, 16);
-        ctx.fillStyle = '#ff6b4a';
-        ctx.fillRect(x + 2, y + 2, 8, 6);
-        ctx.fillStyle = '#3a86ff';
-        ctx.fillRect(x + 14, y + 2, 8, 6);
-        ctx.fillStyle = '#181d2b';
-        ctx.fillRect(x + 5, y + 6, 14, 11);
-        ctx.fillStyle = '#00f0ff';
-        ctx.fillRect(x + 7, y + 10, 4, 3);
-        ctx.fillRect(x + 13, y + 10, 4, 3);
-        ctx.fillStyle = '#141722';
-        ctx.fillRect(x + 4, y + 18, 16, 12);
-        ctx.strokeStyle = '#ff4d94';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(x + 4, y + 18, 16, 12);
-        const step = Math.floor(frame / 5) % 2 === 0 ? 0 : 3;
-        ctx.fillStyle = '#e8ecf4';
-        ctx.fillRect(x + 6, y + 30, 4, 6 - step);
-        ctx.fillRect(x + 14, y + 30, 4, 3 + step);
-        ctx.shadowBlur = 0;
-      }
-
-      function drawMissCircle(x) {
-        const y = 106;
-        ctx.shadowColor = '#ff2a55';
-        ctx.shadowBlur = 8;
-        ctx.fillStyle = '#090a0f';
-        ctx.fillRect(x + 4, y + 4, 20, 44);
-        ctx.beginPath();
-        ctx.moveTo(x + 6, y + 6); ctx.lineTo(x + 1, y - 8); ctx.lineTo(x + 11, y + 4);
-        ctx.moveTo(x + 18, y + 6); ctx.lineTo(x + 25, y - 8); ctx.lineTo(x + 15, y + 4);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(x + 7, y + 8, 12, 11);
-        ctx.fillStyle = '#ff2a55';
-        ctx.fillRect(x + 8, y + 12, 4, 3);
-        ctx.fillStyle = '#141722';
-        ctx.fillRect(x + 6, y + 20, 14, 22);
-        ctx.fillStyle = '#cfd8dc';
-        ctx.beginPath();
-        ctx.moveTo(x + 8, y + 24);
-        ctx.lineTo(x - 14, y + 46);
-        ctx.lineTo(x + 4, y + 32);
-        ctx.fill();
-        ctx.fillStyle = '#ff2a55';
-        ctx.fillRect(x - 15, y + 44, 4, 4);
-        ctx.shadowBlur = 0;
-      }
-
-      function loop() {
-        if (!alive) return;
-        frame++;
-        ctx.fillStyle = '#050608';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.strokeStyle = '#262d40';
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(0, 154); ctx.lineTo(canvas.width, 154); ctx.stroke();
-
-        playerY += velY; velY += 0.55;
-        if (playerY >= 118) { playerY = 118; velY = 0; jumping = false; }
-
-        drawAgetha(36, playerY);
-
-        obsX -= speed;
-        if (obsX < -28) {
-          obsX = 320 + Math.random() * 90;
-          score++; speed += 0.16;
-          document.getElementById('c-score').textContent = score;
-          addBytes(2);
-        }
-
-        drawMissCircle(obsX);
-
-        if (obsX - 10 < 56 && obsX + 20 > 38 && playerY + 34 > 112) {
-          alive = false;
-          triggerGlitch(true);
-          ctx.fillStyle = '#ff2a55';
-          ctx.font = 'bold 13px Courier New';
-          ctx.fillText('ПОЙМАЛА! Мисс Циркуль довольна...', 18, 70);
-          return;
-        }
-        circusAnim = requestAnimationFrame(loop);
-      }
-      loop();
-    }
-  </script>
-</body>
-</html>
       
