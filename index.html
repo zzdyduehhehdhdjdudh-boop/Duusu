@@ -1665,3 +1665,683 @@
       renderPartnerChat();
                            }
       
+    function renderBagTab() {
+      document.getElementById('bag-weapon-name').textContent = `${rpgState.weapon?.name || 'Кулаки'} (урон ${rpgState.weapon?.dmg || 8})`;
+      document.getElementById('bag-weapon-desc').textContent = rpgState.weapon?.desc || 'Обычные удары.';
+      const list = document.getElementById('bag-items-list');
+      list.innerHTML = '';
+      if (!rpgState.bag || !rpgState.bag.length) {
+        list.innerHTML = '<div style="font-size:11px; color:var(--muted);">Рюкзак пуст.</div>';
+        return;
+      }
+      rpgState.bag.forEach((itemName, idx) => {
+        const found = LOOT_POOL.find(x => x.name === itemName);
+        const card = document.createElement('div');
+        card.className = 'fan-card';
+        card.innerHTML = `<div style="flex:1;font-size:11px;"><b>${itemName}</b><div style="color:var(--muted);font-size:9px;">${found ? found.desc : 'Полезный предмет'}</div></div><button class="btn btn-cyan" style="padding:4px 8px;font-size:9px;" onclick="useBagItem(${idx});showRpgTab('r-sec-story');">Использовать</button>`;
+        list.appendChild(card);
+      });
+    }
+
+    function unequipWeapon() {
+      rpgState.weapon = { name: 'Кулаки', dmg: 8, desc: 'Обычные удары.' };
+      updateRpgHud();
+      renderBagTab();
+      saveRpgState();
+    }
+
+    function useBagItem(idx) {
+      const item = rpgState.bag[idx];
+      if (!item || !rpgState.active) return;
+      rpgState.bag.splice(idx, 1);
+
+      if (item.includes('Аптечка')) {
+        rpgState.hp = Math.min(100, rpgState.hp + 35);
+        rpgState.san = Math.min(100, rpgState.san + 20);
+        updateRpgHud(); saveRpgState();
+        document.getElementById('dice-log').textContent = '🩹 Использована аптечка: +35 HP и +20 Рассудка!';
+        return;
+      }
+      if (item.includes('Глитч')) {
+        rpgState.hack += 2;
+        updateRpgHud(); saveRpgState();
+        document.getElementById('dice-log').textContent = '⚡ Заряд Агеты восстановлен (+2 взлома)!';
+        return;
+      }
+
+      const info = findCharData(rpgState.currentSpeaker);
+      if (!info.isAgetha) {
+        let bonus = 25;
+        if (item.includes('Oreo') && info.key === 'циркуль') bonus = 45;
+        if (item.includes('Чертежи') && (info.key === 'эдвард' || info.key === 'блуми')) bonus = 40;
+        if (item.includes('мяса') && (info.key === 'оборот' || info.key === 'фен')) bonus = 40;
+        if (item.includes('мыла') && info.key === 'оливер') bonus = 45;
+        if (item.includes('цветов') && (info.key === 'алис' || info.key === 'анов')) bonus = 35;
+        rpgState.affinity[info.key] = Math.min(100, (rpgState.affinity[info.key] || 0) + bonus);
+      }
+      updateRpgHud();
+      processRpgStep(`Игрок дарит персонажу предмет из рюкзака: ${item}`, 18);
+    }
+
+    function claimLoot() {
+      const loot = rpgState.pendingLoot;
+      if (!loot) return;
+      if (loot.type === 'weapon') {
+        rpgState.weapon = { name: loot.name, dmg: loot.dmg, desc: loot.desc };
+      } else {
+        rpgState.bag.push(loot.name);
+      }
+      rpgState.pendingLoot = null;
+      document.getElementById('loot-card').classList.remove('active');
+      triggerGlitch(true);
+      updateRpgHud();
+      saveRpgState();
+    }
+
+    function declineLoot() {
+      rpgState.pendingLoot = null;
+      document.getElementById('loot-card').classList.remove('active');
+      saveRpgState();
+    }
+
+    function restoreSavedRpg() {
+      if (!rpgState.active || !rpgState.story) return;
+      updateRpgHud();
+      showRpgCharacter(rpgState.currentSpeaker, rpgState.currentMood, Boolean(rpgState.enemy));
+      document.getElementById('rpg-story').textContent = rpgState.story;
+      const choicesEl = document.getElementById('rpg-choices');
+      choicesEl.innerHTML = '';
+      (rpgState.choices || []).forEach(c => {
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.textContent = c;
+        btn.onclick = () => makeRpgChoice(c);
+        choicesEl.appendChild(btn);
+      });
+    }
+    restoreSavedRpg();
+
+    async function startRpgArc(arc) {
+      triggerGlitch(true);
+      const keepPartner = rpgState.partner;
+      const keepAff = rpgState.affinity || {};
+      const keepPChat = rpgState.partnerChat || [];
+      rpgState = {
+        active: true, arc, hp: 100, san: 100, hack: 3, turnCount: 0, quest: null,
+        weapon: rpgState.weapon || { name: 'Кулаки', dmg: 8, desc: 'Обычные удары.' },
+        bag: ['🍪 Пачка Oreo', '🩹 Аптечка и энергетик'],
+        affinity: keepAff, partner: keepPartner, partnerChat: keepPChat,
+        currentSpeaker: 'Агета', currentMood: 'normal', pendingLoot: null, enemy: null, story: '', choices: [], log: []
+      };
+      document.getElementById('loot-card').classList.remove('active');
+      document.getElementById('rpg-event-banner').classList.remove('active');
+      updateRpgHud();
+      showRpgCharacter('Агета', 'normal', false);
+
+      const introPrompt = arc === 'school'
+        ? `Начни социальную RPG-новеллу в Бумажной школе (FPE). Персонажи: Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Зип, Эдвард. Ты (Агета) сидишь в телефоне игрока. Выдай ответ СТРОГО JSON: {"speaker":"Агета","mood":"normal","affDelta":0,"story":"описание начала (3-4 предложения)","enemy":null,"choices":["💬 Осмотреться и заговорить","🎁 Поискать припасы в шкафчиках","⚡ Взлом Агеты"]}`
+        : `Начни социальную RPG-новеллу в Опасном лесу (Dangerous Forest из Katieverse). Персонажи: Фен, Зистер, Миллер, Безымянный оборотень, Анова. Ты (Агета) сидишь в телефоне игрока. Выдай ответ СТРОГО JSON: {"speaker":"Агета","mood":"normal","affDelta":0,"story":"описание начала в ночном лесу (3-4 предложения)","enemy":null,"choices":["💬 Пойти на свет костра","🎁 Обыскать старый рюкзак у тропы","⚡ Взлом Агеты"]}`;
+
+      await processRpgStep(introPrompt, null);
+          }
+          async function processRpgStep(actionText, diceRoll = null) {
+      const storyEl = document.getElementById('rpg-story');
+      const choicesEl = document.getElementById('rpg-choices');
+      storyEl.textContent = 'Агета просчитывает ветку сюжета...';
+      choicesEl.innerHTML = '';
+
+      rpgState.turnCount = (rpgState.turnCount || 0) + 1;
+      let eventPrompt = '';
+      const evBanner = document.getElementById('rpg-event-banner');
+      if (rpgState.turnCount % 3 === 0) {
+        const evList = rpgState.arc === 'school'
+          ? ['⚡ СОБЫТИЕ: Внезапная контрольная Мисс Циркуль!', '🌫 СОБЫТИЕ: Дверь комнаты Алисы приоткрылась — чёрный туман!', '🧼 СОБЫТИЕ: Ловушка с мылом от Оливера и Зип!']
+          : ['🌕 СОБЫТИЕ: Кровавая луна — инстинкты оборотня и Фен обострились!', '🔥 СОБЫТИЕ: Тихий привал у костра Зистер и Фен!', '📡 СОБЫТИЕ: Сбой сигнала на старой вышке в чаще!'];
+        const evName = evList[Math.floor(Math.random() * evList.length)];
+        evBanner.textContent = evName;
+        evBanner.classList.add('active');
+        eventPrompt = ` Вплети в эту сцену случайное событие: "${evName}".`;
+      } else {
+        evBanner.classList.remove('active');
+      }
+
+      if (rpgState.quest) {
+        rpgState.quest.step++;
+        if (rpgState.quest.step >= 5) {
+          addBytes(20);
+          evBanner.textContent = `🏆 КВЕСТ ВЫПОЛНЕН: ${rpgState.quest.title} (+20 Байт)!`;
+          evBanner.classList.add('active');
+          rpgState.quest = null;
+        }
+      }
+
+      const info = findCharData(rpgState.currentSpeaker);
+      const curAff = info.isAgetha ? 0 : (rpgState.affinity[info.key] || 0);
+      const charGuide = info.isAgetha ? '' : `Характер ${info.name}: ${info.trait} Симпатия: ${curAff}/100.`;
+      const partnerNote = rpgState.partner ? `Пара/союзник игрока: ${rpgState.partner} (если игрок в опасности — ${rpgState.partner} помогает в бою; если флиртует с другим — Агета ревнует).` : '';
+      const questNote = rpgState.quest ? `Активный квест игрока: "${rpgState.quest.title}" (шаг ${rpgState.quest.step}/5).` : '';
+      const rollInfo = diceRoll !== null ? `Кубик d20: ${diceRoll}/20.` : '';
+      const enemyInfo = rpgState.enemy ? `Враг: ${rpgState.enemy.name} (HP: ${rpgState.enemy.hp}). Оружие: ${rpgState.weapon.name} (урон ${rpgState.weapon.dmg}).` : '';
+
+      const prompt = `Продолжи социальную RPG по Katieverse (${rpgState.arc === 'school' ? 'Бумажная школа' : 'Опасный лес'}).
+HP=${rpgState.hp}, Рассудок=${rpgState.san}, Взлом=${rpgState.hack}. ${partnerNote} ${questNote} ${eventPrompt}
+${charGuide} ${enemyInfo}
+Действие: "${actionText}". ${rollInfo}
+История: ${rpgState.log.slice(-3).join(' | ')}
+
+ОТВЕТ СТРОГО JSON без markdown:
+{
+  "speaker": "Имя персонажа в кадре (Агета, Мисс Циркуль, Мисс Блуми, Мисс Тавель, Алиса, Оливер, Зип, Эдвард, Фен, Зистер, Миллер, Безымянный оборотень, Анова)",
+  "mood": "normal или angry или soft (или locker если Агета в раздевалке)",
+  "affDelta": 0,
+  "hpDelta": 0,
+  "sanDelta": 0,
+  "enemy": null,
+  "choices": ["💬 Реплика/подкат", "🎁 Действие/хитрость", "⚔️ Атака (${rpgState.weapon.name}) / Побег"]
+}`;
+
+      try {
+        const resObj = await askAI(prompt, false, 1500);
+        const match = resObj.text.match(/\{[\s\S]*\}/);
+        const data = JSON.parse(match ? match[0] : resObj.text);
+
+        rpgState.hp = Math.max(0, Math.min(100, rpgState.hp + (Number(data.hpDelta) || 0)));
+        rpgState.san = Math.max(0, Math.min(100, rpgState.san + (Number(data.sanDelta) || 0)));
+        rpgState.enemy = data.enemy || null;
+        rpgState.story = data.story;
+        rpgState.log.push(data.story);
+
+        const nextInfo = findCharData(data.speaker || rpgState.currentSpeaker);
+        if (!nextInfo.isAgetha && data.affDelta) {
+          const cur = rpgState.affinity[nextInfo.key] || 0;
+          rpgState.affinity[nextInfo.key] = Math.max(-100, Math.min(100, cur + Number(data.affDelta)));
+        }
+
+        if (!rpgState.enemy && Math.random() < 0.34 && !rpgState.pendingLoot) {
+          const item = LOOT_POOL[Math.floor(Math.random() * LOOT_POOL.length)];
+          rpgState.pendingLoot = item;
+          document.getElementById('loot-title').textContent = item.type === 'weapon' ? `⚔️ Найдено оружие: ${item.name} (+${item.dmg} урона)` : `🎁 Найден предмет: ${item.name}`;
+          document.getElementById('loot-desc').textContent = item.desc;
+          document.getElementById('loot-take-btn').textContent = item.type === 'weapon' ? 'Экипировать' : 'В рюкзак';
+          document.getElementById('loot-card').classList.add('active');
+        }
+
+        const hasEnemy = Boolean(rpgState.enemy && rpgState.enemy.hp > 0);
+        const speaker = hasEnemy ? rpgState.enemy.name : (data.speaker || 'Агета');
+        showRpgCharacter(speaker, data.mood || 'normal', hasEnemy);
+
+        if ((Number(data.hpDelta) || 0) < 0) triggerGlitch(true);
+        updateRpgHud();
+
+        if (rpgState.hp <= 0 || rpgState.san <= 0) {
+          storyEl.innerHTML = `<b style="color:var(--red)">💀 КОНЕЦ ВЫЛАЗКИ:</b> ${data.story}\n\n<i>Агета вздыхает: «Ну я же предупреждала... Жми на локацию сверху, начнём заново (симпатии сохранились)».</i>`;
+          rpgState.active = false;
+          saveRpgState();
+          return;
+        }
+
+        storyEl.textContent = data.story;
+        rpgState.choices = data.choices || ['💬 Поговорить', '🎁 Осмотреться'];
+        saveRpgState();
+        addBytes(3);
+
+        rpgState.choices.forEach(choiceText => {
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.textContent = choiceText;
+          btn.onclick = () => makeRpgChoice(choiceText);
+          choicesEl.appendChild(btn);
+        });
+      } catch (e) {
+        storyEl.textContent = '*Помехи в симуляции...* Попробуй нажать ещё раз или впиши своё действие ниже.';
+      }
+    }
+
+    function makeRpgChoice(choiceText) {
+      if (choiceText.includes('Взлом Агеты')) {
+        if (rpgState.hack <= 0) {
+          document.getElementById('dice-log').textContent = '⚠️ У Агеты кончились заряды взлома на эту вылазку!';
+          return;
+        }
+        rpgState.hack--;
+        updateRpgHud();
+        triggerGlitch(true);
+        document.getElementById('dice-log').textContent = '⚡️ Агета взломала систему за тебя (Авто-успех 20/20)!';
+        processRpgStep(choiceText, 20);
+        return;
+      }
+      const roll = Math.floor(Math.random() * 20) + 1;
+      document.getElementById('dice-log').textContent = `🎲 Кубик d20: выпало ${roll} (${roll >= 15 ? 'Удача!' : roll <= 5 ? 'Провал!' : 'Норма'})`;
+      processRpgStep(choiceText, roll);
+    }
+
+    function rpgCustomTurn() {
+      const inp = document.getElementById('rpg-custom');
+      const txt = inp.value.trim();
+      if (!txt || !rpgState.active) return;
+      inp.value = '';
+      makeRpgChoice(txt);
+    }
+
+    async function sendChat() {
+      const inp = document.getElementById('chat-input');
+      const text = inp.value.trim();
+      const photo = attachedPhotoBase64;
+      if (!text && !photo) return;
+      inp.value = '';
+      clearAttachedPhoto();
+
+      appendChatMsg('user', text || '📷 [Фотография]', photo);
+      const loading = appendChatMsg('agetha', '...');
+
+      try {
+        const res = await askAI(text, true, 1200, photo);
+        loading.textContent = res.text;
+        if (res.pic) {
+          const im = document.createElement('img');
+          im.className = 'chat-pic';
+          im.src = res.pic;
+          loading.appendChild(im);
+        }
+        addBytes(1);
+      } catch (e) {
+        loading.textContent = '*Сбой связи...*';
+      }
+    }
+
+    function showStudyTab(id) {
+      document.querySelectorAll('.study-sec').forEach(s => s.style.display = 'none');
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    async function runHack(mode) {
+      const input = document.getElementById('hack-input').value.trim();
+      if (!input) return;
+      const box = document.getElementById('hack-result');
+      box.textContent = 'Взламываю задачу...';
+      const tasks = {
+        explain: `Объясни этот материал или код простыми словами в своём стиле Агеты:\n\n${input}`,
+        bug: `Найди баги в этом коде, покажи исправленный код и коротко объясни ошибку:\n\n${input}`,
+        solve: `Реши эту задачу по шагам, понятно и без лишней воды:\n\n${input}`
+      };
+      try {
+        const res = await askAI(tasks[mode], false, 2000);
+        box.textContent = res.text;
+        addBytes(5);
+      } catch (e) {
+        box.textContent = '*Сбой при анализе...*';
+      }
+    }
+
+    let lastGeneratedCode = '';
+    async function runCodeGen() {
+      const spec = document.getElementById('codegen-input').value.trim();
+      if (!spec) return;
+      const box = document.getElementById('codegen-result');
+      const copyBtn = document.getElementById('copy-gen-btn');
+      box.textContent = 'Пишу код по твоему ТЗ... Подожди.';
+      copyBtn.style.display = 'none';
+      try {
+        const res = await askAI(`Напиши полный, чистый и рабочий код по следующему техническому заданию. Без лишней воды, сразу готовое решение:\n\n${spec}`, false, 4000);
+        lastGeneratedCode = res.text;
+        box.textContent = res.text;
+        copyBtn.style.display = 'block';
+        addBytes(5);
+      } catch (e) {
+        box.textContent = '*Сбой генерации кода...*';
+      }
+    }
+
+    function copyGenCode() {
+      if (!lastGeneratedCode) return;
+      navigator.clipboard.writeText(lastGeneratedCode);
+      alert('Готовый код скопирован в буфер обмена!');
+          }
+          async function generateFlashcards() {
+      const topic = document.getElementById('cards-topic').value.trim();
+      if (!topic) return;
+      const container = document.getElementById('cards-container');
+      container.innerHTML = '<div style="font-size:11px;">Генерирую шпаргалки...</div>';
+
+      const prompt = `Создай 5 коротких карточек-шпаргалок по теме "${topic}". Выдай СТРОГО JSON массив без лишнего текста: [{"q":"вопрос","a":"короткий ответ"}]`;
+      try {
+        const res = await askAI(prompt, false, 1500);
+        const match = res.text.match(/\[[\s\S]*\]/);
+        const cards = JSON.parse(match ? match[0] : res.text);
+        container.innerHTML = '';
+        addBytes(5);
+        cards.forEach((c, idx) => {
+          const el = document.createElement('div');
+          el.style.cssText = 'background:#090b10; border:1px solid var(--cyan); border-radius:8px; padding:10px; font-size:12px; cursor:pointer;';
+          let flipped = false;
+          el.innerHTML = `<div style="font-size:9px; color:var(--cyan);">КАРТОЧКА #${idx + 1} (нажми)</div><div>${c.q}</div>`;
+          el.onclick = () => {
+            flipped = !flipped;
+            el.style.borderColor = flipped ? 'var(--yellow)' : 'var(--cyan)';
+            el.innerHTML = `<div style="font-size:9px; color:${flipped ? 'var(--yellow)' : 'var(--cyan)'};">${flipped ? 'ОТВЕТ:' : 'ВОПРОС:'}</div><div>${flipped ? c.a : c.q}</div>`;
+          };
+          container.appendChild(el);
+        });
+      } catch (e) {
+        container.innerHTML = '<div style="font-size:11px; color:var(--red);">Не удалось собрать карточки, уточни тему.</div>';
+      }
+    }
+
+    let focusSeconds = 25 * 60;
+    let focusInterval = null;
+    let isFocusing = false;
+
+    function renderTimer() {
+      const m = String(Math.floor(focusSeconds / 60)).padStart(2, '0');
+      const s = String(focusSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+    function setFocusTime(mins) { if (!isFocusing) { focusSeconds = mins * 60; renderTimer(); } }
+
+    function toggleFocusTimer() {
+      const btn = document.getElementById('focus-start-btn');
+      const status = document.getElementById('focus-status');
+      const disp = document.getElementById('timer-display');
+
+      if (isFocusing) {
+        clearInterval(focusInterval);
+        isFocusing = false;
+        btn.textContent = '▶ Продолжить';
+        status.textContent = 'Пауза. Не затягивай.';
+        return;
+      }
+
+      isFocusing = true;
+      btn.textContent = '⏸ Пауза';
+      disp.style.color = 'var(--cyan)';
+      status.textContent = '👁 Я смотрю за тобой. Не смей сворачивать экран.';
+
+      focusInterval = setInterval(() => {
+        focusSeconds--;
+        renderTimer();
+        if (focusSeconds <= 0) {
+          clearInterval(focusInterval);
+          isFocusing = false;
+          btn.textContent = '▶ Старт слежки';
+          triggerGlitch(true);
+          addBytes(15);
+          status.textContent = 'Время вышло. Начислила +15 Байт, можешь отдохнуть 😉';
+        }
+      }, 1000);
+    }
+
+    function resetFocusTimer() {
+      clearInterval(focusInterval);
+      isFocusing = false;
+      focusSeconds = 25 * 60;
+      renderTimer();
+      document.getElementById('focus-start-btn').textContent = '▶ Старт слежки';
+      document.getElementById('timer-display').style.color = 'var(--cyan)';
+      document.getElementById('focus-status').textContent = 'Если свернёшь приложение — я сразу замечу 👀 (+15 Байт за сессию)';
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isFocusing) {
+        triggerGlitch(true);
+        document.getElementById('timer-display').style.color = 'var(--red)';
+        document.getElementById('focus-status').innerHTML = '<b style="color:var(--red)">⚠️ ПОПАЛСЯ!</b> Я же видела, что ты ушёл с экрана. Вернись к делу 🔪';
+      }
+    });
+
+    function setTodSpicy(val) {
+      spicyMode = val;
+      document.getElementById('mode-reg-btn').style.borderColor = !val ? 'var(--cyan)' : 'var(--border)';
+      document.getElementById('mode-sp-btn').style.borderColor = val ? 'var(--red)' : 'var(--border)';
+      document.getElementById('tod-card').textContent = val
+        ? '⚠️ Сюда лучше не лезть. Сам напросился — жми «Правда» или «Действие».'
+        : 'Обычный режим. Выбирай, трусишка.';
+    }
+
+    async function playTod(type) {
+      const card = document.getElementById('tod-card');
+      card.textContent = 'Агета придумывает...';
+      const q = spicyMode
+        ? `Игра «Правда или действие», острый режим «сюда лучше не лезть» (смелый флирт и личные секреты). Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай один провокационный вопрос или смелое задание.`
+        : `Игра «Правда или действие», обычный режим. Выбрано: ${type === 'truth' ? 'ПРАВДА' : 'ДЕЙСТВИЕ'}. Задай каверзный вопрос или нестандартное задание.`;
+      try {
+        const res = await askAI(q, true, 600);
+        card.textContent = res.text;
+      } catch (e) {
+        card.textContent = '*Ошибка генерации...*';
+      }
+    }
+
+    function showGameTab(id) {
+      document.getElementById('g-sec-guitar').style.display = id === 'g-sec-guitar' ? 'flex' : 'none';
+      document.getElementById('g-sec-circus').style.display = id === 'g-sec-circus' ? 'flex' : 'none';
+      document.getElementById('gtab-guitar').classList.toggle('btn-cyan', id === 'g-sec-guitar');
+      document.getElementById('gtab-circus').classList.toggle('btn-cyan', id === 'g-sec-circus');
+    }
+
+    let repoAudio = null;
+    function stopRepoTrack() {
+      if (repoAudio) {
+        repoAudio.pause();
+        repoAudio.currentTime = 0;
+        repoAudio = null;
+      }
+      const st = document.getElementById('track-status');
+      const gBtn = document.getElementById('global-stop-btn');
+      if (st) st.textContent = '⏹ Остановлено';
+      if (gBtn) gBtn.style.display = 'none';
+    }
+
+    function playRepoTrack(fileName, title) {
+      const st = document.getElementById('track-status');
+      const gBtn = document.getElementById('global-stop-btn');
+      if (repoAudio) {
+        repoAudio.pause();
+        repoAudio = null;
+      }
+      repoAudio = new Audio(fileName);
+      if (st) st.textContent = `⏳ Загрузка: ${title}...`;
+      repoAudio.onended = () => {
+        if (st) st.textContent = 'Плеер готов';
+        if (gBtn) gBtn.style.display = 'none';
+      };
+      repoAudio.play()
+        .then(() => {
+          if (st) st.textContent = `🔊 Играет: ${title}`;
+          if (gBtn) gBtn.style.display = 'inline-block';
+        })
+        .catch(() => {
+          if (st) st.textContent = `⚠️ Файл ${fileName} не найден — играю синтезатор!`;
+          if (gBtn) gBtn.style.display = 'none';
+          playAgethaRiff();
+        });
+      }
+          let audioCtx = null;
+    let guitarTone = 'dist';
+
+    function getAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function setGuitarTone(tone) {
+      guitarTone = tone;
+      document.getElementById('g-tone-dist').classList.toggle('btn-cyan', tone === 'dist');
+      document.getElementById('g-tone-glitch').classList.toggle('btn-cyan', tone === 'glitch');
+    }
+
+    function makeDistortionCurve(amount) {
+      const n = 44100, curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + amount) * x * 20 * (Math.PI / 180)) / (Math.PI + amount * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function playGlitchSound() {
+      try {
+        const ctx = getAudio();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.15);
+      } catch (e) {}
+    }
+
+    function playGuitarNote(freq) {
+      try {
+        const ctx = getAudio();
+        const osc = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const shaper = ctx.createWaveShaper();
+
+        if (guitarTone === 'dist') {
+          osc.type = 'sawtooth';
+          osc2.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          osc2.frequency.setValueAtTime(freq * 1.498, ctx.currentTime);
+          shaper.curve = makeDistortionCurve(85);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.95);
+          osc.connect(shaper); osc2.connect(shaper);
+          shaper.connect(gain); gain.connect(ctx.destination);
+        } else {
+          osc.type = 'square';
+          osc2.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          osc2.frequency.setValueAtTime(freq * 2, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.98, ctx.currentTime + 0.5);
+          gain.gain.setValueAtTime(0.14, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+          osc.connect(gain); osc2.connect(gain);
+          gain.connect(ctx.destination);
+        }
+
+        osc.start(); osc2.start();
+        osc.stop(ctx.currentTime + 1.0); osc2.stop(ctx.currentTime + 1.0);
+      } catch (e) {}
+    }
+
+    let riffCooldown = false;
+    function playAgethaRiff() {
+      const notes = [82.41, 82.41, 164.81, 146.83, 130.81, 110.00, 123.47, 82.41];
+      notes.forEach((f, i) => {
+        setTimeout(() => playGuitarNote(f), i * 190);
+      });
+      if (!riffCooldown) {
+        riffCooldown = true;
+        addBytes(1);
+        setTimeout(() => riffCooldown = false, 8000);
+      }
+    }
+
+    let circusAnim = null;
+    function startCircusGame() {
+      cancelAnimationFrame(circusAnim);
+      const canvas = document.getElementById('circus-canvas');
+      const ctx = canvas.getContext('2d');
+      let playerY = 118, velY = 0, jumping = false;
+      let obsX = 330, speed = 4.2, score = 0, alive = true, frame = 0;
+
+      canvas.onpointerdown = () => { if (!jumping && alive) { velY = -10.8; jumping = true; } };
+
+      function drawAgetha(x, y) {
+        ctx.shadowColor = '#00f0ff';
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#2d2438';
+        ctx.fillRect(x + 2, y + 2, 20, 16);
+        ctx.fillStyle = '#ff6b4a';
+        ctx.fillRect(x + 2, y + 2, 8, 6);
+        ctx.fillStyle = '#3a86ff';
+        ctx.fillRect(x + 14, y + 2, 8, 6);
+        ctx.fillStyle = '#181d2b';
+        ctx.fillRect(x + 5, y + 6, 14, 11);
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillRect(x + 7, y + 10, 4, 3);
+        ctx.fillRect(x + 13, y + 10, 4, 3);
+        ctx.fillStyle = '#141722';
+        ctx.fillRect(x + 4, y + 18, 16, 12);
+        ctx.strokeStyle = '#ff4d94';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x + 4, y + 18, 16, 12);
+        const step = Math.floor(frame / 5) % 2 === 0 ? 0 : 3;
+        ctx.fillStyle = '#e8ecf4';
+        ctx.fillRect(x + 6, y + 30, 4, 6 - step);
+        ctx.fillRect(x + 14, y + 30, 4, 3 + step);
+        ctx.shadowBlur = 0;
+      }
+
+      function drawMissCircle(x) {
+        const y = 106;
+        ctx.shadowColor = '#ff2a55';
+        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#090a0f';
+        ctx.fillRect(x + 4, y + 4, 20, 44);
+        ctx.beginPath();
+        ctx.moveTo(x + 6, y + 6); ctx.lineTo(x + 1, y - 8); ctx.lineTo(x + 11, y + 4);
+        ctx.moveTo(x + 18, y + 6); ctx.lineTo(x + 25, y - 8); ctx.lineTo(x + 15, y + 4);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x + 7, y + 8, 12, 11);
+        ctx.fillStyle = '#ff2a55';
+        ctx.fillRect(x + 8, y + 12, 4, 3);
+        ctx.fillStyle = '#141722';
+        ctx.fillRect(x + 6, y + 20, 14, 22);
+        ctx.fillStyle = '#cfd8dc';
+        ctx.beginPath();
+        ctx.moveTo(x + 8, y + 24);
+        ctx.lineTo(x - 14, y + 46);
+        ctx.lineTo(x + 4, y + 32);
+        ctx.fill();
+        ctx.fillStyle = '#ff2a55';
+        ctx.fillRect(x - 15, y + 44, 4, 4);
+        ctx.shadowBlur = 0;
+      }
+
+      function loop() {
+        if (!alive) return;
+        frame++;
+        ctx.fillStyle = '#050608';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = '#262d40';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, 154); ctx.lineTo(canvas.width, 154); ctx.stroke();
+
+        playerY += velY; velY += 0.55;
+        if (playerY >= 118) { playerY = 118; velY = 0; jumping = false; }
+
+        drawAgetha(36, playerY);
+
+        obsX -= speed;
+        if (obsX < -28) {
+          obsX = 320 + Math.random() * 90;
+          score++; speed += 0.16;
+          document.getElementById('c-score').textContent = score;
+          addBytes(2);
+        }
+
+        drawMissCircle(obsX);
+
+        if (obsX - 10 < 56 && obsX + 20 > 38 && playerY + 34 > 112) {
+          alive = false;
+          triggerGlitch(true);
+          ctx.fillStyle = '#ff2a55';
+          ctx.font = 'bold 13px Courier New';
+          ctx.fillText('ПОЙМАЛА! Мисс Циркуль довольна...', 18, 70);
+          return;
+        }
+        circusAnim = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+  </script>
+</body>
+</html>
